@@ -1,0 +1,380 @@
+{
+ "quad": {
+  "parts": [
+   {
+    "name": "plate_bottom",
+    "file": "quad/plate_bottom.stl",
+    "group": "frame",
+    "joint": null
+   },
+   {
+    "name": "plate_top",
+    "file": "quad/plate_top.stl",
+    "group": "frame",
+    "joint": null
+   },
+   {
+    "name": "battery",
+    "file": "quad/battery.stl",
+    "group": "battery",
+    "joint": null
+   },
+   {
+    "name": "FL_bracket",
+    "file": "quad/FL_bracket.stl",
+    "group": "frame",
+    "joint": null
+   },
+   {
+    "name": "FL_hip_servo",
+    "file": "quad/FL_hip_servo.stl",
+    "group": "servo",
+    "joint": null
+   },
+   {
+    "name": "FL_hip_horn",
+    "file": "quad/FL_hip_horn.stl",
+    "group": "horn",
+    "joint": "FL_hip"
+   },
+   {
+    "name": "FL_femur",
+    "file": "quad/FL_femur.stl",
+    "group": "leg",
+    "joint": "FL_hip"
+   },
+   {
+    "name": "FL_knee_servo",
+    "file": "quad/FL_knee_servo.stl",
+    "group": "servo",
+    "joint": "FL_hip"
+   },
+   {
+    "name": "FL_knee_horn",
+    "file": "quad/FL_knee_horn.stl",
+    "group": "horn",
+    "joint": "FL_knee"
+   },
+   {
+    "name": "FL_tibia",
+    "file": "quad/FL_tibia.stl",
+    "group": "leg",
+    "joint": "FL_knee"
+   },
+   {
+    "name": "RL_bracket",
+    "file": "quad/RL_bracket.stl",
+    "group": "frame",
+    "joint": null
+   },
+   {
+    "name": "RL_hip_servo",
+    "file": "quad/RL_hip_servo.stl",
+    "group": "servo",
+    "joint": null
+   },
+   {
+    "name": "RL_hip_horn",
+    "file": "quad/RL_hip_horn.stl",
+    "group": "horn",
+    "joint": "RL_hip"
+   },
+   {
+    "name": "RL_femur",
+    "file": "quad/RL_femur.stl",
+    "group": "leg",
+    "joint": "RL_hip"
+   },
+   {
+    "name": "RL_knee_servo",
+    "file": "quad/RL_knee_servo.stl",
+    "group": "servo",
+    "joint": "RL_hip"
+   },
+   {
+    "name": "RL_knee_horn",
+    "file": "quad/RL_knee_horn.stl",
+    "group": "horn",
+    "joint": "RL_knee"
+   },
+   {
+    "name": "RL_tibia",
+    "file": "quad/RL_tibia.stl",
+    "group": "leg",
+    "joint": "RL_knee"
+   },
+   {
+    "name": "FR_bracket",
+    "file": "quad/FR_bracket.stl",
+    "group": "frame",
+    "joint": null
+   },
+   {
+    "name": "FR_hip_servo",
+    "file": "quad/FR_hip_servo.stl",
+    "group": "servo",
+    "joint": null
+   },
+   {
+    "name": "FR_hip_horn",
+    "file": "quad/FR_hip_horn.stl",
+    "group": "horn",
+    "joint": "FR_hip"
+   },
+   {
+    "name": "FR_femur",
+    "file": "quad/FR_femur.stl",
+    "group": "leg",
+    "joint": "FR_hip"
+   },
+   {
+    "name": "FR_knee_servo",
+    "file": "quad/FR_knee_servo.stl",
+    "group": "servo",
+    "joint": "FR_hip"
+   },
+   {
+    "name": "FR_knee_horn",
+    "file": "quad/FR_knee_horn.stl",
+    "group": "horn",
+    "joint": "FR_knee"
+   },
+   {
+    "name": "FR_tibia",
+    "file": "quad/FR_tibia.stl",
+    "group": "leg",
+    "joint": "FR_knee"
+   },
+   {
+    "name": "RR_bracket",
+    "file": "quad/RR_bracket.stl",
+    "group": "frame",
+    "joint": null
+   },
+   {
+    "name": "RR_hip_servo",
+    "file": "quad/RR_hip_servo.stl",
+    "group": "servo",
+    "joint": null
+   },
+   {
+    "name": "RR_hip_horn",
+    "file": "quad/RR_hip_horn.stl",
+    "group": "horn",
+    "joint": "RR_hip"
+   },
+   {
+    "name": "RR_femur",
+    "file": "quad/RR_femur.stl",
+    "group": "leg",
+    "joint": "RR_hip"
+   },
+   {
+    "name": "RR_knee_servo",
+    "file": "quad/RR_knee_servo.stl",
+    "group": "servo",
+    "joint": "RR_hip"
+   },
+   {
+    "name": "RR_knee_horn",
+    "file": "quad/RR_knee_horn.stl",
+    "group": "horn",
+    "joint": "RR_knee"
+   },
+   {
+    "name": "RR_tibia",
+    "file": "quad/RR_tibia.stl",
+    "group": "leg",
+    "joint": "RR_knee"
+   }
+  ],
+  "joints": [
+   {
+    "id": "FL_hip",
+    "parent": null,
+    "pivot": [
+     51.4,
+     40.0,
+     13.0
+    ],
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "FL_knee",
+    "parent": "FL_hip",
+    "pivot": [
+     51.4,
+     59.2,
+     -32.0
+    ],
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "RL_hip",
+    "parent": null,
+    "pivot": [
+     -51.4,
+     40.0,
+     13.0
+    ],
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "RL_knee",
+    "parent": "RL_hip",
+    "pivot": [
+     -51.4,
+     59.2,
+     -32.0
+    ],
+    "axis": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "FR_hip",
+    "parent": null,
+    "pivot": [
+     51.4,
+     -40.0,
+     13.0
+    ],
+    "axis": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "FR_knee",
+    "parent": "FR_hip",
+    "pivot": [
+     51.4,
+     -59.2,
+     -32.0
+    ],
+    "axis": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "RR_hip",
+    "parent": null,
+    "pivot": [
+     -51.4,
+     -40.0,
+     13.0
+    ],
+    "axis": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   },
+   {
+    "id": "RR_knee",
+    "parent": "RR_hip",
+    "pivot": [
+     -51.4,
+     -59.2,
+     -32.0
+    ],
+    "axis": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   }
+  ],
+  "board": {
+   "w": 74.0,
+   "h": 66.0,
+   "tex": "quad_board.jpg",
+   "z": 36.0,
+   "holes": [
+    [
+     -29.0,
+     33.0
+    ],
+    [
+     -29.0,
+     -33.0
+    ],
+    [
+     7.5,
+     19.5
+    ],
+    [
+     -9.5,
+     -12.5
+    ]
+   ],
+   "supermini": [
+    22.240000000000002,
+    0.0
+   ]
+  },
+  "L1": 45.0,
+  "L2": 55.0,
+  "hipZ": 13.0,
+  "standoffs": [],
+  "stand": [
+   0,
+   70
+  ],
+  "legs": {
+   "FL": {
+    "fwdHip": -1,
+    "fwdKnee": -1,
+    "hip": [
+     51.4,
+     40.0,
+     13.0
+    ]
+   },
+   "RL": {
+    "fwdHip": -1,
+    "fwdKnee": -1,
+    "hip": [
+     -51.4,
+     40.0,
+     13.0
+    ]
+   },
+   "FR": {
+    "fwdHip": 1,
+    "fwdKnee": 1,
+    "hip": [
+     51.4,
+     -40.0,
+     13.0
+    ]
+   },
+   "RR": {
+    "fwdHip": 1,
+    "fwdKnee": 1,
+    "hip": [
+     -51.4,
+     -40.0,
+     13.0
+    ]
+   }
+  }
+ }
+}

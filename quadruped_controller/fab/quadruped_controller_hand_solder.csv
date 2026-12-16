@@ -1,0 +1,12 @@
+Designator,Value,Footprint,Qty
+J1,XT30 1S LiPo,AMASS_XT30PW-M_1x02_P2.50mm_Horizontal,1
+J3,S1 FL HIP,PinHeader_1x03_P2.54mm_Vertical,1
+J4,S2 FL KNEE,PinHeader_1x03_P2.54mm_Vertical,1
+J5,S3 RL HIP,PinHeader_1x03_P2.54mm_Vertical,1
+J6,S4 RL KNEE,PinHeader_1x03_P2.54mm_Vertical,1
+J7,S5 FR HIP,PinHeader_1x03_P2.54mm_Vertical,1
+J8,S6 FR KNEE,PinHeader_1x03_P2.54mm_Vertical,1
+J9,S7 RR HIP,PinHeader_1x03_P2.54mm_Vertical,1
+J10,S8 RR KNEE,PinHeader_1x03_P2.54mm_Vertical,1
+J11,AUX,PinHeader_1x08_P2.54mm_Vertical,1
+U5,ESP32-C3 Super Mini,ESP32-C3_SuperMini_Socket,1

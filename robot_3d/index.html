@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadruped 3D</title>
+<meta name="claude:search" content="Interactive 3D model of a small four-legged SG90-servo walking robot built from its real CAD parts, with hip and knee servos and its controller board with a plug-in ESP32-C3 Super Mini. Orbit and zoom, play the trot gait, pull the frame apart, and read the printed-parts and hardware list.">
+<link href="lib/fonts.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ecebe7,#161718);--ink:light-dark(#141414,#eeeeea);--soft:light-dark(#5b5b57,#a9a9a3);--line:light-dark(#d2d1cb,#2c2d2f);--acc:#ffd400;--panel:light-dark(#ffffff,#1e1f21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:18px max(4vw,16px) 12px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+button{font:500 15px/1 "Hanken Grotesk",system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#141414}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#stage{position:relative;height:min(66vh,660px);min-height:340px;border-block:1px solid var(--line);background:var(--bg);touch-action:none}
+#stage canvas{display:block;width:100%;height:100%}
+#tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;transform:translate(-50%,-130%);font:500 13px/1.2 "Hanken Grotesk",sans-serif;background:var(--panel);color:var(--ink);padding:3px 7px;border-radius:6px;white-space:nowrap;box-shadow:0 1px 3px #0003}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft)}
+#hint{position:absolute;left:max(4vw,16px);bottom:12px;font-size:13px;color:var(--soft);pointer-events:none}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 40px;padding:28px max(4vw,16px) 44px;max-width:1240px}
+.specs h2{font-size:24px;line-height:1.1;margin:0 0 10px}
+.specs h3{font-size:17px;margin:22px 0 6px}
+.specs p{margin:0 0 12px;color:var(--soft);max-width:62ch}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:500}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:13px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Quadruped, 8 × SG90</h1>
+  <div class="bar" role="group" aria-label="View controls">
+    <button id="bWalk" aria-pressed="true">Walk</button>
+    <button id="bExp" aria-pressed="false">Exploded</button>
+    <button id="bTag" aria-pressed="true">Labels</button>
+    <button id="bCam">Reset view</button>
+  </div>
+</header>
+<div id="stage"><div id="load">Loading CAD parts…</div><div id="tags"></div><div id="hint">Drag to orbit · scroll or pinch to zoom · right-drag to pan</div></div>
+<section class="specs">
+  <div>
+    <h2 id="sTitle"></h2>
+    <p id="sText"></p>
+    <p class="note">Every part shown is the actual FreeCAD model that gets printed or laser-cut, at true size, driven through the same joint axes as the real servos. The boards are KiCad renders.</p>
+  </div>
+  <div>
+    <h3 style="margin-top:0">Printed and cut parts</h3>
+    <table><thead><tr><th>Part</th><th>Qty</th><th>Size, mm</th></tr></thead><tbody id="tParts"></tbody></table>
+    <h3>Hardware</h3>
+    <table><tbody id="tHw"></tbody></table>
+  </div>
+</section>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="cad/viewer_data.js"></script>
+<script>
+{
+const INFO = {
+  quad: {
+    title: 'Quadruped, 8 × SG90', h2: 'Quadruped frame',
+    text: 'Each leg has a hip servo that swings it fore and aft and a knee servo carried on the femur. The trot gait moves diagonal legs together; the foot path comes from two-link inverse kinematics on the real link lengths (45 mm femur, 55 mm tibia). Standing height leaves 57 mm under the body.',
+    parts: [['Bottom plate (print or 3 mm laser-cut)', 1, '130 × 80 × 3'], ['Top plate (print or 3 mm laser-cut)', 1, '130 × 80 × 3'], ['Hip bracket', 4, '38 × 20 × 19'], ['Femur', 4, '77 × 20 × 6'], ['Tibia', 4, '62 × 15 × 5']],
+    hw: [['SG90 servos', '8'], ['M3 × 30 bolt + nyloc nut (brackets)', '8'], ['M3 × 10 standoff + 2 × M3 × 6 (board)', '4'], ['ESP32-C3 Super Mini + 2 × 1×8 female header', '1'], ['M2 self-tapping, from the servo bags', '16 + horn screws'], ['1S LiPo, max 54 × 40 × 18 mm', '1'], ['Velcro strap 10 mm', '1']]
+  },
+  hex: {
+    title: 'Hexapod, 6 × SG90', h2: 'Hexapod frame',
+    text: 'One servo per leg cannot both swing and lift a foot, so the four corner legs swing fore and aft while the two middle legs rock up and down. Pushing one middle leg down tilts the body about the opposite corner feet and lifts that side by about 12 mm; the lifted corners swing forward while the grounded ones push back. Same 6 servo outputs as the board.',
+    parts: [['Bottom plate (print or 3 mm laser-cut)', 1, '164 × 96 × 3'], ['Top plate (print or 3 mm laser-cut)', 1, '164 × 96 × 3'], ['Middle servo bracket', 2, '38 × 22 × 24'], ['Corner leg', 4, '68 × 43 × 12'], ['Middle leg', 2, '56 × 49 × 5']],
+    hw: [['SG90 servos', '6'], ['M3 × 20 F-F standoff + 2 × M3 × 6 (plates)', '6'], ['M3 heat-set insert + M3 × 6 (middle brackets)', '8'], ['M3 × 10 standoff + 2 × M3 × 6 (board)', '4'], ['ESP32-C3 Super Mini + 2 × 1×8 female header', '1'], ['M2 self-tapping, from the servo bags', '12 + horn screws'], ['2S LiPo, max 80 × 36 × 18 mm', '1']]
+  }
+};
+const COL = {frame: 0x2b2c2f, leg: 0xffd400, servo: 0x2f62d6, horn: 0xf3f3ef, battery: 0x8c9196};
+
+const stage = document.getElementById('stage'), tagsEl = document.getElementById('tags');
+const renderer = new THREE.WebGLRenderer({antialias: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputEncoding = THREE.sRGBEncoding;
+stage.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(36, 1, 5, 6000);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.495; controls.minDistance = 120; controls.maxDistance = 1400;
+let cur = 'quad';
+function resetCam() {
+  if (cur === 'quad') { camera.position.set(300, 230, 330); controls.target.set(0, 45, 0); }
+  else { camera.position.set(330, 260, 380); controls.target.set(0, 45, 0); }
+  controls.update();
+}
+resetCam();
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a877e, 0.78));
+const sun = new THREE.DirectionalLight(0xffffff, 0.8);
+sun.position.set(220, 480, 180); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left: -300, right: 300, top: 300, bottom: -300, near: 50, far: 1200});
+sun.shadow.camera.updateProjectionMatrix(); scene.add(sun);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShadowMaterial({opacity: 0.22}));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const grid = new THREE.GridHelper(3000, 120, 0x999990, 0x999990);
+grid.material.transparent = true; grid.material.opacity = 0.35; scene.add(grid);
+function themeColors() {
+  const t = document.documentElement.dataset.theme;
+  const dark = t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches);
+  scene.background = new THREE.Color(dark ? 0x161718 : 0xecebe7);
+  grid.material.color.set(dark ? 0x3a3b3e : 0xb9b7ae);
+}
+themeColors();
+new MutationObserver(themeColors).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', themeColors);
+
+const mats = {};
+for (const k in COL) mats[k] = new THREE.MeshStandardMaterial({color: COL[k], roughness: k === 'frame' ? 0.6 : 0.5, metalness: k === 'battery' ? 0.4 : 0.05});
+mats.brass = new THREE.MeshStandardMaterial({color: 0xc9a54a, roughness: 0.35, metalness: 0.8});
+const tex = new THREE.TextureLoader();
+// Data comes from cad/viewer_data.js when present (works from file://), else fetched from the server
+const DATA = window.ROBOT_DATA || null;
+const getJSON = (path, pick) => DATA ? Promise.resolve(pick(DATA)) : fetch(path).then(r => { if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); });
+const v3 = a => new THREE.Vector3(a[0], a[1], a[2]);
+
+const tags = [];
+function tag(text, obj, off) {
+  const el = document.createElement('div'); el.className = 'tag'; el.textContent = text; tagsEl.appendChild(el);
+  tags.push({el, obj, off: off || new THREE.Vector3()});
+}
+
+// Board: textured top face mapped from PCB coords, robot X = h/2 - by, Y = w/2 - bx
+function makeBoard(b) {
+  const g = new THREE.Group();
+  const P = (bx, by, z) => [b.h / 2 - by, b.w / 2 - bx, z];
+  const z = b.z + 1.6;
+  const geo = new THREE.BufferGeometry();
+  const c = [P(0, 0, z), P(b.w, 0, z), P(b.w, b.h, z), P(0, b.h, z)];
+  geo.setAttribute('position', new THREE.Float32BufferAttribute([].concat(c[0], c[2], c[1], c[0], c[3], c[2]), 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0], 2));
+  geo.computeVertexNormals();
+  const t = tex.load((DATA && DATA.tex[b.tex]) || b.tex); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8;
+  const top = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({map: t, roughness: 0.55, side: THREE.DoubleSide}));
+  g.add(top);
+  const edge = new THREE.Mesh(new THREE.BoxGeometry(b.h, b.w, 1.6), new THREE.MeshStandardMaterial({color: 0x1f3a26}));
+  edge.position.set(0, 0, b.z + 0.8); edge.castShadow = true; g.add(edge);
+  if (b.supermini) {   // plug-in ESP32-C3 Super Mini on 8.5 mm female headers, USB-C toward the front (+X)
+    const sm = new THREE.Group(), z0 = b.z + 1.6;
+    sm.position.set(b.supermini[0], b.supermini[1], z0);
+    const blk = (sx, sy, sz, x, y, z, color, metal) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz),
+        new THREE.MeshStandardMaterial({color, roughness: metal ? 0.3 : 0.6, metalness: metal ? 0.8 : 0.05}));
+      m.position.set(x, y, z + sz / 2); m.castShadow = true; sm.add(m); return m;
+    };
+    blk(20.32, 2.54, 8.5, 0, 7.62, 0, 0x151515); blk(20.32, 2.54, 8.5, 0, -7.62, 0, 0x151515);
+    blk(22.52, 18, 1.0, 0, 0, 8.5, 0x1b2550);
+    blk(7.35, 8.94, 3.16, 8.585, 0, 9.5, 0xc8c8cc, true);
+    blk(5, 5, 0.9, -2.5, 0, 9.5, 0x202020);
+    blk(1.6, 5.2, 1.2, -9.26, 0, 9.5, 0xb8ad98);
+    g.add(sm); g.userData.supermini = sm;
+  }
+  b.holes.forEach(([x, y]) => {
+    const s = new THREE.Mesh(new THREE.CylinderGeometry(2.75, 2.75, 10, 6), mats.brass);
+    s.rotation.x = Math.PI / 2; s.position.set(x, y, b.z - 5); s.castShadow = true; g.add(s);
+  });
+  return g;
+}
+
+// Build one robot: root (Z-up CAD frame) with nested joint groups
+async function buildRobot(key, D) {
+  const root = new THREE.Group(); root.rotation.x = -Math.PI / 2;
+  const tilt = new THREE.Group(); root.add(tilt);
+  const joints = {}, explode = [];
+  D.joints.forEach(j => {
+    const g = new THREE.Group(); g.userData = {pivot: v3(j.pivot), axis: v3(j.axis).normalize(), parent: j.parent}; joints[j.id] = g;
+  });
+  D.joints.forEach(j => {
+    const g = joints[j.id], p = j.parent ? joints[j.parent] : null;
+    const base = p ? p.userData.pivot : new THREE.Vector3();
+    g.position.copy(g.userData.pivot).sub(base);
+    (p || tilt).add(g);
+  });
+  const meshes = await getJSON('cad/' + key + '_meshes.json', d => d.meshes[key]);
+  const b64 = (s, T) => { const bin = atob(s), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new T(u.buffer); };
+  const pending = D.parts.map(pt => new Promise(res => {
+    const M = meshes[pt.name]; if (!M) return res(null);
+    let geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(b64(M.p, Float32Array), 3));
+    geo.setIndex(new THREE.BufferAttribute(b64(M.i, Uint32Array), 1));
+    geo = geo.toNonIndexed(); geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, mats[pt.group] || mats.frame);
+    m.castShadow = true; m.receiveShadow = true; m.name = pt.name;
+    if (pt.joint) { const g = joints[pt.joint]; m.position.copy(g.userData.pivot).negate(); g.add(m); }
+    else tilt.add(m);
+    if (pt.name === 'plate_top') explode.push([m, 34]);
+    if (pt.name === 'battery') explode.push([m, 16]);
+    res(m);
+  }));
+  const board = makeBoard(D.board); tilt.add(board); explode.push([board, 60]);
+  (D.standoffs || []).forEach(([x, y]) => {
+    const s = new THREE.Mesh(new THREE.CylinderGeometry(3.1, 3.1, 20, 6), mats.brass);
+    s.rotation.x = Math.PI / 2; s.position.set(x, y, 13); s.castShadow = true; tilt.add(s); explode.push([s, 17]);
+  });
+  root.userData = {key, D, joints, tilt, explode, board};
+  return {root, ready: Promise.all(pending)};
+}
+
+function setJoint(R, id, deg) {
+  const g = R.userData.joints[id]; if (!g) return;
+  g.quaternion.setFromAxisAngle(g.userData.axis, deg * Math.PI / 180);
+}
+
+// ---- gaits ----
+function quadIK(D, x, depth, fwd) {
+  const L1 = D.L1, L2 = D.L2, d = Math.min(Math.hypot(x, depth), L1 + L2 - 0.5);
+  const k = Math.acos(Math.max(-1, Math.min(1, (d * d - L1 * L1 - L2 * L2) / (2 * L1 * L2))));
+  const fem = Math.atan2(x, depth) - Math.atan2(L2 * Math.sin(k), L1 + L2 * Math.cos(k));
+  return [fem * 180 / Math.PI * fwd, k * 180 / Math.PI * fwd];
+}
+function quadPose(R, t) {
+  const D = R.userData.D, T = 0.9, ph = (t / T) % 1, S = 46, dep = 70, lift = 18;
+  for (const n in D.legs) {
+    const s = (ph + (n === 'FL' || n === 'RR' ? 0 : 0.5)) % 1;
+    let x, d;
+    if (s < 0.5) { const u = s / 0.5; x = S / 2 - S * u; d = dep; }
+    else { const u = (s - 0.5) / 0.5; x = -S / 2 + S * (0.5 - 0.5 * Math.cos(u * Math.PI)); d = dep - Math.sin(u * Math.PI) * lift; }
+    const [h, k] = quadIK(D, x, d, D.legs[n].fwdHip);
+    setJoint(R, n + '_hip', h); setJoint(R, n + '_knee', k);
+  }
+  R.position.y = dep - D.hipZ;  // feet on the floor
+  R.userData.tilt.rotation.set(0, 0, 0);
+  return S / (T / 2);
+}
+// tilt group pivots about the grounded corner line: implement by nesting an offset group
+function prepTilt(R) {
+  const t = R.userData.tilt, inner = new THREE.Group();
+  while (t.children.length) inner.add(t.children[0]);
+  t.add(inner); R.userData.inner = inner;
+}
+function hexTilt(R, ang, pivotY, footZ) {
+  const t = R.userData.tilt, inner = R.userData.inner;
+  t.position.set(0, pivotY, footZ); t.rotation.set(ang, 0, 0);
+  inner.position.set(0, -pivotY, -footZ);
+}
+
+// ---- UI ----
+const robots = {};
+window.robotView = {camera, controls, robots, setJoint};
+let walking = !matchMedia('(prefers-reduced-motion: reduce)').matches, showTags = true, exGoal = 0, exT = 0;
+getJSON('cad/robots.json', d => d.robots).then(async J => {
+  for (const key of ['quad']) {
+    const {root, ready} = await buildRobot(key, J[key]);
+    robots[key] = root; scene.add(root);
+    await ready;
+    if (key === 'hex') prepTilt(root);
+  }
+  const find = (R, name) => { let f = null; R.traverse(o => { if (o.name === name) f = o; }); return f; };
+  tag('PCA9685 servo board', robots.quad.userData.board, new THREE.Vector3(-26, -14, 2));
+  tag('ESP32-C3 Super Mini', robots.quad.userData.board.userData.supermini, new THREE.Vector3(0, 0, 14));
+  tag('Femur', find(robots.quad, 'FL_femur'), new THREE.Vector3(0, 0, 0));
+  tag('Knee SG90', find(robots.quad, 'FL_knee_servo'));
+  tag('Hip bracket', find(robots.quad, 'FR_bracket'));
+  tag('1S LiPo', find(robots.quad, 'battery'));
+  document.getElementById('load').remove();
+  setRobot('quad');
+  requestAnimationFrame(frame);
+}).catch(e => { console.error(e); document.getElementById('load').textContent = 'Could not load the CAD parts (' + e.message + ').'; });
+
+function setRobot(k) {
+  cur = k;
+  for (const r in robots) robots[r].visible = r === k;
+  const s = INFO[k];
+  document.getElementById('ttl').textContent = s.title;
+  document.getElementById('sTitle').textContent = s.h2;
+  document.getElementById('sText').textContent = s.text;
+  document.getElementById('tParts').innerHTML = s.parts.map(([a, b, c]) => `<tr><td>${a}</td><td class="n">${b}</td><td class="n">${c}</td></tr>`).join('');
+  document.getElementById('tHw').innerHTML = s.hw.map(([a, b]) => `<tr><td>${a}</td><td class="n">${b}</td></tr>`).join('');
+  resetCam();
+}
+const bWalk = document.getElementById('bWalk'); bWalk.setAttribute('aria-pressed', walking);
+bWalk.onclick = () => { walking = !walking; bWalk.setAttribute('aria-pressed', walking); };
+const bExp = document.getElementById('bExp');
+bExp.onclick = () => { exGoal = exGoal ? 0 : 1; bExp.setAttribute('aria-pressed', !!exGoal); };
+const bTag = document.getElementById('bTag');
+bTag.onclick = () => { showTags = !showTags; bTag.setAttribute('aria-pressed', showTags); };
+document.getElementById('bCam').onclick = resetCam;
+
+function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(stage);
+const v = new THREE.Vector3(), bb = new THREE.Box3();
+let t = 0, prev = performance.now(), gridOff = 0;
+function frame(now) {
+  const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
+  if (walking) t += dt;
+  const R = robots[cur];
+  let speed;
+  if (cur === 'quad') speed = quadPose(R, t);
+  else {
+    const D = R.userData.D, T = 2.0, w = 2 * Math.PI * (t / T), T1 = Math.sin(w), A = 22, M = 20;
+    ['FL', 'RL'].forEach(n => setJoint(R, n, D.cornerFwd[n] * -A * Math.cos(w)));
+    ['FR', 'RR'].forEach(n => setJoint(R, n, D.cornerFwd[n] * A * Math.cos(w)));
+    setJoint(R, 'ML', D.midDown.ML * M * Math.max(T1, -1));
+    setJoint(R, 'MR', D.midDown.MR * M * -T1);
+    const cf = D.cornerFoot.FL[1], mf = D.midFoot.ML[1];
+    const ang = Math.atan2(13 * Math.abs(T1), mf + cf) * Math.sign(T1);
+    hexTilt(R, ang, -Math.sign(T1 || 1) * cf, D.footZ);
+    R.position.y = -D.footZ;
+    speed = 2 * A * Math.PI / 180 * 90 / T;
+  }
+  if (walking) { gridOff = (gridOff + speed * dt) % 25; grid.position.z = gridOff; }
+  exT += (exGoal - exT) * Math.min(1, dt * 6);
+  R.userData.explode.forEach(([o, d]) => { o.userData.z0 ??= o.position.z; o.position.z = o.userData.z0 + exT * d; });
+  controls.update();
+  renderer.render(scene, camera);
+  const w = stage.clientWidth, h = stage.clientHeight;
+  tags.forEach(tg => {
+    let vis = showTags && !!tg.obj, o = tg.obj;
+    while (o && vis) { vis = o.visible; o = o.parent; }
+    if (!vis) { tg.el.style.display = 'none'; return; }
+    bb.setFromObject(tg.obj); bb.getCenter(v); v.y = bb.max.y; v.add(tg.off.clone().applyAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2)).project(camera);
+    if (v.z > 1) { tg.el.style.display = 'none'; return; }
+    tg.el.style.display = '';
+    tg.el.style.left = ((v.x + 1) / 2 * w) + 'px'; tg.el.style.top = ((1 - v.y) / 2 * h) + 'px';
+  });
+  requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+{
+ "quad_parts": [
+  {
+   "part": "plate_bottom",
+   "qty": 1,
+   "size": "130 x 80 x 3",
+   "grams": 17.0
+  },
+  {
+   "part": "plate_top",
+   "qty": 1,
+   "size": "130 x 80 x 3",
+   "grams": 16.6
+  },
+  {
+   "part": "hip_bracket",
+   "qty": 4,
+   "size": "38 x 20 x 19",
+   "grams": 3.0
+  },
+  {
+   "part": "femur",
+   "qty": 4,
+   "size": "77 x 20 x 6",
+   "grams": 3.6
+  },
+  {
+   "part": "tibia",
+   "qty": 4,
+   "size": "62 x 15 x 5",
+   "grams": 1.9
+  },
+  {
+   "part": "plate_bottom_3mm.dxf",
+   "entities": {
+    "LINE": 8,
+    "CIRCLE": 8,
+    "ARC": 8
+   }
+  },
+  {
+   "part": "plate_top_3mm.dxf",
+   "entities": {
+    "LINE": 10,
+    "CIRCLE": 12,
+    "ARC": 10
+   }
+  }
+ ],
+ "quad_board_step": true,
+ "quad_stand": {
+  "hip_deg": 51.8,
+  "knee_deg": -91.7,
+  "ground_clearance_mm": 57.0,
+  "feet": [
+   [
+    51.4,
+    74.9,
+    -57.0
+   ],
+   [
+    -51.4,
+    74.9,
+    -57.0
+   ],
+   [
+    51.4,
+    -74.9,
+    -57.0
+   ],
+   [
+    -51.4,
+    -74.9,
+    -57.0
+   ]
+  ]
+ },
+ "quad_clash": "none",
+ "quad_gait": {
+  "x=-25,d=70": [
+   67.1,
+   -84.5
+  ],
+  "x=25,d=70": [
+   27.8,
+   -84.5
+  ],
+  "x=0,d=50": [
+   70.5,
+   -121.0
+  ]
+ }
+}

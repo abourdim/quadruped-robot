@@ -1,0 +1,55 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "9b6eb1c5-b712-4b7f-b162-ea7c1c0ffe7e")
+	(paper "A4")
+	(title_block
+		(title "Quadruped femur PCB (mechanical part)")
+		(date "2026-12-15")
+		(rev "v1")
+		(company "4legs_6legs_robot")
+	)
+	(lib_symbols)
+	(rectangle
+		(start 25.4 25.4)
+		(end 190.5 101.6)
+		(stroke
+			(width 0.25)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "94993750-78e4-4a0d-8bbe-d2b912263240")
+	)
+	(text "NO CIRCUIT - MECHANICAL PART"
+		(exclude_from_sim no)
+		(at 30.48 30.48 0.0000)
+		(effects
+			(font
+				(size 2.5 2.5)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "d1de53e3-9a54-4aeb-9584-77679b0ffcdc")
+	)
+	(text "This board is the quadruped femur, made from bare FR4.\nIt has no copper, no components and no nets, so this sheet stays empty.\n\nTwo 1.6 mm layers (A = horn side, B = servo side) glued into one 3.2 mm part.\nThe outline, cut-outs and M2 holes live only in quad_femur_pcb.kicad_pcb.\n\nThe board is generated: edit mechanical/src/cadlib.py, then run\n  mechanical/src: freecad.cmd femur_pcb.py\n  repo root:      python3 generator/femur_board.py\nDo not run \"Update PCB from Schematic\": there is nothing to transfer.\n\nSee README.md in this folder for ordering and assembly."
+		(exclude_from_sim no)
+		(at 30.48 40.64 0.0000)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "50830da8-4321-49e2-918d-1e253730711b")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
