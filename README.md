@@ -6,6 +6,11 @@ A small four-legged walking robot: 8 SG90 servos (hip + knee per leg), a 1S LiPo
 
 Everything to build it is here: the controller board ready to order, the frame as print-ready STLs, the firmware, and the scripts that generate all of it.
 
+## Workshop kit
+
+Running a one-day build workshop (ages 12 and up)? The workshop kit has teasers, a kids' mission book, a facilitator guide and 9:16 videos, in French, English and Arabic:
+**[abourdim.github.io/workshop-diy-kits/quadruped-robot](https://abourdim.github.io/workshop-diy-kits/quadruped-robot/)** (sources: [workshop-diy-kits](https://github.com/abourdim/workshop-diy-kits/tree/main/quadruped-robot)).
+
 ## What's in the repo
 
 | Folder | Contents |
