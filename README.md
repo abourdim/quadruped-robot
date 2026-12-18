@@ -1,6 +1,6 @@
 # Quadruped robot
 
-A small four-legged walking robot: 8 SG90 servos (hip + knee per leg), a 1S LiPo charged over USB-C, and an ESP32-C3 Super Mini driving the servos through a PCA9685. You control it over Wi-Fi from a phone.
+A small four-legged walking robot: 8 SG90 servos (hip + knee per leg), one 18650 cell charged over USB-C, and an ESP32-C3 Super Mini driving the servos through a PCA9685. You control it over Wi-Fi from a phone.
 
 ![assembly](mechanical/quadruped/tinkercad/preview.png)
 

@@ -109,5 +109,13 @@ for v in [t for t in b.GetTracks() if t.GetClass() == 'PCB_VIA' and t.IsLocked()
             if z.IsOnLayer(L) and z.GetFilledPolysList(L).Contains(v.GetPosition())}
     if len(lay) < 2: b.Remove(v); gone += 1
 if gone: print('unused locked vias removed', gone); filler.Fill(b.Zones())
+# a stitching via that only sits in small GND islands (boxed in by other copper) joins nothing: take it out
+def piece_area(L, pos):
+    ps = [z for z in gz if z.IsOnLayer(L)][0].GetFilledPolysList(L)
+    return max([ps.Outline(i).Area() for i in range(ps.OutlineCount()) if ps.Outline(i).PointInside(pos)] or [0])
+lone = [v for v in b.GetTracks() if v.GetClass() == 'PCB_VIA' and not v.IsLocked() and v.GetNetname() == 'GND'
+        and all(piece_area(L, v.GetPosition()) < mm(3) * mm(3) for L in (F, B))]
+for v in lone: b.Remove(v)
+if lone: print('isolated stitching vias removed', len(lone)); filler.Fill(b.Zones())
 pcbnew.SaveBoard(pcb, b)
 print('tracks', len(b.GetTracks()), 'zones', len(b.Zones()))

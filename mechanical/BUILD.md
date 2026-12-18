@@ -1,6 +1,6 @@
 # Quadruped: mechanical build guide
 
-A four-legged frame for 8 SG90 micro servos (hip + knee per leg), carrying the `quadruped_controller` board (ESP32-C3 Super Mini + PCA9685, 5.2 V boost) and a 1S LiPo.
+A four-legged frame for 8 SG90 micro servos (hip + knee per leg), carrying the `quadruped_controller` board (ESP32-C3 Super Mini + PCA9685, 5.2 V boost) and one 18650 cell.
 
 Every part can be 3D printed. The two body plates can instead be laser-cut from 3 mm acrylic or plywood.
 
@@ -24,7 +24,9 @@ The board takes a plug-in ESP32-C3 Super Mini (22.5 × 18 mm, USB-C) instead of 
 - **Orientation:** plug it in with its parts facing up and its USB-C at the board edge. Before the first power-up, check that the pin printed **5V** on the underside of your Super Mini lands on the **5V** label printed on the board. The board labels match the print on the Super Mini's underside. Some pinout drawings online are mirrored, so trust the print on your own board: plugged in reversed, the 3.3 V and 5 V supplies land on GPIO pins.
 - **Height:** the Super Mini stands about 13 mm above the board, and its USB-C plug needs the board edge clear.
 - **Programming:** always through the Super Mini's own USB-C. Its blue LED (GPIO8), BOOT (GPIO9) and RESET buttons replace the ones on the old board.
-- **Power:** the board's 3.3 V regulator feeds the Super Mini's 3V3 pin, and its 5V pin is not connected. The board's own USB-C is now for charging only; programming goes through the Super Mini.
+- **Power:** the board's 3.3 V regulator feeds the Super Mini's 3V3 pin, and its 5V pin is not connected. The board's own 6-pin USB-C is for charging only; programming goes through the Super Mini.
+- **Top edge:** all the plugs and the switch are on the same edge as the Super Mini's USB-C. From left to right: SW1 on/off switch, J12 battery terminal, J1 battery JST, Super Mini USB-C, J2 charging USB-C.
+- **On/off switch (SW1):** ON powers the servo boost and the 3.3 V regulator. OFF leaves only the charger on the cell, so USB-C still charges it with the robot off. Before first use, check with a meter which slider position connects the middle pin to the right-hand pin (that is ON); the silkscreen assumes the right-hand position.
 
 Firmware with Wi-Fi control and a calibration page is in [firmware/](../firmware/README.md). Board ordering and the full shopping list are in [ORDERING.md](../ORDERING.md).
 
@@ -82,12 +84,12 @@ The build re-runs the clearance check and rewrites every STL, STEP, DXF and the 
 - ESP32-C3 Super Mini and 2 × 1 × 8 female headers (8.5 mm).
 - Servo screws from the servo bags.
 - A 10 mm Velcro strap.
-- 1S LiPo, max 54 × 40 × 18 mm, 1000 mAh or more and rated for at least 7 A continuous (see [ORDERING.md](../ORDERING.md)). A plain 103450 cell is not enough for the servo peaks.
+- One 18650 cell in a single-cell holder, max 77 × 21 × 19.5 mm (see [ORDERING.md](../ORDERING.md)).
 
 **Assembly**
 1. Screw a hip servo into each bracket from the outside. The tabs sit on the outer face and the shaft points outward, toward the front for front legs and the rear for rear legs.
 2. Sandwich the four brackets between the plates with the M3 × 30 bolts. The bracket walls sit flush with the plate edges.
-3. Strap the battery to the bottom plate through the two slots.
+3. Strap the 18650 holder to the bottom plate through the two slots, lengthwise (front to back). Run its leads up to the board's top edge: JST PH plug into J1, or bare wires into the J12 terminal, + on the right-hand pin.
 4. Fit the knee servo through the femur's cut-out from the outside and screw it on. Its shaft points outward, the same side as the tab face.
 5. Centre all servos (1500 µs) before fitting any horn. Then fit the horns so that, with the servo centred, the leg is in its standing pose:
    - femur tilted about 52° back from vertical (knee pointing backward);

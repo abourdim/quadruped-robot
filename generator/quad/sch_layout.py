@@ -1,20 +1,25 @@
 # Schematic layout for gen_sch_blocks.py: parts in framed functional blocks (A3, mm).
 POWER = {'GND': 'power:GND', '+3V3': 'power:+3V3', 'VBUS': 'power:VBUS',
-         'VBAT': 'power:VCC', 'SYS': 'power:VCC', 'VSERVO': 'power:VCC'}
+         'VBAT': 'power:VCC', 'SYS': 'power:VCC', 'VSERVO': 'power:VCC', 'VBST': 'power:VCC'}
 
 BLOCKS = [
-    ('Battery input + reverse protection', 15.24, 20.32, 86.36, 104.14),
+    ('18650 input, protection, on/off', 15.24, 20.32, 86.36, 160.02),
     ('USB-C input + charger with power path (BQ24075)', 91.44, 20.32, 246.38, 104.14),
     ('5.2 V servo rail: boost (TPS61089)', 251.46, 20.32, 406.4, 104.14),
-    ('3.3 V regulator (AP2112K)', 15.24, 114.3, 86.36, 165.1),
-    ('Mounting holes', 15.24, 172.72, 86.36, 198.12),
+    ('3.3 V regulator (AP2112K)', 15.24, 167.64, 86.36, 210.82),
+    ('Mounting holes', 15.24, 215.9, 86.36, 238.76),
     ('ESP32-C3 Super Mini, battery sense, AUX header', 91.44, 114.3, 228.6, 236.22),
     ('PWM driver (PCA9685, I2C 0x40) + 8 servo outputs', 233.68, 114.3, 406.4, 236.22),
 ]
 
 PLACE = {
     # battery input
-    'J1': (25.4, 50.8, 180), 'Q1': (58.42, 50.8, 90), 'R1': (58.42, 63.5, 0), 'C1': (76.2, 55.88, 0),
+    'J1': (22.86, 58.42, 180), 'J12': (22.86, 71.12, 180),
+    'Q1': (33.02, 33.02, 90), 'R1': (43.18, 48.26, 0), 'Q3': (68.58, 33.02, 90), 'R35': (60.96, 50.8, 0),
+    'C1': (78.74, 50.8, 0),
+    'R33': (30.48, 91.44, 0), 'C23': (30.48, 109.22, 0), 'U6': (53.34, 99.06, 0), 'R34': (73.66, 104.14, 0),
+    'Q2': (55.88, 124.46, 0),
+    'SW1': (71.12, 147.32, 0), 'R36': (40.64, 144.78, 0),
     # USB-C + charger
     'J2': (111.76, 60.96, 0), 'R5': (134.62, 60.96, 0), 'R4': (142.24, 60.96, 0),
     'U1': (180.34, 63.5, 0), 'C3': (160.02, 35.56, 0), 'C4': (203.2, 35.56, 0), 'C5': (218.44, 35.56, 0),
@@ -27,9 +32,9 @@ PLACE = {
     'C6': (264.16, 40.64, 0), 'C7': (279.4, 40.64, 0),
     'C12': (360.68, 40.64, 0), 'C13': (370.84, 40.64, 0), 'C14': (381.0, 40.64, 0), 'C15': (391.16, 40.64, 0),
     # 3.3 V
-    'U3': (53.34, 137.16, 0), 'C16': (30.48, 139.7, 0), 'C17': (73.66, 139.7, 0),
+    'U3': (53.34, 190.5, 0), 'C16': (30.48, 193.04, 0), 'C17': (73.66, 193.04, 0),
     # holes
-    'H1': (27.94, 185.42, 0), 'H2': (40.64, 185.42, 0), 'H3': (53.34, 185.42, 0), 'H4': (66.04, 185.42, 0),
+    'H1': (27.94, 228.6, 0), 'H2': (40.64, 228.6, 0), 'H3': (53.34, 228.6, 0), 'H4': (66.04, 228.6, 0),
     # MCU
     'U5': (160.02, 182.88, 0), 'J11': (215.9, 218.44, 0),
     'R2': (106.68, 177.8, 0), 'R3': (106.68, 190.5, 0), 'C2': (116.84, 187.96, 0),
@@ -44,15 +49,21 @@ for i in range(8):
     PLACE[f'R{25 + i}'] = (340.36, round(y, 2), 90)
     PLACE[f'J{3 + i}'] = (375.92, round(y - 2.54, 2), 0)
 
-FLAGS = {'#FLG01': ('BAT_IN', 40.64, 43.18, 0), '#FLG02': ('GND', 25.4, 154.94, 0),
-         '#FLG03': ('VBUS', 40.64, 160.02, 180)}
-PORTS = {'SERVO_EN': [(271.78, 71.12, 'left'), (195.58, 175.26, 'right')],
+FLAGS = {'#FLG01': ('BAT_IN', 35.56, 81.28, 0), '#FLG02': ('GND', 22.86, 205.74, 0),
+         '#FLG03': ('VBUS', 99.06, 43.18, 0), '#FLG04': ('BAT_N', 40.64, 116.84, 0),
+         '#FLG05': ('VBST', 83.82, 27.94, 0), '#FLG06': ('DW_VCC', 20.32, 104.14, 0)}
+PORTS = {'BAT_IN': [(27.94, 81.28, 'left')], 'BAT_N': [(27.94, 119.38, 'left')],
+         'SERVO_EN': [(271.78, 71.12, 'left'), (195.58, 175.26, 'right')],
          'I2C_SCL': [(203.2, 167.64, 'right')], 'I2C_SDA': [(185.42, 205.74, 'right')]}
 # AUX header: a label on each pin, as usual for a connector
 PIN_LABELS = {'IO2': ['U5.6', 'J11.5', 'R21.2'], 'IO3': ['U5.5', 'J11.6'], 'IO20': ['U5.15', 'J11.7'],
-              'IO21': ['U5.16', 'J11.8'], 'I2C_SDA': ['J11.3'], 'I2C_SCL': ['J11.4']}
+              'IO21': ['U5.16', 'J11.8'], 'I2C_SDA': ['J11.3'], 'I2C_SCL': ['J11.4'],
+              # battery connectors: a label on each pin, the two inputs sit in parallel
+              'BAT_IN': ['J1.1', 'J12.1'], 'BAT_N': ['J1.2', 'J12.2']}
 NOTE_POS = (17.78, 246.38)
 # Q1: name right, value left, both above the symbol
 FIELD_POS = {'Q1': {'Reference': (5.08, -6.35, None), 'Value': (-5.08, -6.35, None)}}
 # readable names kept on a few wired nets (small local labels)
-NET_NAMES = ['BAT_IN', 'CHG', 'PGOOD']
+NET_NAMES = ['CHG', 'PGOOD', 'SW_ON', 'LDO_EN']
+FIELD_POS['Q3'] = {'Reference': (5.08, -6.35, None), 'Value': (-5.08, -6.35, None)}
+FIELD_POS['SW1'] = {'Reference': (-7.62, -2.54, None), 'Value': (-7.62, 0.0, None)}
