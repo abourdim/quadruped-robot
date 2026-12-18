@@ -355,6 +355,18 @@
       {
         "netclass": "Power",
         "pattern": "SYS"
+      },
+      {
+        "netclass": "HighCurrent",
+        "pattern": "Net-(J1-Pin_2)"
+      },
+      {
+        "netclass": "HighCurrent",
+        "pattern": "Net-(U2-SW)"
+      },
+      {
+        "netclass": "HighCurrent",
+        "pattern": "/BAT_IN"
       }
     ]
   },
