@@ -10,7 +10,7 @@ The controller board (rev B, ESP32-C3 Super Mini) is routed and passes KiCad's e
 | `quadruped_controller_hand_solder.csv` | through-hole parts you solder yourself |
 | `quadruped_controller_bom.csv`, `_schematic.pdf`, `.step`, `_3d_top.png` | full BOM, schematic, 3D model, preview |
 
-The LCSC numbers were checked on jlcpcb.com/parts on **2026-12-15** (stock changes daily). They are also stored in each schematic symbol's `LCSC` field, and `generator/lcsc.py` holds the table.
+The LCSC numbers were checked on jlcpcb.com/parts on **2026-12-15**, and Q1 and R16 again on **2026-12-18** (stock changes daily). They are also stored in each schematic symbol's `LCSC` field, and `generator/lcsc.py` holds the table.
 
 ## 1. PCB order (JLCPCB or similar)
 
@@ -18,19 +18,19 @@ The LCSC numbers were checked on jlcpcb.com/parts on **2026-12-15** (stock chang
 - Assembly: top side only. Upload `quadruped_controller_jlc_bom.csv` and `quadruped_controller_jlc_cpl.csv`.
 - In JLCPCB's placement preview, check the rotation of the polarised and multi-pin parts before you confirm: electrolytic capacitors, diodes, LEDs, SOT-23 and QFN chips, the USB-C socket. Rotation offsets between KiCad and JLCPCB are common and they fix them on request.
 
-Extended parts (JLCPCB charges a small loading fee for each), 12 in all:
+Extended parts (JLCPCB charges a small loading fee for each), 11 in all:
 - 470 µF capacitor
 - green LED
 - USB-C socket
 - 1.5 µH inductor
-- AO4407A MOSFET
+- DMP2022LSS MOSFET
 - BQ24075 charger
 - TPS61089 boost
 - AP2112K regulator
 - PCA9685
-- 910 Ω, 301 kΩ and 127 kΩ resistors
+- 910 Ω and 301 kΩ resistors
 
-The 1.1 kΩ resistor is a "preferred" extended part, with no fee in Economic assembly.
+The 1.1 kΩ and 160 kΩ resistors are "preferred" extended parts, with no fee in Economic assembly.
 
 ### Stock notes (2026-12-15)
 
@@ -38,7 +38,8 @@ The 1.1 kΩ resistor is a "preferred" extended part, with no fee in Economic ass
 |---|---|
 | Bourns SRP7028A-1R5M (L1, C5355649) | Only about 34 in stock: enough for a few boards. If it runs out, Sunltech SLO0630H1R5MTT (C207837, 18 A / 9.5 A) is the suggested replacement, but its size is 7.1 × 6.6 mm: compare its pads with the SRP7028A footprint first. |
 | AP2112K-3.3 (C23380830) | The genuine Diodes part is out of stock at JLCPCB; the BOM uses the TECH PUBLIC drop-in clone. |
-| 127 kΩ (R16) | Uses FOJAN C2930062 (well stocked) instead of the low-stock UNI-ROYAL part. |
+| DMP2022LSS-13 (Q1, C154919) | Reverse-battery P-MOSFET, chosen because it is specified at low gate drive: 16 mΩ at −4.5 V, 22 mΩ at −2.5 V, threshold −0.6 to −1.1 V. Its gate only ever sees the cell voltage. The previous AO4407A is specified only down to −6 V and can stay half-on from a 1S cell. About 7000 in stock (2026-12-18). Any replacement needs R<sub>DS(on)</sub> specified at −2.5 V and the S-S-S-G / D-D-D-D SO-8 pinout. |
+| 160 kΩ (R16, C22813) | Sets the boost's peak switch current to about 6.4 A typical (5.8–7.1 A), down from 8.1 A with the earlier 127 kΩ. That bounds the battery current. |
 | 470 µF electrolytic | Rubycon 16TZV470M8X10.5 (C88736, 16 V). |
 
 ### Optional: PCB femurs
@@ -60,7 +61,7 @@ The 1.1 kΩ resistor is a "preferred" extended part, with no fee in Economic ass
 | Item | Qty |
 |---|---|
 | SG90 servo (with horns and screws) | 8 |
-| LiPo battery with XT30 plug | 1S, about 2000 mAh (103450), max 54 × 40 × 18 mm |
+| LiPo battery with XT30 plug | 1S, 1000 mAh or more, rated for **at least 7 A continuous** (for example 1000 mAh 10C or 1500 mAh 5C), max 54 × 40 × 18 mm. Prefer a pack with a protection circuit. A plain 103450 cell is usually rated 1–2C (2–4 A) and its protection trips when the servos peak. |
 | Battery charger | none: the board charges over USB-C |
 | M3 × 30 bolts + nyloc nuts (hip brackets) | 8 + 8 |
 | M3 × 10 standoffs + M3 × 6 screws (board) | 4 + 8 |
