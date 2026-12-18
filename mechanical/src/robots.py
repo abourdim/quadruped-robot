@@ -25,11 +25,14 @@ class Quad:
     L1, L2 = 45.0, 55.0                  # hip->knee, knee->foot
     TF, TT = 6.0, 5.0                    # femur / tibia thickness
     BOLT_Z = -15.0                       # bracket bolts 15 mm in from the plate edge (clear of PCB holes)
-    BOARD = dict(w=74.0, h=66.0, holes=[(4, 62), (70, 62), (17.5, 25.5), (49.5, 42.5)],
+    # 80 x 91 board; the 18650 holder sits on its rear strip, and the holder's own centre hole (40, 78.5) is the
+    # fifth standoff. cx: the PCB x on the robot's centre line (37, the Super Mini), so the board's 6 mm extension
+    # overhangs the plate on the right instead of pushing the left holes to the plate edge.
+    BOARD = dict(w=80.0, h=91.0, cx=37.0, holes=[(4, 62), (70, 62), (17.5, 25.5), (49.5, 42.5), (40, 78.5)],
                  step='quadruped_controller/fab/quadruped_controller.step',
                  tex='quad_board.jpg',
                  supermini=(37.0, 10.76))          # ESP32-C3 Super Mini centre, PCB coords (USB toward PCB y=0)
-    BATTERY = (77.0, 21.0, 19.5)         # one 18650 in a single-cell holder, placeholder block (see ORDERING.md)
+    CELL = (40.0, 78.5, 9.3, 65.2)       # 18650 in the on-board holder: PCB centre x, y, radius, length (along PCB x)
     LEGS = [('FL', 1, 1), ('RL', -1, 1), ('FR', 1, -1), ('RR', -1, -1)]
 
     PCB_T = 1.6                          # FR4 thickness for the PCB femur option
@@ -43,7 +46,7 @@ class Quad:
 
     @staticmethod
     def board_xy(bx, by):                # PCB coords -> robot XY (USB at the front)
-        return (Quad.BOARD['h'] / 2 - by, Quad.BOARD['w'] / 2 - bx)
+        return (Quad.BOARD['h'] / 2 - by, Quad.BOARD.get('cx', Quad.BOARD['w'] / 2) - bx)
 
     # ---- frames ----
     def hip_S(self, sx, sy):
@@ -92,11 +95,10 @@ class Quad:
         bot = rounded_poly_plate(pts, 0, PLATE_T, self.R)
         top = rounded_poly_plate(pts, TOP_Z, TOP_Z + PLATE_T, self.R)
         bh = [zcyl(M3_CLEAR / 2, p.x, p.y, -1, 40) for p in bolts]
-        strap = [capsule((-8, s * 21), (8, s * 21), 1.6, -1, 40) for s in (-1, 1)]
         boardh = [zcyl(1.6, *self.board_xy(*h), -1, 40) for h in self.BOARD['holes']]
-        slots = [capsule((-20, s * 30), (0, s * 30), 2.5, -1, 40) for s in (-1, 1)] + \
+        slots = [capsule((-8, s * 30), (12, s * 30), 2.5, -1, 40) for s in (-1, 1)] + \
                 [capsule((-45, -6), (-45, 6), 3.0, -1, 40)]
-        return cut(bot, bh + strap), cut(top, bh + boardh + slots)
+        return cut(bot, bh), cut(top, bh + boardh + slots)
 
     # ---- assembly ----
     def assembly(self, a_hip=0.0, a_knee=0.0, pilot=PILOT_PRINT, legs_only=False):
@@ -106,8 +108,10 @@ class Quad:
         bot, top = self.plates(pilot)
         if not legs_only:
             P += [('plate_bottom', bot, 'frame', None), ('plate_top', top, 'frame', None)]
-            bx, by, bz = self.BATTERY
-            P.append(('battery', box(-bx / 2, bx / 2, -by / 2, by / 2, PLATE_T, PLATE_T + bz), 'battery', None))
+            cx, cy, r, ln = self.CELL                # cell axis along PCB x = robot Y, 1.2 mm above the board top
+            x, y = self.board_xy(cx, cy)
+            zc = TOP_Z + PLATE_T + BOARD_STANDOFF + 1.6 + 1.2 + r
+            P.append(('battery', cyl(r, (x, y - ln / 2, zc), (0, 1, 0), ln), 'battery', None))
         br, fe, ti, sv = self.bracket(), self.femur(), self.tibia(), sg90_model()
         hn = horn_model(0)
         for (n, sx, sy) in self.LEGS:

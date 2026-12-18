@@ -70,7 +70,7 @@ const INFO = {
     title: 'Quadruped, 8 × SG90', h2: 'Quadruped frame',
     text: 'Each leg has a hip servo that swings it fore and aft and a knee servo carried on the femur. The trot gait moves diagonal legs together; the foot path comes from two-link inverse kinematics on the real link lengths (45 mm femur, 55 mm tibia). Standing height leaves 57 mm under the body.',
     parts: [['Bottom plate (print or 3 mm laser-cut)', 1, '130 × 80 × 3'], ['Top plate (print or 3 mm laser-cut)', 1, '130 × 80 × 3'], ['Hip bracket', 4, '38 × 20 × 19'], ['Femur', 4, '77 × 20 × 6'], ['Tibia', 4, '62 × 15 × 5']],
-    hw: [['SG90 servos', '8'], ['M3 × 30 bolt + nyloc nut (brackets)', '8'], ['M3 × 10 standoff + 2 × M3 × 6 (board)', '4'], ['ESP32-C3 Super Mini + 2 × 1×8 female header', '1'], ['M2 self-tapping, from the servo bags', '16 + horn screws'], ['1S LiPo, max 54 × 40 × 18 mm', '1'], ['Velcro strap 10 mm', '1']]
+    hw: [['SG90 servos', '8'], ['M3 × 30 bolt + nyloc nut (brackets)', '8'], ['M3 × 10 standoff + 2 × M3 × 6 (board)', '5'], ['ESP32-C3 Super Mini + 2 × 1×8 female header', '1'], ['M2 self-tapping, from the servo bags', '16 + horn screws'], ['18650 cell (in the board\'s holder)', '1']]
   },
   hex: {
     title: 'Hexapod, 6 × SG90', h2: 'Hexapod frame',
@@ -136,7 +136,8 @@ function tag(text, obj, off) {
 // Board: textured top face mapped from PCB coords, robot X = h/2 - by, Y = w/2 - bx
 function makeBoard(b) {
   const g = new THREE.Group();
-  const P = (bx, by, z) => [b.h / 2 - by, b.w / 2 - bx, z];
+  const cx = b.cx !== undefined ? b.cx : b.w / 2;   // PCB x on the robot's centre line
+  const P = (bx, by, z) => [b.h / 2 - by, cx - bx, z];
   const z = b.z + 1.6;
   const geo = new THREE.BufferGeometry();
   const c = [P(0, 0, z), P(b.w, 0, z), P(b.w, b.h, z), P(0, b.h, z)];
@@ -147,7 +148,7 @@ function makeBoard(b) {
   const top = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({map: t, roughness: 0.55, side: THREE.DoubleSide}));
   g.add(top);
   const edge = new THREE.Mesh(new THREE.BoxGeometry(b.h, b.w, 1.6), new THREE.MeshStandardMaterial({color: 0x1f3a26}));
-  edge.position.set(0, 0, b.z + 0.8); edge.castShadow = true; g.add(edge);
+  edge.position.set(0, cx - b.w / 2, b.z + 0.8); edge.castShadow = true; g.add(edge);
   if (b.supermini) {   // plug-in ESP32-C3 Super Mini on 8.5 mm female headers, USB-C toward the front (+X)
     const sm = new THREE.Group(), z0 = b.z + 1.6;
     sm.position.set(b.supermini[0], b.supermini[1], z0);
@@ -264,7 +265,7 @@ getJSON('cad/robots.json', d => d.robots).then(async J => {
   tag('Femur', find(robots.quad, 'FL_femur'), new THREE.Vector3(0, 0, 0));
   tag('Knee SG90', find(robots.quad, 'FL_knee_servo'));
   tag('Hip bracket', find(robots.quad, 'FR_bracket'));
-  tag('1S LiPo', find(robots.quad, 'battery'));
+  tag('18650 cell', find(robots.quad, 'battery'));
   document.getElementById('load').remove();
   setRobot('quad');
   requestAnimationFrame(frame);

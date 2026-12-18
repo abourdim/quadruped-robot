@@ -22,7 +22,7 @@ def board_shape(R, z):                    # controller STEP from KiCad, on its s
     bb = (sub[0] if sub else s).BoundBox
     s.translate(V(-(bb.XMin + bb.XMax) / 2, -(bb.YMin + bb.YMax) / 2, -bb.ZMin))
     s.rotate(V(0, 0, 0), V(0, 0, 1), -90)
-    s.translate(V(0, 0, z))
+    s.translate(V(*R.board_xy(w / 2, h / 2), z))   # board centre, if the board is not centred on the robot
     return s
 
 zb = TOP_Z + PLATE_T + BOARD_STANDOFF

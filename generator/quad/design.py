@@ -16,13 +16,16 @@ def CP(ref, val, a, b, pos): P(ref, 'Device:C_Polarized', val, CPE, pos, {'1': a
 G = 'GND'
 
 # ---------------- 1S battery input: 18650 cell, DW01A protection, reverse protection, on/off switch ----------------
-# Same inputs as the pwr_18650_ip5306 board: a JST PH 2.0 lead (J1) or a 2.54 mm screw terminal (J12), pin 1 = +.
-# Use one at a time. JST PH is rated 2 A, the terminal 6 A: use the terminal when the servos work hard.
+# Same inputs as the pwr_18650_ip5306 board: the on-board holder (BT1), a JST PH 2.0 lead (J1) or a 2.54 mm screw
+# terminal (J12), pin 1 = +. Use one at a time. JST PH is rated 2 A, the terminal 6 A: use the terminal when the servos work hard.
 BATJ = {'1': 'BAT_IN', '2': 'BAT_N'}
 P('J1', 'Connector_Generic:Conn_01x02', 'JST PH BAT', 'Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal',
   (25.4, 35.56), BATJ)
 P('J12', 'Connector_Generic:Conn_01x02', 'PHOENIX BAT', 'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal',
   (25.4, 50.8), BATJ)
+# On-board 18650 holder (same part as BT1 on the power board, pad 1 = +), along the board's bottom edge.
+P('BT1', 'Device:Battery_Cell', '18650 holder', 'BattParts:BatteryHolder_18650_CentreHole_M3', (60.96, 63.5),
+  {'1': 'BAT_IN', '2': 'BAT_N'})
 # Cell protection in the minus lead, as on the power board: DW01A + dual N-FET (8205A). Over-charge 4.30 V,
 # over-discharge 2.5 V, over-current 150 mV across both FETs (~3 A), short circuit.
 P('U6', 'Battery_Management:DW01A', 'DW01A', 'Package_TO_SOT_SMD:SOT-23-6', (45.72, 96.52),

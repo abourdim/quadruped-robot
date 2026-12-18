@@ -44,6 +44,7 @@ The AO3401A and 2N7002 MOSFETs and the 2 Ω and 100 Ω resistors are basic parts
 | AO3401A (Q3, C15127) + 2N7002 (Q4, Q5, C8545) | Q3 switches the IP5306's 5 V onto the servo rail when the firmware sets SERVO_EN (via Q4). Q5 presses the IP5306's KEY for the firmware: an open-drain switch, so KEY stays released when SW1 is OFF and the ESP32 is unpowered. |
 | HRO TYPE-C-31-M-17 (J2, C283540) | 6-pin power-only USB-C for charging (VBUS, GND, CC1, CC2), same part as the pwr_18650_ip5306 board. Programming stays on the Super Mini's own USB-C. |
 | 470 µF electrolytic | Rubycon 16TZV470M8X10.5 (C88736, 16 V). |
+| 18650 holder (BT1) | On the board's rear strip, the same holder as BT1 on the pwr_18650_ip5306 board. The board grew from 74 × 66 to 80 × 91 mm to carry it. Its leads run to J1 up the right edge and under the Super Mini, about 60 mΩ for both together, so about 0.2 V is lost at the 3.2 A peak (0.06 V at 1 A). Pad 1 (left end, marked +) is assumed to be +, as on the power board: check your holder with a meter before you solder it. |
 
 ### Optional: PCB femurs
 
@@ -60,17 +61,17 @@ The AO3401A and 2N7002 MOSFETs and the 2 Ω and 100 Ω resistors are basic parts
 | JST PH 2-pin socket, right angle, S2B-PH-K (J1, battery) | 1 | same part as on the pwr_18650_ip5306 board |
 | 2-pin screw terminal, 2.54 mm, Phoenix MPT 0,5/2-2,54 (J12, battery, alternative to J1) | 1 | same part as on the pwr_18650_ip5306 board |
 | SK12D07VG4 slide switch (SW1, on/off) | 1 | same part as on the pwr_18650_ip5306 board |
+| 18650 holder, PCB pins 72.9 mm apart, one M3 centre hole (BT1) | 1 | LCSC C5339083, same part as on the pwr_18650_ip5306 board |
 
 ## 3. Everything else
 
 | Item | Qty |
 |---|---|
 | SG90 servo (with horns and screws) | 8 |
-| 18650 Li-ion cell + single-cell holder with leads | 1 cell, rated for at least 5 A continuous. Holder max 77 × 21 × 19.5 mm (it sits between the plates). Wire the holder to a JST PH plug for J1, or into the J12 terminal: **pin 1 / + is the right-hand pin** of both, marked on the board. Use only one of the two connectors. |
+| 18650 Li-ion cell | 1 cell, rated for at least 5 A continuous, in the board's holder (BT1), + toward the + mark. J1 (JST PH) and J12 (terminal) are for an outside cell or pack instead: **pin 1 / + is the right-hand pin** of both, marked on the board. Use one source at a time: take the cell out of BT1 before you plug anything into J1 or J12. |
 | Battery charger | none: the board charges over USB-C |
 | M3 × 30 bolts + nyloc nuts (hip brackets) | 8 + 8 |
-| M3 × 10 standoffs + M3 × 6 screws (board) | 4 + 8 |
-| Velcro strap, 10 mm | 1 |
+| M3 × 10 standoffs + M3 × 6 screws (board) | 5 + 9, plus 1 × M3 × 8 through the holder's centre hole |
 | PLA or PETG filament (or 3 mm acrylic/plywood for the two plates) | under 150 g |
 | USB-C cable (programming and charging) | 1 |
 

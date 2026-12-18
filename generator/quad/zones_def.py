@@ -41,7 +41,24 @@ LOCKED_TRACKS += [
     ('BAT_N', 15.26, 3.65, 15.26, 6.4, 0.8), ('BAT_N', 15.26, 6.4, 17.26, 8.4, 0.8), ('BAT_N', 17.26, 8.4, 19.3, 8.4, 0.8),
     ('BAT_N', 19.3, 8.4, 19.3, 11.3, 0.8), ('BAT_N', 19.3, 11.3, 17.46, 11.3, 0.6),
 ]
+# 18650 holder BT1 (bottom strip) to the battery inputs at J1. Both leads run up the free column at the right edge,
+# then left on the bottom layer through the gap under the Super Mini, and into J1's through-hole pins.
+LOCKED_TRACKS += [
+    # +: pad 1 (left) up, right along under the holder (4 mm), up the right edge (4 mm, top layer), 3 vias to the
+    # bottom layer, left below the Super Mini (2 mm), up beside its left pin row and into J1 pin 1
+    ('BAT_IN', 3.55, 78.5, 3.55, 70.5, 3.0), ('BAT_IN', 3.55, 70.5, 77.0, 70.5, 4.0),
+    ('BAT_IN', 77.0, 70.5, 77.0, 24.0, 4.0), ('BAT_IN', 75.8, 24.0, 77.0, 24.0, 2.0), ('BAT_IN', 77.0, 24.0, 78.4, 24.0, 2.0),
+    ('BAT_IN', 78.4, 24.0, 77.0, 24.0, 2.0, 'B'), ('BAT_IN', 77.0, 24.0, 75.8, 24.0, 2.0, 'B'),
+    ('BAT_IN', 75.8, 24.0, 27.5, 24.0, 2.0, 'B'), ('BAT_IN', 27.5, 24.0, 27.5, 6.8, 1.4, 'B'),
+    ('BAT_IN', 27.5, 6.8, 24.6, 6.8, 1.4, 'B'),
+    # -: pad 2 (right) up the right edge on the bottom layer (4 mm), left (3 mm), up beside the VBAT trunk and into
+    # J1 pin 2 from below. Both horizontal runs pass below the Super Mini's antenna keepout.
+    ('BAT_N', 77.0, 78.5, 77.0, 28.0, 4.0, 'B'), ('BAT_N', 77.0, 28.0, 26.2, 28.0, 3.0, 'B'),
+    ('BAT_N', 26.2, 28.0, 25.5, 27.3, 1.4, 'B'), ('BAT_N', 25.5, 27.3, 25.5, 9.5, 1.4, 'B'),
+    ('BAT_N', 25.5, 9.5, 22.6, 9.5, 1.2, 'B'), ('BAT_N', 22.6, 9.5, 22.6, 6.8, 1.2, 'B'),
+]
 # other locked vias: (net, x, y)
-LOCKED_VIAS = [('VBAT', 23.4, 17.0), ('VBAT', 13.0, 41.8), ('VBAT', 60.0, 61.2)]
+LOCKED_VIAS = [('VBAT', 23.4, 17.0), ('VBAT', 13.0, 41.8), ('VBAT', 60.0, 61.2),
+               ('BAT_IN', 75.8, 24.0), ('BAT_IN', 77.0, 24.0), ('BAT_IN', 78.4, 24.0)]
 # GND vias placed before routing: between the VBOOST caps' GND pads, beside C6/C5, and at the 8205A
 GND_VIAS = [(23.65, 55.4), (26.15, 55.4), (10.0, 48.0), (12.0, 53.3), (9.9, 11.3), (9.9, 10.0)]

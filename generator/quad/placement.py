@@ -1,4 +1,4 @@
-W, H = 74.0, 66.0
+W, H = 80.0, 91.0                    # 74 x 66 controller + a bottom strip for the 18650 holder
 OX, OY = 100.0, 100.0
 PLACE = {}
 def p(ref, x, y, rot=0, side='F'): PLACE[ref] = (x, y, rot, side)
@@ -63,3 +63,5 @@ p('R36', 61.2, 28.2, 180)
 p('C1', 60.0, 61.2, 0)
 # mounting holes (39 x 35 mm rectangle + bottom corners)
 p('H1', 4.0, 62.0); p('H2', 70.0, 62.0); p('H3', 17.5, 25.5); p('H4', 49.5, 42.5)
+# 18650 holder along the bottom edge: pad 1 (+) left, its centre M3 hole (40, 78.5) is a fifth board mount
+p('BT1', 3.55, 78.5, 0)

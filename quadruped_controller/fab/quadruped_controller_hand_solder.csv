@@ -1,4 +1,5 @@
 Designator,Value,Footprint,Qty
+BT1,18650 holder,BatteryHolder_18650_CentreHole_M3,1
 J1,JST PH BAT,JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal,1
 J3,S1 FL HIP,PinHeader_1x03_P2.54mm_Vertical,1
 J4,S2 FL KNEE,PinHeader_1x03_P2.54mm_Vertical,1

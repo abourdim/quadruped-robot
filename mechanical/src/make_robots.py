@@ -26,7 +26,7 @@ def board_shape(R, z):
     bb = (sub[0] if sub else s).BoundBox
     s.translate(V(-(bb.XMin + bb.XMax) / 2, -(bb.YMin + bb.YMax) / 2, -bb.ZMin))
     s.rotate(V(0, 0, 0), V(0, 0, 1), -90)        # PCB +x -> robot -Y, PCB down (y) -> robot back
-    s.translate(V(0, 0, z))
+    s.translate(V(*R.board_xy(w / 2, h / 2), z))   # board centre, if the board is not centred on the robot
     return s
 
 
@@ -70,6 +70,7 @@ def export_viewer(key, R, P0, extra):
         write_stl(s, os.path.join(d, fn), fine=0.12)
         parts.append(dict(name=n, file=key + '/' + fn, group=g, joint=j))
     out = dict(parts=parts, joints=R.joints(), board=dict(w=R.BOARD['w'], h=R.BOARD['h'], tex=R.BOARD['tex'],
+               cx=R.BOARD.get('cx', R.BOARD['w'] / 2),
                z=TOP_Z + PLATE_T + BOARD_STANDOFF,
                holes=[R.board_xy(*h) for h in R.BOARD['holes']],
                supermini=R.board_xy(*R.BOARD['supermini'])))   # plug-in ESP32-C3 Super Mini, 8.5 mm headers

@@ -1,4 +1,5 @@
 "Designator","Value","Footprint","Qty"
+"BT1","18650 holder","BattParts:BatteryHolder_18650_CentreHole_M3","1"
 "C1,C15","470uF 10V","Capacitor_SMD:CP_Elec_8x10.5","2"
 "C2,C19,C21,C23","100nF","Capacitor_SMD:C_0603_1608Metric","4"
 "C3-C5,C7,C17,C18,C22","10uF 10V","Capacitor_SMD:C_0805_2012Metric","7"

@@ -4,7 +4,7 @@
    "part": "plate_bottom",
    "qty": 1,
    "size": "130 x 80 x 3",
-   "grams": 17.0
+   "grams": 17.2
   },
   {
    "part": "plate_top",
@@ -33,16 +33,16 @@
   {
    "part": "plate_bottom_3mm.dxf",
    "entities": {
-    "LINE": 8,
+    "LINE": 4,
     "CIRCLE": 8,
-    "ARC": 8
+    "ARC": 4
    }
   },
   {
    "part": "plate_top_3mm.dxf",
    "entities": {
     "LINE": 10,
-    "CIRCLE": 12,
+    "CIRCLE": 13,
     "ARC": 10
    }
   }
