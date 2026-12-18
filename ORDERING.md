@@ -10,7 +10,7 @@ The controller board (rev B, ESP32-C3 Super Mini) is routed and passes KiCad's e
 | `quadruped_controller_hand_solder.csv` | through-hole parts you solder yourself |
 | `quadruped_controller_bom.csv`, `_schematic.pdf`, `.step`, `_3d_top.png` | full BOM, schematic, 3D model, preview |
 
-The LCSC numbers were checked on jlcpcb.com/parts on **2026-12-15**, and the battery-input parts (Q1, Q2, Q3, U6, R16, R33, J2) on **2026-12-18** (stock changes daily). They are also stored in each schematic symbol's `LCSC` field, and `generator/lcsc.py` holds the table.
+The LCSC numbers were checked on jlcpcb.com/parts on **2026-12-15**, and the battery and IP5306 parts on **2026-12-18** (stock changes daily). They are also stored in each schematic symbol's `LCSC` field, and `generator/lcsc.py` holds the table.
 
 ## 1. PCB order (JLCPCB or similar)
 
@@ -18,31 +18,30 @@ The LCSC numbers were checked on jlcpcb.com/parts on **2026-12-15**, and the bat
 - Assembly: top side only. Upload `quadruped_controller_jlc_bom.csv` and `quadruped_controller_jlc_cpl.csv`.
 - In JLCPCB's placement preview, check the rotation of the polarised and multi-pin parts before you confirm: electrolytic capacitors, diodes, LEDs, SOT-23 and QFN chips, the USB-C socket. Rotation offsets between KiCad and JLCPCB are common and they fix them on request.
 
-Extended parts (JLCPCB charges a small loading fee for each), 13 in all:
+Extended parts (JLCPCB charges a small loading fee for each), 10 in all:
 - 470 µF capacitor
 - green LED
 - USB-C socket (6-pin, charging only)
 - DW01A battery protection and 8205A dual MOSFET
-- 1.5 µH inductor
+- IP5306 charger and boost
+- 1 µH inductor
 - DMP2022LSS MOSFET
-- BQ24075 charger
-- TPS61089 boost
 - AP2112K regulator
 - PCA9685
-- 910 Ω and 301 kΩ resistors
 
-The 1.1 kΩ and 360 kΩ resistors are "preferred" extended parts, with no fee in Economic assembly. The AO3401A switch MOSFET and the 100 Ω resistor are basic parts.
+The AO3401A and 2N7002 MOSFETs and the 2 Ω and 100 Ω resistors are basic parts.
 
 ### Stock notes (2026-12-15)
 
 | Part | Note |
 |---|---|
-| Bourns SRP7028A-1R5M (L1, C5355649) | Only about 34 in stock: enough for a few boards. If it runs out, Sunltech SLO0630H1R5MTT (C207837, 18 A / 9.5 A) is the suggested replacement, but its size is 7.1 × 6.6 mm: compare its pads with the SRP7028A footprint first. |
+| IP5306 (U1, C181692) | Power-bank chip, same circuit as the pwr_18650_ip5306 board: USB-C charger (up to 2.1 A) and 5 V boost (up to 2.1 A) that run at the same time. About 29,000 in stock (2026-12-18). Its boost turns off after 32 s under about 45 mA; the firmware turns it back on through Q5 and the KEY pin. |
+| Sunlord SMNR6045-1R0M (L1, C135299) | 1 µH, 6 × 6 mm, as on the power board. About 790 in stock (2026-12-18). |
 | AP2112K-3.3 (C23380830) | The genuine Diodes part is out of stock at JLCPCB; the BOM uses the TECH PUBLIC drop-in clone. |
 | DMP2022LSS-13 (Q1, C154919) | Reverse-battery P-MOSFET, chosen because it is specified at low gate drive: 16 mΩ at −4.5 V, 22 mΩ at −2.5 V, threshold −0.6 to −1.1 V. Its gate only ever sees the cell voltage. The previous AO4407A is specified only down to −6 V and can stay half-on from a 1S cell. About 7000 in stock (2026-12-18). Any replacement needs R<sub>DS(on)</sub> specified at −2.5 V and the S-S-S-G / D-D-D-D SO-8 pinout. |
-| 360 kΩ (R16, C23146) | Sets the boost's peak switch current to about 2.9 A, so the cell supplies at most about 2.2 A: under the DW01A's ~3 A trip and close to the JST PH's 2 A rating. The servo rail gets about 1.4 A at 5.2 V before its voltage sags, so expect less torque on fast moves than with a big LiPo. |
+| Current | At the IP5306's full 2.1 A output, the cell supplies about 3.2 A: right at the DW01A's ~3 A trip and well over the JST PH's 2 A rating. Hard servo peaks may cut the cell until the load drops, as on the power board. Use the J12 terminal when the robot walks. |
 | DW01A (U6, C351410) + 8205A (Q2, C5148694) | Cell protection in the minus lead, as on the pwr_18650_ip5306 board: cuts off above 4.30 V, below 2.5 V (back on at 2.9 V), above about 3 A and on a short. |
-| AO3401A (Q3, C15127) | On/off switch for the servo boost, driven by SW1. |
+| AO3401A (Q3, C15127) + 2N7002 (Q4, Q5, C8545) | Q3 switches the IP5306's 5 V onto the servo rail when the firmware sets SERVO_EN (via Q4). Q5 presses the IP5306's KEY for the firmware: an open-drain switch, so KEY stays released when SW1 is OFF and the ESP32 is unpowered. |
 | HRO TYPE-C-31-M-17 (J2, C283540) | 6-pin power-only USB-C for charging (VBUS, GND, CC1, CC2), same part as the pwr_18650_ip5306 board. Programming stays on the Super Mini's own USB-C. |
 | 470 µF electrolytic | Rubycon 16TZV470M8X10.5 (C88736, 16 V). |
 

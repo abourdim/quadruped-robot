@@ -5,43 +5,32 @@ POWER_ZONES = [
     ('BAT_IN', [(23.9, 6.0), (26.9, 6.0), (26.9, 10.95), (22.4, 10.95), (22.4, 9.6), (23.9, 9.6)]),
     # battery after reverse protection: Q1 sources (bottom row) to the VBAT trunk via
     ('VBAT', [(22.2, 15.4), (25.65, 15.4), (25.65, 17.6), (22.2, 17.6)]),
-    # VBAT trunk via at the boost to the switch FET Q3 source
-    ('VBAT', [(31.6, 48.2), (35.9, 48.2), (35.9, 49.5), (31.6, 49.5)]),
-    # switched boost input: Q3 drain -> C6/C7 -> L1 input. The notch leaves C6/C7's GND pads in the GND pour.
-    ('VBST', [(19.8, 38.8), (27.3, 38.8), (27.3, 42.1), (32.3, 42.1), (32.3, 38.8), (33.6, 38.8), (33.6, 45.0),
-              (31.7, 45.0), (31.7, 47.0), (30.3, 47.0), (30.3, 45.0), (24.5, 45.0), (24.5, 43.9), (19.8, 43.9)]),
-    # boost switch node: L1 output -> U2 SW
-    ('Net-(U2-SW)', [(19.9, 44.2), (24.2, 44.2), (24.2, 48.8), (19.9, 48.8)]),
-    # servo rail, one piece: U2 VOUT (pin 6) straight down past C12/C13 pad 1, a bar along the bottom to C14,
-    # C15 and the right headers, and a strip up each column of header V+ pins
-    ('VSERVO', [(3.9, 29.8), (6.6, 29.8), (6.6, 56.6), (22.1, 56.6), (22.1, 50.1), (22.6, 50.1), (22.6, 51.2),
-                (24.5, 51.2), (24.5, 56.6), (67.4, 56.6), (67.4, 29.8), (70.1, 29.8), (70.1, 59.2), (3.9, 59.2)]),
+    # VBAT at the IP5306 inductor: L1 pad 1, C6/C5 (their GND pads stay out) and the VBAT trunk via
+    ('VBAT', [(10.4, 41.2), (16.3, 41.2), (16.3, 50.7), (11.1, 50.7), (11.1, 49.25), (13.3, 49.25), (13.3, 46.4),
+              (10.4, 46.4)]),
+    # IP5306 5 V output: VOUT pin 8 down to the C8-C10 row and left to Q3's source
+    ('VBOOST', [(20.6, 47.9), (23.6, 47.9), (23.6, 49.9), (28.8, 49.9), (28.8, 51.95), (18.75, 51.95), (18.75, 50.9),
+                (20.6, 50.9)]),
+    # servo rail, one piece: Q3's drain down into a bar along the bottom to C15 and the right headers, and a strip up
+    # each column of header V+ pins
+    ('VSERVO', [(3.9, 29.8), (6.6, 29.8), (6.6, 56.6), (16.3, 56.6), (16.3, 52.15), (18.45, 52.15), (18.45, 56.6),
+                (67.4, 56.6), (67.4, 29.8), (70.1, 29.8), (70.1, 59.2), (3.9, 59.2)]),
 ]
 
 # Short locked tracks placed before routing, where the router cannot start a full-width track itself:
 # (net, x0, y0, x1, y1, width[, layer]), layer F (default) or B
 LOCKED_TRACKS = [
-    # U2 VOUT (pin 6) sits between GND (pin 5) and EN (pin 7), 0.7 mm apart: a narrow stub joins it to the rail
-    ('VSERVO', 22.35, 50.7, 22.35, 51.9, 0.45), ('VSERVO', 22.35, 51.9, 23.0, 51.9, 0.45),
-    # BQ24075 BAT pins 2+3 to C5, and OUT pins 10+11 outward, centred between the two pins of each pair
-    ('VBAT', 58.56, 20.5, 56.55, 20.5, 0.7), ('SYS', 61.44, 20.5, 62.6, 20.5, 0.5),
-    # U2 COMP (pin 4) is boxed in by FB (pin 3), GND (pin 5) and C12: a stub to a via just below it
-    ('Net-(U2-COMP)', 20.83, 50.75, 20.85, 51.35, 0.25),
-    # VBAT trunk on the bottom layer: 1.0 mm from Q1's sources (via at the top left) down under U4 to a junction at
-    # (35.4, 39.4); from there 1.0 mm down to the via at Q3, and 0.7 mm right past H4, then one branch up to via B
-    # beside C5 / the charger's BAT pins, one down to via C under C1's body (VBAT bulk cap)
-    ('VBAT', 23.4, 17.0, 23.4, 23.4, 1.0, 'B'), ('VBAT', 23.4, 23.4, 35.4, 35.4, 1.0, 'B'),
-    ('VBAT', 35.4, 35.4, 35.4, 39.4, 1.0, 'B'),
-    ('VBAT', 35.4, 48.7, 35.4, 39.4, 1.0, 'B'), ('VBAT', 35.4, 39.4, 50.5, 39.4, 0.7, 'B'), ('VBAT', 50.5, 39.4, 54.2, 35.7, 0.7, 'B'),
-    ('VBAT', 54.2, 35.7, 54.2, 22.2, 0.7, 'B'), ('VBAT', 54.2, 22.2, 56.55, 22.2, 0.7),
-    ('VBAT', 56.55, 22.2, 56.55, 20.5, 0.7),
-    ('VBAT', 50.5, 39.4, 60.0, 48.9, 0.7, 'B'), ('VBAT', 60.0, 48.9, 60.0, 61.2, 0.7, 'B'),
-    ('VBAT', 60.0, 61.2, 58.0, 61.2, 0.7),
-    # SYS trunk on the bottom layer, 0.5 mm: from the OUT-pin stub straight down to C16 and the LDO's input pin
-    ('SYS', 62.6, 20.5, 62.6, 29.1, 0.5, 'B'), ('SYS', 62.6, 29.1, 63.0, 29.6, 0.5), ('SYS', 63.0, 29.6, 63.0, 30.2, 0.5),
-    # ...and on to the LDO's VIN (pin 1, bottom right); its top-right pin 3 is EN, now driven by the on/off switch
-    ('SYS', 62.6, 29.1, 62.6, 33.5, 0.5, 'B'), ('SYS', 62.6, 33.5, 61.6, 33.5, 0.5), ('SYS', 61.6, 33.5, 61.14, 33.04, 0.5),
-    ('SYS', 61.14, 33.04, 61.14, 32.05, 0.5),
+    # IP5306 SW (pin 7) straight left to L1 pad 2, between the BAT and VOUT pins
+    ('Net-(U1-SW)', 22.52, 47.14, 19.35, 47.14, 0.8),
+    # IP5306 BAT (pin 6, 0.6 mm as on the power board) out left, up and over to L1 pad 1 (VBAT)
+    ('VBAT', 22.52, 45.86, 21.0, 45.86, 0.6), ('VBAT', 21.0, 45.86, 21.0, 42.8, 0.6),
+    ('VBAT', 21.0, 42.8, 14.65, 42.8, 0.6), ('VBAT', 14.65, 42.8, 14.65, 43.9, 0.6),
+    # VBAT trunk on the bottom layer, 1.5 mm: from Q1's sources (via at the top left) straight down, then left to the
+    # via in the VBAT copper at L1; a 0.7 mm branch right past H4 and down to via C under C1 (battery bulk cap)
+    ('VBAT', 23.4, 17.0, 23.4, 38.5, 1.5, 'B'), ('VBAT', 23.4, 38.5, 20.1, 41.8, 1.5, 'B'),
+    ('VBAT', 20.1, 41.8, 13.0, 41.8, 1.5, 'B'),
+    ('VBAT', 23.4, 38.5, 50.5, 38.5, 0.7, 'B'), ('VBAT', 50.5, 38.5, 60.0, 48.0, 0.7, 'B'),
+    ('VBAT', 60.0, 48.0, 60.0, 61.2, 0.7, 'B'), ('VBAT', 60.0, 61.2, 58.0, 61.2, 0.7),
 ]
 LOCKED_TRACKS += [
     # battery +: terminal pin 1 to JST pin 1 on the bottom layer (both through-hole), above the JST's pin 2
@@ -53,8 +42,6 @@ LOCKED_TRACKS += [
     ('BAT_N', 19.3, 8.4, 19.3, 11.3, 0.8), ('BAT_N', 19.3, 11.3, 17.46, 11.3, 0.6),
 ]
 # other locked vias: (net, x, y)
-LOCKED_VIAS = [('Net-(U2-COMP)', 20.85, 51.35), ('VBAT', 35.4, 48.7), ('VBAT', 54.2, 22.2), ('VBAT', 60.0, 61.2),
-               ('VBAT', 23.4, 17.0),
-               ('SYS', 62.6, 20.5), ('SYS', 62.6, 29.1), ('SYS', 62.6, 33.5)]
-# GND vias placed before routing: next to the boost's output capacitor GND pads, and in the notch above C6/C7
-GND_VIAS = [(19.4, 54.0), (19.4, 55.8), (27.9, 54.1), (28.6, 39.7), (31.0, 39.7), (9.9, 11.3), (9.9, 10.0)]
+LOCKED_VIAS = [('VBAT', 23.4, 17.0), ('VBAT', 13.0, 41.8), ('VBAT', 60.0, 61.2)]
+# GND vias placed before routing: between the VBOOST caps' GND pads, beside C6/C5, and at the 8205A
+GND_VIAS = [(23.65, 55.4), (26.15, 55.4), (10.0, 48.0), (12.0, 53.3), (9.9, 11.3), (9.9, 10.0)]

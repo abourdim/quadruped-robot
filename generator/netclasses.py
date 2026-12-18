@@ -1,8 +1,8 @@
 import pcbnew
 mm = pcbnew.FromMM
 CLASSES = {  # name: (clearance, width, via_d, via_drill, nets)
-    'HighCurrent': (0.2, 0.7, 0.8, 0.4, ['VBAT', 'VBAT_IN', 'VSERVO_A', 'VSERVO_B', 'SW_A', 'SW_B', 'BAT_IN', 'VSERVO', 'SW_BST', '/BAT_IN', 'Net-(U2-SW)', 'VBST', 'BAT_N']),
-    'Power': (0.2, 0.5, 0.6, 0.3, ['GND', '+3V3', 'VSYS', 'VBUS', 'SW_3V3', 'SYS']),
+    'HighCurrent': (0.2, 0.7, 0.8, 0.4, ['VBAT', 'VBAT_IN', 'VSERVO_A', 'VSERVO_B', 'SW_A', 'SW_B', 'BAT_IN', 'VSERVO', 'SW_BST', '/BAT_IN', 'Net-(U2-SW)', 'VBST', 'BAT_N', 'VBOOST', 'Net-(U1-SW)', 'VBUS']),
+    'Power': (0.2, 0.5, 0.6, 0.3, ['GND', '+3V3', 'VSYS', 'SW_3V3', 'SYS']),
 }
 def apply(b):
     ds = b.GetDesignSettings()

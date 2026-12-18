@@ -24,12 +24,14 @@ const float STAND_DEPTH = 70.0f;              // foot below the hip axis when st
 const float STRIDE = 46.0f;                   // full stride at speed 100 %
 const float LIFT = 18.0f;                     // foot lift during swing
 const float TROT_PERIOD_S = 0.9f;
-const float VBAT_STOP = 3.4f;                 // 1S: cut servo power below this
+const float VBAT_STOP = 3.4f;                 // 1S 18650: cut servo power below this (the IP5306 stops near 3.0 V)
 const float VBAT_WARN = 3.6f;
 
 // ---------------- board pins (quadruped_controller rev B) ----------------
 const int PIN_SDA = 4, PIN_SCL = 5;           // PCA9685 at I2C address 0x40
-const int PIN_SERVO_EN = 6;                   // high = 5.2 V boost on
+const int PIN_SERVO_EN = 6;                   // high = servo rail switch (Q3) on
+const int PIN_BOOST_SENSE = 0;                // IP5306 5 V output x 68/168 (about 2.1 V when the boost runs)
+const int PIN_IP_KEY = 10;                    // high 150 ms: Q5 pulls the IP5306 KEY low = short press (boost on)
 const int PIN_PCA_OE = 7;                     // low = PCA9685 outputs on (10k pull-up keeps them off at boot)
 const int PIN_VBAT = 1;                       // VBAT / 2
 const int PIN_LED = 8;                        // Super Mini blue LED, active low
@@ -84,10 +86,34 @@ void writeServo(int ch, float deg) {     // deg relative to the fitted (standing
   pcaPulse(ch, 1500.0f + (reversed ? -deg : deg) * US_PER_DEG);
 }
 
+// The IP5306 turns its 5 V boost off after 32 s below about 45 mA (servos off, or idle). A short KEY
+// press turns it back on. Two presses within 1 s would turn it off, so presses are at least 2 s apart
+// and only made when the 5 V output is measured off.
+float readBoost() {
+  uint32_t mv = 0;
+  for (int i = 0; i < 4; i++) mv += analogReadMilliVolts(PIN_BOOST_SENSE);
+  return mv / 4.0f / 1000.0f * 168.0f / 68.0f;
+}
+
+bool boostOn() { return readBoost() > 4.0f; }
+
+bool wakeBoost() {
+  static uint32_t lastPress = 0;
+  if (boostOn()) return true;
+  if (lastPress && millis() - lastPress < 2000) return false;
+  lastPress = millis();
+  digitalWrite(PIN_IP_KEY, HIGH);   // Q5 on: KEY low
+  delay(150);
+  digitalWrite(PIN_IP_KEY, LOW);    // released: the IP5306 pulls KEY up itself
+  for (int i = 0; i < 20; i++) { delay(25); if (boostOn()) return true; }
+  return false;
+}
+
 void servoPower(bool on) {
-  powered = on;
-  digitalWrite(PIN_SERVO_EN, on ? HIGH : LOW);
-  digitalWrite(PIN_PCA_OE, on ? LOW : HIGH);
+  if (on && !wakeBoost()) Serial.println("5 V boost did not start (IP5306): servos stay off.");
+  powered = on && boostOn();
+  digitalWrite(PIN_SERVO_EN, powered ? HIGH : LOW);
+  digitalWrite(PIN_PCA_OE, powered ? LOW : HIGH);
 }
 
 float readBattery() {
@@ -234,10 +260,12 @@ void serialControl() {
 
 void setup() {
   pinMode(PIN_SERVO_EN, OUTPUT); pinMode(PIN_PCA_OE, OUTPUT);
+  pinMode(PIN_IP_KEY, OUTPUT); digitalWrite(PIN_IP_KEY, LOW);
   servoPower(false);
   pinMode(PIN_LED, OUTPUT); digitalWrite(PIN_LED, HIGH);
   Serial.begin(115200);
   analogSetPinAttenuation(PIN_VBAT, ADC_11db);
+  analogSetPinAttenuation(PIN_BOOST_SENSE, ADC_11db);
   prefs.begin("quadruped", false);
   for (int i = 0; i < 8; i++) trim[i] = 0;
   prefs.getBytes("trim", trim, sizeof trim);
@@ -268,6 +296,8 @@ void loop() {
       Serial.println("Battery low: servos off. Plug in USB-C to charge.");
     }
     if (lowBatt && vbat > VBAT_WARN + 0.2f) lowBatt = false;   // recovered while charging
+    // servos on but the IP5306 dropped its boost (light load while standing still): press KEY again
+    if (powered && !lowBatt && !boostOn() && !wakeBoost()) Serial.println("5 V boost off, retrying");
   }
   if (now - last >= 20 && pcaOk) {
     gait((now - last) / 1000.0f);

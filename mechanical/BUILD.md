@@ -1,6 +1,6 @@
 # Quadruped: mechanical build guide
 
-A four-legged frame for 8 SG90 micro servos (hip + knee per leg), carrying the `quadruped_controller` board (ESP32-C3 Super Mini + PCA9685, 5.2 V boost) and one 18650 cell.
+A four-legged frame for 8 SG90 micro servos (hip + knee per leg), carrying the `quadruped_controller` board (ESP32-C3 Super Mini + PCA9685, IP5306 charger and 5 V boost) and one 18650 cell.
 
 Every part can be 3D printed. The two body plates can instead be laser-cut from 3 mm acrylic or plywood.
 
@@ -26,7 +26,7 @@ The board takes a plug-in ESP32-C3 Super Mini (22.5 × 18 mm, USB-C) instead of 
 - **Programming:** always through the Super Mini's own USB-C. Its blue LED (GPIO8), BOOT (GPIO9) and RESET buttons replace the ones on the old board.
 - **Power:** the board's 3.3 V regulator feeds the Super Mini's 3V3 pin, and its 5V pin is not connected. The board's own 6-pin USB-C is for charging only; programming goes through the Super Mini.
 - **Top edge:** all the plugs and the switch are on the same edge as the Super Mini's USB-C. From left to right: SW1 on/off switch, J12 battery terminal, J1 battery JST, Super Mini USB-C, J2 charging USB-C.
-- **On/off switch (SW1):** ON powers the servo boost and the 3.3 V regulator. OFF leaves only the charger on the cell, so USB-C still charges it with the robot off. Before first use, check with a meter which slider position connects the middle pin to the right-hand pin (that is ON); the silkscreen assumes the right-hand position.
+- **On/off switch (SW1):** ON turns on the 3.3 V regulator, and the firmware then switches the servo rail. OFF turns off the logic and the servo rail; the IP5306 stays on the cell, so USB-C still charges it with the robot off. The four green LEDs along the bottom edge show the charge level. Before first use, check with a meter which slider position connects the middle pin to the right-hand pin (that is ON); the silkscreen assumes the right-hand position.
 
 Firmware with Wi-Fi control and a calibration page is in [firmware/](../firmware/README.md). Board ordering and the full shopping list are in [ORDERING.md](../ORDERING.md).
 
@@ -34,7 +34,7 @@ Firmware with Wi-Fi control and a calibration page is in [firmware/](../firmware
 
 | GPIO | Use |
 |---|---|
-| 0 | free |
+| 0 | IP5306 5 V sense (VBOOST × 68/168) |
 | 1 | battery sense (VBAT / 2) |
 | 2 | AUX header (10 k pull-up) |
 | 3 | AUX header |
@@ -44,7 +44,7 @@ Firmware with Wi-Fi control and a calibration page is in [firmware/](../firmware
 | 7 | PCA9685 OE (low = outputs on) |
 | 8 | Super Mini LED |
 | 9 | BOOT button |
-| 10 | free |
+| 10 | IP5306 KEY (high = press, through Q5) |
 | 20 | AUX header |
 | 21 | AUX header |
 
@@ -126,4 +126,4 @@ The build re-runs the clearance check and rewrites every STL, STEP, DXF and the 
   - actual walking.
 
   Torque is only estimated. Expect about 0.6 kg·cm at the knee when standing on two legs, against about 1.8 kg·cm for an SG90. The rough all-up mass is 210–230 g.
-- **Power:** the board's 5.2 V boost feeds the servos, inside the SG90's 4.8–6 V range.
+- **Power:** the IP5306's 5 V boost feeds the servos (about 5.1 V, up to 2.1 A), inside the SG90's 4.8–6 V range.

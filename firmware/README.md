@@ -22,7 +22,7 @@ If the upload does not start, hold BOOT on the Super Mini, tap RESET, release BO
 
 ## Drive it
 
-1. Plug the battery in and slide SW1 to ON. The servos stay unpowered at boot.
+1. Plug the battery in and slide SW1 to ON. The servos stay unpowered at boot. When they are needed, the firmware checks the IP5306's 5 V output and, if it is off, presses the IP5306's KEY to start it.
 2. Join the Wi-Fi network **Quadruped-xxxx** (password `robot1234`, change `AP_PASSWORD` in the sketch) and open **http://192.168.4.1**.
 3. Use the arrows (forward, back, turn left, turn right) and STOP. The speed slider sets stride and cadence.
 

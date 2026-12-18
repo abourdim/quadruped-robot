@@ -5,6 +5,13 @@ from placement import PLACE, W, H, OX, OY
 NET = sys.argv[1]; OUT = sys.argv[2]
 FPDIR = '/usr/share/kicad/footprints/'
 mm = pcbnew.FromMM
+# KiCad's library has no 3D model for these footprints: show the nearest stock model instead
+# (same as the pwr_18650_ip5306 board; pads line up within 0.1 mm)
+MODEL_SUBST = {
+    'L_Taiyo-Yuden_NR-60xx.step': 'Inductor_SMD.3dshapes/L_Changjiang_FNR6045S.step',
+    'HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.3x2.3mm.step': 'Package_SO.3dshapes/HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm.step',
+    'USB_C_Receptacle_HRO_TYPE-C-31-M-17.step': 'Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal.step',
+}
 
 def nm(x): return x.value() if isinstance(x, S) else x
 def sub(lst, key):
@@ -41,6 +48,10 @@ for ref, c in comps.items():
     fp.SetReference(ref); fp.SetValue(c['value'])
     fp.SetFPID(pcbnew.LIB_ID(lib, fpn))
     fp.SetPath(pcbnew.KIID_PATH('/' + c['tstamp']))
+    ms = fp.Models()
+    for i in range(len(ms)):
+        m = ms[i]; new = MODEL_SUBST.get(m.m_Filename.split('/')[-1])
+        if new: m.m_Filename = '${KICAD9_3DMODEL_DIR}/' + new; ms[i] = m      # write back: ms[i] is a copy
     b.Add(fp)
     x, y, rot, side = PLACE.get(ref, (W + 10, 10, 0, 'F'))
     if side == 'B': fp.Flip(fp.GetPosition(), False)
