@@ -7,6 +7,8 @@ netclasses.apply(b)
 if ses:
     for t in list(b.GetTracks()): b.Remove(t)
     assert pcbnew.ImportSpecctraSES(b, ses), 'SES import failed'
+    import locked_copper
+    locked_copper.add(b)        # the session file leaves out locked stubs and vias: put them back
 for z in list(b.Zones()):
     b.Remove(z)
 for d in list(b.GetDrawings()):
@@ -14,7 +16,7 @@ for d in list(b.GetDrawings()):
 
 def V(x, y): return pcbnew.VECTOR2I(mm(OX + x), mm(OY + y))
 
-def zone(net, layer, pts, prio, solid=False, clearance=0.25, minw=0.25):
+def zone(net, layer, pts, prio, solid=False, clearance=0.25, minw=0.25, conn=None):
     z = pcbnew.ZONE(b)
     z.SetLayer(layer)
     z.SetNet(b.FindNet(net))
@@ -23,7 +25,7 @@ def zone(net, layer, pts, prio, solid=False, clearance=0.25, minw=0.25):
     z.SetAssignedPriority(prio)
     z.SetLocalClearance(mm(clearance))
     z.SetMinThickness(mm(minw))
-    z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL if solid else pcbnew.ZONE_CONNECTION_THERMAL)
+    z.SetPadConnection(conn if conn is not None else pcbnew.ZONE_CONNECTION_FULL if solid else pcbnew.ZONE_CONNECTION_THERMAL)
     z.SetThermalReliefGap(mm(0.3)); z.SetThermalReliefSpokeWidth(mm(0.5))
     z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
     z.SetZoneName(f'{net}_{layer}_{prio}')
@@ -34,9 +36,11 @@ def rect(x0, y0, x1, y1): return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 
 F, B = pcbnew.F_Cu, pcbnew.B_Cu
 e = 0.4
-# full-board GND pours, both layers (lowest priority)
-zone('GND', B, rect(e, e, W - e, H - e), 0)
-zone('GND', F, rect(e, e, W - e, H - e), 0)
+# full-board GND pours, both layers (lowest priority). SMD pads connect solid (low impedance for the boost and
+# its capacitors); through-hole pads keep thermal spokes so they can be hand-soldered.
+THT = pcbnew.ZONE_CONNECTION_THT_THERMAL
+zone('GND', B, rect(e, e, W - e, H - e), 0, conn=THT)
+zone('GND', F, rect(e, e, W - e, H - e), 0, conn=THT)
 # high-current copper on top layer
 from zones_def import POWER_ZONES
 for i, (net, pts) in enumerate(POWER_ZONES):
@@ -76,6 +80,7 @@ def inside(ps, x, y, r):
     return all(ps.Contains(pcbnew.VECTOR2I(int(px), int(py))) for px, py in pts)
 pitch = 4.0; nvia = 0
 holes = [(pd.GetPosition().x, pd.GetPosition().y) for f in b.GetFootprints() for pd in f.Pads() if pd.HasHole()]
+holes += [(v.GetPosition().x, v.GetPosition().y) for v in b.GetTracks() if v.GetClass() == 'PCB_VIA']
 yy = 1.5
 while yy < H - 1.0:
     xx = 1.5
@@ -95,5 +100,14 @@ refplace.place(b, OX, OY, W, H)
 
 filler = pcbnew.ZONE_FILLER(b)
 filler.Fill(b.Zones())
+# a locked via that ends up joined (by a track or filled copper) on one layer only does nothing: take it out
+gone = 0
+for v in [t for t in b.GetTracks() if t.GetClass() == 'PCB_VIA' and t.IsLocked() and t.GetNetname() != 'GND']:
+    lay = {t.GetLayer() for t in b.GetTracks() if t.GetClass() != 'PCB_VIA' and t.GetNetCode() == v.GetNetCode()
+           and v.GetPosition() in (t.GetStart(), t.GetEnd())}
+    lay |= {L for z in b.Zones() if z.GetNetCode() == v.GetNetCode() for L in (pcbnew.F_Cu, pcbnew.B_Cu)
+            if z.IsOnLayer(L) and z.GetFilledPolysList(L).Contains(v.GetPosition())}
+    if len(lay) < 2: b.Remove(v); gone += 1
+if gone: print('unused locked vias removed', gone); filler.Fill(b.Zones())
 pcbnew.SaveBoard(pcb, b)
 print('tracks', len(b.GetTracks()), 'zones', len(b.Zones()))

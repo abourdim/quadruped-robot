@@ -29,7 +29,7 @@ class Quad:
                  step='quadruped_controller/fab/quadruped_controller.step',
                  tex='quad_board.jpg',
                  supermini=(37.0, 10.76))          # ESP32-C3 Super Mini centre, PCB coords (USB toward PCB y=0)
-    BATTERY = (50.0, 34.0, 10.0)         # 1S 103450 2000 mAh
+    BATTERY = (50.0, 34.0, 10.0)         # 1S LiPo, placeholder block (max 54 x 40 x 18 mm, see ORDERING.md)
     LEGS = [('FL', 1, 1), ('RL', -1, 1), ('FR', 1, -1), ('RR', -1, -1)]
 
     PCB_T = 1.6                          # FR4 thickness for the PCB femur option

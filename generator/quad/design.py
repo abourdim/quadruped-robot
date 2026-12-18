@@ -18,7 +18,9 @@ G = 'GND'
 # ---------------- 1S battery input + reverse protection ----------------
 P('J1', 'Connector_Generic:Conn_01x02', 'XT30 1S LiPo', 'Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal',
   (25.4, 45.72), {'1': G, '2': 'BAT_IN'})
-P('Q1', 'Transistor_FET:FDS9435A', 'AO4407A', 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm', (55.88, 45.72),
+# Q1: P-FET for reverse-battery protection. Its gate sees only the cell voltage (3.0-4.2 V), so it must be
+# specified at low gate drive: DMP2022LSS, Vgs(th) -0.6..-1.1 V, 16 mOhm @ -4.5 V, 22 mOhm @ -2.5 V (same SO-8 pinout).
+P('Q1', 'Transistor_FET:FDS9435A', 'DMP2022LSS', 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm', (55.88, 45.72),
   {'4': 'Q1_G', **{k: 'BAT_IN' for k in '5678'}, **{k: 'VBAT' for k in '123'}})
 R('R1', '10k', 'Q1_G', G, (40.64, 63.5))
 CP('C1', '470uF 10V', 'VBAT', G, (76.2, 45.72))
@@ -49,7 +51,7 @@ P('D1', 'Device:LED', 'Red CHG', LED, (203.2, 76.2), {'2': 'LED_CHG_A', '1': 'CH
 R('R10', '1k', 'SYS', 'LED_PG_A', (226.06, 63.5))
 P('D2', 'Device:LED', 'Green USB', LED, (238.76, 76.2), {'2': 'LED_PG_A', '1': 'PGOOD'})
 
-# ---------------- 5.2 V servo boost (TPS61089, 7 A switch) ----------------
+# ---------------- 5.2 V servo boost (TPS61089, resistor-set peak switch current limit) ----------------
 P('U2', 'Regulator_Switching:TPS61089', 'TPS61089', 'Package_DFN_QFN:Texas_VQFN-RNR0011A-11', (281.94, 60.96),
   {'11': 'SW_BST', '10': 'BST_BOOT', '1': 'BST_FSW', '9': 'VBAT', '7': 'SERVO_EN', '5': G,
    '6': 'VSERVO', '3': 'BST_FB', '4': 'BST_COMP', '8': 'BST_ILIM', '2': 'BST_VCC'})
@@ -64,7 +66,7 @@ R('R14', '100k', 'BST_FB', G, (314.96, 40.64))
 R('R15', '6.8k', 'BST_COMP', 'BST_RC', (325.12, 66.04))
 C('C9', '22nF', 'BST_RC', G, (350.52, 81.28))
 C('C10', '47pF', 'BST_COMP', G, (337.82, 66.04))
-R('R16', '127k', 'BST_ILIM', G, (304.8, 81.28))          # switch peak current limit ~8 A (TPS61089 datasheet)
+R('R16', '160k', 'BST_ILIM', G, (304.8, 81.28))          # peak switch current limit ~6.4 A typ (datasheet: 127k = 8.1 A, 100k = 10 A)
 C('C11', '2.2uF', 'BST_VCC', G, (292.1, 96.52))
 C('C12', '22uF 10V', 'VSERVO', G, (355.6, 38.1), C1206)
 C('C13', '22uF 10V', 'VSERVO', G, (365.76, 38.1), C1206)
@@ -123,5 +125,6 @@ NOTES = [
     'Servo rail: TPS61089 boost, VBAT -> 5.2 V. Enabled by SERVO_EN (IO6), 100k pull-down. Note: when off, rail = VBAT - diode.',
     'PCA_OE (IO7) has 10k pull-up: PWM outputs stay off until firmware drives it low.',
     'VBAT_SENSE = VBAT / 2 on IO1 (ADC1_CH1). I2C SDA=IO4 SCL=IO5. Board USB-C = charging only; program via the Super Mini USB-C.',
-    'Boost: fsw 500 kHz (R11 301k FSW-SW), peak current limit ~8 A (R16 127k). COMP network is a starting point: tune per datasheet.',
+    'Boost: fsw 500 kHz (R11 301k FSW-SW), peak current limit ~6.4 A (R16 160k). COMP network is a starting point: tune per datasheet.',
+    'Battery: 1S LiPo rated for at least 7 A continuous (the boost can draw ~6 A at low charge), 1000 mAh or more (1 A charging).',
 ]

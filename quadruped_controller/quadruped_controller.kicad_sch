@@ -3698,7 +3698,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Value" "AO4407A"
+		(property "Value" "DMP2022LSS"
 			(at 53.34 44.45 90)
 			(effects
 				(font (size 1.27 1.27))
@@ -3727,7 +3727,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C16072"
+		(property "LCSC" "C154919"
 			(at 58.42 50.8 90)
 			(effects
 				(font (size 1.27 1.27))
@@ -5716,7 +5716,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "127k"
+		(property "Value" "160k"
 			(at 342.9 85.09 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5744,7 +5744,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C2930062"
+		(property "LCSC" "C22813"
 			(at 340.36 83.82 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -15214,7 +15214,7 @@
 		)
 		(uuid "0107f13d-5443-5bf5-8abb-71e5b1a44b24")
 	)
-	(text "Boost: fsw 500 kHz (R11 301k FSW-SW), peak current limit ~8 A (R16 127k). COMP network is a starting point: tune per datasheet."
+	(text "Boost: fsw 500 kHz (R11 301k FSW-SW), peak current limit ~6.4 A (R16 160k). COMP network is a starting point: tune per datasheet."
 		(exclude_from_sim no)
 		(at 17.78 268.38 0)
 		(effects
@@ -15222,6 +15222,15 @@
 			(justify left bottom)
 		)
 		(uuid "451b71be-6a6a-5ba0-8bb6-83138739a8c6")
+	)
+	(text "Battery: 1S LiPo rated for at least 7 A continuous (the boost can draw ~6 A at low charge), 1000 mAh or more (1 A charging)."
+		(exclude_from_sim no)
+		(at 17.78 272.78 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "971b3474-f0ab-56c2-b0d7-6a97cb45d503")
 	)
 	(sheet_instances
 		(path "/" (page "1"))

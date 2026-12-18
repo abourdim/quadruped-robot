@@ -82,7 +82,7 @@ The build re-runs the clearance check and rewrites every STL, STEP, DXF and the 
 - ESP32-C3 Super Mini and 2 × 1 × 8 female headers (8.5 mm).
 - Servo screws from the servo bags.
 - A 10 mm Velcro strap.
-- 1S LiPo, max 54 × 40 × 18 mm (for example 103450, 2000 mAh).
+- 1S LiPo, max 54 × 40 × 18 mm, 1000 mAh or more and rated for at least 7 A continuous (see [ORDERING.md](../ORDERING.md)). A plain 103450 cell is not enough for the servo peaks.
 
 **Assembly**
 1. Screw a hip servo into each bracket from the outside. The tabs sit on the outer face and the shaft points outward, toward the front for front legs and the rear for rear legs.
