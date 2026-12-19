@@ -23,8 +23,8 @@ P('J1', 'Connector_Generic:Conn_01x02', 'JST PH BAT', 'Connector_JST:JST_PH_S2B-
   (25.4, 35.56), BATJ)
 P('J12', 'Connector_Generic:Conn_01x02', 'PHOENIX BAT', 'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal',
   (25.4, 50.8), BATJ)
-# On-board 18650 holder (same part as BT1 on the power board, pad 1 = +), along the board's bottom edge.
-P('BT1', 'Device:Battery_Cell', '18650 holder', 'BattParts:BatteryHolder_18650_CentreHole_M3', (60.96, 63.5),
+# On-board 18650 holder, universal footprint: MYOUNG A1AJ006 / A1BJ033 or MPD BH-18650-PC, solder one (pad 1 = +), along the board's bottom edge.
+P('BT1', 'Device:Battery_Cell', '18650 holder', 'BattParts:BatteryHolder_18650_Universal', (60.96, 63.5),
   {'1': 'BAT_IN', '2': 'BAT_N'})
 # Cell protection in the minus lead, as on the power board: DW01A + dual N-FET (8205A). Over-charge 4.30 V,
 # over-discharge 2.5 V, over-current 150 mV across both FETs (~3 A), short circuit.

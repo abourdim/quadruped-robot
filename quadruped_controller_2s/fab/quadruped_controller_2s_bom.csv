@@ -1,6 +1,6 @@
 "Designator","Value","Footprint","LCSC","Qty"
-"BT1","18650 top","BattParts:BatteryHolder_18650_CentreHole_M3","C5339083","1"
-"BT2","18650 bottom","BattParts:BatteryHolder_18650_CentreHole_M3","C5339083","1"
+"BT1","18650 top","BattParts:BatteryHolder_18650_Universal","C5290175 or C49215505 or C5339083","1"
+"BT2","18650 bottom","BattParts:BatteryHolder_18650_Universal","C5290175 or C49215505 or C5339083","1"
 "C1","220uF 16V","Capacitor_SMD:CP_Elec_6.3x7.7","C3342","1"
 "C2","10uF 25V","Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder","C386085","1"
 "C3,C11","470uF 10V","Capacitor_SMD:CP_Elec_6.3x7.7","C335982","2"

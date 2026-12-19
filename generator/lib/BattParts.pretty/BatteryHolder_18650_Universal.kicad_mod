@@ -1,9 +1,9 @@
-(footprint "BatteryHolder_18650_CentreHole_M3"
+(footprint "BatteryHolder_18650_Universal"
 	(version 20241229)
 	(generator "kicad-footprint-generator")
 	(layer "F.Cu")
-	(descr "18650 holder, 2 PCB pins 72.9 mm apart, one M3 (3.2 mm) mounting hole midway; MPD BH-18650-PC style; pad 1 = +")
-	(tags "horizontal single")
+	(descr "Universal 1x18650 holder: fits MPD BH-18650-PC (C5339083, pins 72.9 mm), MYOUNG BH-18650-A1BJ033 (C49215505, tabs 72.0 mm) and MYOUNG BH-18650-A1AJ006 (C5290175, 5.1 mm tabs 70 +/-3 mm). Solder one holder. 3.0 x 6.0 mm plated slots at +/-35.5 mm, two 3.2 mm holes at +/-27.9 mm for the holder screws, one M3 hole midway. Pad 1 = +, pad 2 = - (spring end of the A1AJ006)")
+	(tags "18650 battery holder universal")
 	(property "Reference" "REF**"
 		(at 36.45 -11.9 0)
 		(layer "F.SilkS")
@@ -14,7 +14,7 @@
 			)
 		)
 	)
-	(property "Value" "BatteryHolder_MPD_BH-18650-PC"
+	(property "Value" "BatteryHolder_18650_Universal"
 		(at 36.45 11.9 0)
 		(layer "F.Fab")
 		(effects
@@ -82,7 +82,7 @@
 		(layer "F.Fab")
 	)
 	(fp_text user "+"
-		(at 0 -6 0)
+		(at 0.95 -6 0)
 		(layer "F.SilkS")
 		(effects
 			(font
@@ -92,12 +92,22 @@
 		)
 	)
 	(fp_text user "-"
-		(at 72.9 -6 0)
+		(at 71.95 -6 0)
 		(layer "F.SilkS")
 		(effects
 			(font
 				(size 2.5 2.5)
 				(thickness 0.3)
+			)
+		)
+	)
+	(fp_text user "spring"
+		(at 65.5 -6 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.18)
 			)
 		)
 	)
@@ -127,18 +137,30 @@
 		(drill 3.2)
 		(layers "*.Cu" "*.Mask")
 	)
+	(pad "" np_thru_hole circle
+		(at 8.55 0)
+		(size 3.2 3.2)
+		(drill 3.2)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "" np_thru_hole circle
+		(at 64.35 0)
+		(size 3.2 3.2)
+		(drill 3.2)
+		(layers "*.Cu" "*.Mask")
+	)
 	(pad "1" thru_hole roundrect
-		(at 0 0)
-		(size 3 3)
-		(drill 1.57)
+		(at 0.95 0)
+		(size 4.6 7.6)
+		(drill oval 3 6)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(roundrect_rratio 0.083333)
+		(roundrect_rratio 0.25)
 	)
-	(pad "2" thru_hole circle
-		(at 72.9 0)
-		(size 3 3)
-		(drill 1.57)
+	(pad "2" thru_hole oval
+		(at 71.95 0)
+		(size 4.6 7.6)
+		(drill oval 3 6)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 	)

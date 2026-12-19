@@ -19,10 +19,10 @@ G = 'GND'
 
 # ---------------- 2 x 18650 in series, on-board holders ----------------
 # BT1 = top cell (+ = VBAT), BT2 = bottom cell (- = GND); BAT_M joins them at the right-hand end.
-P('BT1', 'Device:Battery_Cell', '18650 top', 'BattParts:BatteryHolder_18650_CentreHole_M3', (0, 0),
-  {'1': 'VBAT', '2': 'BAT_M'}, LCSC='C5339083')
-P('BT2', 'Device:Battery_Cell', '18650 bottom', 'BattParts:BatteryHolder_18650_CentreHole_M3', (0, 0),
-  {'1': 'BAT_M', '2': G}, LCSC='C5339083')
+P('BT1', 'Device:Battery_Cell', '18650 top', 'BattParts:BatteryHolder_18650_Universal', (0, 0),
+  {'1': 'VBAT', '2': 'BAT_M'}, LCSC='C5290175 or C49215505 or C5339083')
+P('BT2', 'Device:Battery_Cell', '18650 bottom', 'BattParts:BatteryHolder_18650_Universal', (0, 0),
+  {'1': 'BAT_M', '2': G}, LCSC='C5290175 or C49215505 or C5339083')
 # battery sense: VBAT / 3 on IO1 (2.8 V at 8.4 V)
 R('R2', '200k', 'VBAT', 'VBAT_SENSE')
 R('R3', '100k', 'VBAT_SENSE', G)

@@ -35,12 +35,12 @@ The 1-cell board ([quadruped_controller](../quadruped_controller/)) is unchanged
    | LM2596S-5.0, TO-263-5 (U1) | C347421 |
    | 33 µH 3 A inductor, Bourns SRR1260-330M (L1) | C840528 |
    | 220 µF 16 V electrolytic, 6.3 × 7.7 mm (C1) | C3342 |
-   | 18650 holder, PCB pins (BT1, BT2) | C5339083 (×2) |
+   | 18650 holder (BT1, BT2) | ×2, any one type: C5290175 (MYOUNG A1AJ006), C49215505 (MYOUNG A1BJ033) or C5339083 (MPD BH-18650-PC). The footprint takes all three. |
    | PCA9685PW (U3) | C2678753 |
 
    Plus the headers (servo 1 × 3, Super Mini 2 × 1 × 8 female) and the Super Mini itself, as for the 1-cell board.
 3. **Solder order:** the PCA9685 first (drag-solder the 0.65 mm pins, then check for bridges with a magnifier), then the small parts, D1, the capacitors (the + pad is marked), L1, U1 (tack the pins, then heat the big tab with a hot iron or hot air), the switch, the headers and the Super Mini socket, and the two holders last.
-4. **Before the first cells go in:** check each holder's polarity with a meter (pad 1 = + is assumed, as on the pwr_18650_ip5306 board), and check with a meter which slider position of SW1 connects the middle pin to the right-hand pin: that is ON.
+4. **Before the first cells go in:** check each holder's polarity: pad 1 (marked +) is +, and an A1AJ006's spring end goes at the − mark; and check with a meter which slider position of SW1 connects the middle pin to the right-hand pin: that is ON.
 5. **Firmware:** flash `firmware/quadruped` with `BOARD_2S` set to 1 (see `firmware/README.md`).
 
 ## Things to know

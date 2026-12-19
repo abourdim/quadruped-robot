@@ -2736,7 +2736,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "BattParts:BatteryHolder_18650_CentreHole_M3"
+		(property "Footprint" "BattParts:BatteryHolder_18650_Universal"
 			(at 50.8 49.276 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -2757,7 +2757,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C5339083"
+		(property "LCSC" "C5290175 or C49215505 or C5339083"
 			(at 50.8 50.8 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -2798,7 +2798,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "BattParts:BatteryHolder_18650_CentreHole_M3"
+		(property "Footprint" "BattParts:BatteryHolder_18650_Universal"
 			(at 50.8 77.216 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -2819,7 +2819,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C5339083"
+		(property "LCSC" "C5290175 or C49215505 or C5339083"
 			(at 50.8 78.74 0)
 			(effects
 				(font (size 1.27 1.27))

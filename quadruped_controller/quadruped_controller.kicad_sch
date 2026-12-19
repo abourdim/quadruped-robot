@@ -4244,7 +4244,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "BattParts:BatteryHolder_18650_CentreHole_M3"
+		(property "Footprint" "BattParts:BatteryHolder_18650_Universal"
 			(at 60.96 61.976 0)
 			(effects
 				(font (size 1.27 1.27))

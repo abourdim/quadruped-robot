@@ -25,7 +25,7 @@ The board takes a plug-in ESP32-C3 Super Mini (22.5 × 18 mm, USB-C) instead of 
 - **Height:** the Super Mini stands about 13 mm above the board, and its USB-C plug needs the board edge clear.
 - **Programming:** always through the Super Mini's own USB-C. Its blue LED (GPIO8), BOOT (GPIO9) and RESET buttons replace the ones on the old board.
 - **Power:** the board's 3.3 V regulator feeds the Super Mini's 3V3 pin, and its 5V pin is not connected. The board's own 6-pin USB-C is for charging only; programming goes through the Super Mini.
-- **Battery:** the 18650 holder (BT1) sits on the board's rear strip; its centre hole takes the fifth standoff. J1 and J12 are for an outside cell or pack instead. Use one source at a time.
+- **Battery:** the 18650 holder (BT1) sits on the board's rear strip. J1 and J12 are for an outside cell or pack instead. Use one source at a time.
 - **Top edge:** all the plugs and the switch are on the same edge as the Super Mini's USB-C. From left to right: SW1 on/off switch, J12 battery terminal, J1 battery JST, Super Mini USB-C, J2 charging USB-C.
 - **On/off switch (SW1):** ON turns on the 3.3 V regulator, and the firmware then switches the servo rail. OFF turns off the logic and the servo rail; the IP5306 stays on the cell, so USB-C still charges it with the robot off. The four green LEDs along the bottom edge show the charge level. Before first use, check with a meter which slider position connects the middle pin to the right-hand pin (that is ON); the silkscreen assumes the right-hand position.
 
@@ -81,7 +81,7 @@ The build re-runs the clearance check and rewrites every STL, STEP, DXF and the 
 **Hardware:**
 - 8 × SG90.
 - 8 × M3 × 30 bolt with nyloc nut (each bolt goes through both plates and a bracket).
-- 5 × M3 × 10 standoff, 9 × M3 × 6 screws and 1 × M3 × 8 screw for the board (the fifth standoff sits under the holder's centre hole).
+- 4 × M3 × 10 standoffs and 8 × M3 × 6 screws for the board.
 - ESP32-C3 Super Mini and 2 × 1 × 8 female headers (8.5 mm).
 - Servo screws from the servo bags.
 - One 18650 cell for the board's holder (see [ORDERING.md](../ORDERING.md)).
@@ -89,14 +89,14 @@ The build re-runs the clearance check and rewrites every STL, STEP, DXF and the 
 **Assembly**
 1. Screw a hip servo into each bracket from the outside. The tabs sit on the outer face and the shaft points outward, toward the front for front legs and the rear for rear legs.
 2. Sandwich the four brackets between the plates with the M3 × 30 bolts. The bracket walls sit flush with the plate edges.
-3. Solder the 18650 holder (BT1) onto the board's rear strip, its + end at the + mark, and trim its pins flush underneath.
+3. Solder one 18650 holder (BT1: MYOUNG A1AJ006 or A1BJ033, or MPD BH-18650-PC) onto the board's rear strip, its + end at the + mark (the A1AJ006's spring end at the − mark), and trim its pins flush underneath.
 4. Fit the knee servo through the femur's cut-out from the outside and screw it on. Its shaft points outward, the same side as the tab face.
 5. Centre all servos (1500 µs) before fitting any horn. Then fit the horns so that, with the servo centred, the leg is in its standing pose:
    - femur tilted about 52° back from vertical (knee pointing backward);
    - tibia about 92° from the femur line, with the foot under the hip.
 
    A straight-leg zero is not usable: the stand needs 92° at the knee, which is past the SG90's ±90°. Fine-tune the last few degrees in software.
-6. Board on five M3 × 10 standoffs on the top plate, with the Super Mini's USB-C facing forward and the holder at the rear. The fifth standoff goes under the holder: screw it on with an M3 × 8 from inside the holder, before the cell goes in. The board overhangs the top plate by 3 mm on the right. Feed the servo leads up through the slots, then put the cell in.
+6. Board on four M3 × 10 standoffs on the top plate, with the Super Mini's USB-C facing forward and the holder at the rear. None of the three holders has a centre hole, so leave out the fifth standoff under the holder's centre hole: the four corner standoffs carry the board. The board overhangs the top plate by 3 mm on the right. Feed the servo leads up through the slots, then put the cell in.
 
 **Servo channels** (PCA9685 outputs, as labelled on the board):
 
