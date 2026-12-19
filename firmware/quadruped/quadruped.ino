@@ -15,6 +15,13 @@
 #include <WebServer.h>
 #include <Preferences.h>
 
+// ---------------- board version ----------------
+// 0 = quadruped_controller (one 18650, IP5306 charger and 5 V boost, servo rail switch)
+// 1 = quadruped_controller_2s (two 18650 in series, LM2596 5 V, no charger): set it here or with -DBOARD_2S=1
+#ifndef BOARD_2S
+#define BOARD_2S 0
+#endif
+
 // ---------------- user settings ----------------
 const char *AP_PASSWORD = "robot1234";        // at least 8 characters
 const float US_PER_DEG = 2000.0f / 180.0f;    // SG90: about 500-2500 us over 180 deg
@@ -24,8 +31,15 @@ const float STAND_DEPTH = 70.0f;              // foot below the hip axis when st
 const float STRIDE = 46.0f;                   // full stride at speed 100 %
 const float LIFT = 18.0f;                     // foot lift during swing
 const float TROT_PERIOD_S = 0.9f;
+#if BOARD_2S
+const float VBAT_STOP = 6.8f;                 // 2 x 18650: cut servo power below 3.4 V per cell (no protection IC)
+const float VBAT_WARN = 7.2f;
+const float VBAT_RATIO = 3.0f;                // VBAT / 3
+#else
 const float VBAT_STOP = 3.4f;                 // 1S 18650: cut servo power below this (the IP5306 stops near 3.0 V)
 const float VBAT_WARN = 3.6f;
+const float VBAT_RATIO = 2.0f;                // VBAT / 2
+#endif
 
 // ---------------- board pins (quadruped_controller rev B) ----------------
 const int PIN_SDA = 4, PIN_SCL = 5;           // PCA9685 at I2C address 0x40
@@ -33,7 +47,7 @@ const int PIN_SERVO_EN = 6;                   // high = servo rail switch (Q3) o
 const int PIN_BOOST_SENSE = 0;                // IP5306 5 V output x 68/168 (about 2.1 V when the boost runs)
 const int PIN_IP_KEY = 10;                    // high 150 ms: Q5 pulls the IP5306 KEY low = short press (boost on)
 const int PIN_PCA_OE = 7;                     // low = PCA9685 outputs on (10k pull-up keeps them off at boot)
-const int PIN_VBAT = 1;                       // VBAT / 2
+const int PIN_VBAT = 1;                       // VBAT / 2 (2s board: VBAT / 3)
 const int PIN_LED = 8;                        // Super Mini blue LED, active low
 const uint8_t PCA_ADDR = 0x40;
 
@@ -89,6 +103,12 @@ void writeServo(int ch, float deg) {     // deg relative to the fitted (standing
 // The IP5306 turns its 5 V boost off after 32 s below about 45 mA (servos off, or idle). A short KEY
 // press turns it back on. Two presses within 1 s would turn it off, so presses are at least 2 s apart
 // and only made when the 5 V output is measured off.
+#if BOARD_2S
+// 2-cell board: the LM2596 runs whenever SW1 is ON, so there is no boost to wake. SERVO_EN, BST_SENSE and
+// IP_KEY are not connected there; servo power is the PCA9685's OE.
+bool boostOn() { return true; }
+bool wakeBoost() { return true; }
+#else
 float readBoost() {
   uint32_t mv = 0;
   for (int i = 0; i < 4; i++) mv += analogReadMilliVolts(PIN_BOOST_SENSE);
@@ -108,6 +128,7 @@ bool wakeBoost() {
   for (int i = 0; i < 20; i++) { delay(25); if (boostOn()) return true; }
   return false;
 }
+#endif
 
 void servoPower(bool on) {
   if (on && !wakeBoost()) Serial.println("5 V boost did not start (IP5306): servos stay off.");
@@ -119,7 +140,7 @@ void servoPower(bool on) {
 float readBattery() {
   uint32_t mv = 0;
   for (int i = 0; i < 8; i++) mv += analogReadMilliVolts(PIN_VBAT);
-  return mv / 8.0f / 1000.0f * 2.0f;
+  return mv / 8.0f / 1000.0f * VBAT_RATIO;
 }
 
 // ---------------- kinematics ----------------
@@ -293,7 +314,8 @@ void loop() {
     vbat = 0.8f * vbat + 0.2f * readBattery();
     if (vbat > 2.5f && vbat < VBAT_STOP && !lowBatt) {
       lowBatt = true; walking = false; servoPower(false);
-      Serial.println("Battery low: servos off. Plug in USB-C to charge.");
+      Serial.println(BOARD_2S ? "Battery low: servos off. Switch SW1 off and charge the cells."
+                              : "Battery low: servos off. Plug in USB-C to charge.");
     }
     if (lowBatt && vbat > VBAT_WARN + 0.2f) lowBatt = false;   // recovered while charging
     // servos on but the IP5306 dropped its boost (light load while standing still): press KEY again

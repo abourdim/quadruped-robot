@@ -50,6 +50,10 @@ The AO3401A and 2N7002 MOSFETs and the 2 Ω and 100 Ω resistors are basic parts
 
 [quad_femur_pcb/](quad_femur_pcb/README.md) replaces the four printed femurs with glued FR4 pairs. Order 5 boards, 1.6 mm, no assembly. You also need 8 × M2 × 10 bolts and nuts for the knee servos.
 
+### Alternative: the 2-cell hand-solder board
+
+[quadruped_controller_2s](quadruped_controller_2s/README.md) is a simpler version of the controller board for hand soldering: two 18650 cells in series, an LM2596 for the 5 V, no charger and no protection IC. Order only the bare PCB from its `fab/` folder; its README has the parts list. The rest of this page is for the 1-cell board.
+
 ## 2. Parts you solder yourself
 
 | Part | Qty | Source |

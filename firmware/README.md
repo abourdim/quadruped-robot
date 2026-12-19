@@ -20,6 +20,14 @@ arduino-cli upload --fqbn esp32:esp32:esp32c3:CDCOnBoot=cdc -p /dev/ttyACM0 firm
 
 If the upload does not start, hold BOOT on the Super Mini, tap RESET, release BOOT, and upload again.
 
+**2-cell board (quadruped_controller_2s):** set `#define BOARD_2S 1` at the top of the sketch, or compile with:
+
+```bash
+arduino-cli compile --fqbn esp32:esp32:esp32c3:CDCOnBoot=cdc --build-property "compiler.cpp.extra_flags=-DBOARD_2S=1" firmware/quadruped
+```
+
+It then reads the battery as VBAT / 3, cuts the servos below 6.8 V (3.4 V per cell) and skips the IP5306 handling. The board has no protection IC and cannot turn itself off: switch SW1 off as soon as the low-battery warning shows.
+
 ## Drive it
 
 1. Plug the battery in and slide SW1 to ON. The servos stay unpowered at boot. When they are needed, the firmware checks the IP5306's 5 V output and, if it is off, presses the IP5306's KEY to start it.
