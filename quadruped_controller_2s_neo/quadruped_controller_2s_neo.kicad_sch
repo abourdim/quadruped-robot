@@ -7,7 +7,7 @@
 	(title_block
 		(title "Quadruped 8-Servo Controller, 2 cells, NeoPixels")
 		(date "2026-12-20")
-		(rev "A")
+		(rev "B")
 		(comment 1 "Hand-solder: 2 x 18650, TPS565208 5 V, ESP32-C3 + PCA9685, 16 NeoPixels")
 	)
 	(lib_symbols
@@ -3237,7 +3237,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "BattParts:BatteryHolder_18650_Universal"
+		(property "Footprint" "BattParts:BatteryHolder_18650_Universal_Tight"
 			(at 50.8 49.276 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -3299,7 +3299,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "BattParts:BatteryHolder_18650_Universal"
+		(property "Footprint" "BattParts:BatteryHolder_18650_Universal_Tight"
 			(at 50.8 77.216 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -4915,7 +4915,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "RobotParts:ESP32-C3_SuperMini_Socket"
+		(property "Footprint" "RobotParts:ESP32-C3_SuperMini_Socket_Raised"
 			(at 160.02 203.2 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5697,7 +5697,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+		(property "Footprint" "RobotParts:ServoHeader_1x03"
 			(at 375.92 127 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5811,7 +5811,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+		(property "Footprint" "RobotParts:ServoHeader_1x03"
 			(at 375.92 139.7 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -5925,7 +5925,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+		(property "Footprint" "RobotParts:ServoHeader_1x03"
 			(at 375.92 152.4 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -6039,7 +6039,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+		(property "Footprint" "RobotParts:ServoHeader_1x03"
 			(at 375.92 165.1 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -6153,7 +6153,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+		(property "Footprint" "RobotParts:ServoHeader_1x03"
 			(at 375.92 177.8 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -6267,7 +6267,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+		(property "Footprint" "RobotParts:ServoHeader_1x03"
 			(at 375.92 190.5 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -6381,7 +6381,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+		(property "Footprint" "RobotParts:ServoHeader_1x03"
 			(at 375.92 203.2 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -6495,7 +6495,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+		(property "Footprint" "RobotParts:ServoHeader_1x03"
 			(at 375.92 215.9 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -7757,7 +7757,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
+		(property "Footprint" "RobotParts:LED_WS2812B_5050_Tight"
 			(at 341.63 289.56 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -7885,7 +7885,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
+		(property "Footprint" "RobotParts:LED_WS2812B_5050_Tight"
 			(at 372.11 289.56 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -8013,7 +8013,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
+		(property "Footprint" "RobotParts:LED_WS2812B_5050_Tight"
 			(at 402.59 289.56 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -8141,7 +8141,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
+		(property "Footprint" "RobotParts:LED_WS2812B_5050_Tight"
 			(at 433.07 289.56 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -8269,7 +8269,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
+		(property "Footprint" "RobotParts:LED_WS2812B_5050_Tight"
 			(at 463.55 289.56 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -8397,7 +8397,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
+		(property "Footprint" "RobotParts:LED_WS2812B_5050_Tight"
 			(at 494.03 289.56 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -8525,7 +8525,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
+		(property "Footprint" "RobotParts:LED_WS2812B_5050_Tight"
 			(at 524.51 289.56 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -8653,7 +8653,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
+		(property "Footprint" "RobotParts:LED_WS2812B_5050_Tight"
 			(at 554.99 289.56 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -8856,108 +8856,6 @@
 			(project "quadruped_controller_2s_neo"
 				(path "/ea912d71-8c50-5605-815a-8525c60f5868"
 					(reference "H2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 53.34 228.6 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "15b0a5f0-3711-519c-9ee5-c3fe6703cdde")
-		(property "Reference" "H3"
-			(at 53.34 223.52 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "M3"
-			(at 53.34 225.425 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 53.34 228.6 0)
-			(effects
-				(font (size 1.27 1.27))
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 53.34 228.6 0)
-			(effects
-				(font (size 1.27 1.27))
-				(hide yes)
-			)
-		)
-		(property "Description" "Mounting Hole without connection"
-			(at 53.34 228.6 0)
-			(effects
-				(font (size 1.27 1.27))
-				(hide yes)
-			)
-		)
-		(instances
-			(project "quadruped_controller_2s_neo"
-				(path "/ea912d71-8c50-5605-815a-8525c60f5868"
-					(reference "H3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 66.04 228.6 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "2ee8525e-f716-548c-b52c-2b5c6cfe15e8")
-		(property "Reference" "H4"
-			(at 66.04 223.52 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Value" "M3"
-			(at 66.04 225.425 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 66.04 228.6 0)
-			(effects
-				(font (size 1.27 1.27))
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 66.04 228.6 0)
-			(effects
-				(font (size 1.27 1.27))
-				(hide yes)
-			)
-		)
-		(property "Description" "Mounting Hole without connection"
-			(at 66.04 228.6 0)
-			(effects
-				(font (size 1.27 1.27))
-				(hide yes)
-			)
-		)
-		(instances
-			(project "quadruped_controller_2s_neo"
-				(path "/ea912d71-8c50-5605-815a-8525c60f5868"
-					(reference "H4")
 					(unit 1)
 				)
 			)

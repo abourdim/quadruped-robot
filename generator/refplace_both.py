@@ -26,6 +26,9 @@ def place(b, OX, OY, W, H):
                 if g.GetLayer() != silk: continue
                 if g.GetClass() == 'PCB_SHAPE': shapes.append((g, ref))
                 else: boxes.append((grown(g.GetBoundingBox(), 0.1), ref))
+            # no printed outline on these: keep labels out from under the part
+            if fp.GetFPIDAsString().endswith('LED_WS2812B_5050_Tight') and fp.IsFlipped() == bool(side):
+                boxes.append((fp.GetCourtyard(court).BBox(), ref))
         for d in b.GetDrawings():
             if d.GetLayer() == silk: boxes.append((grown(d.GetBoundingBox(), 0.1), None))
 

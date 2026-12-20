@@ -9,6 +9,9 @@ if ses:
     assert pcbnew.ImportSpecctraSES(b, ses), 'SES import failed'
     import locked_copper
     locked_copper.add(b)        # the session file leaves out locked stubs and vias: put them back
+# the router may neck a track down between two pins: never below the board's minimum width
+for t in b.GetTracks():
+    if t.GetClass() == 'PCB_TRACK' and t.GetWidth() < mm(0.15): t.SetWidth(mm(0.15))
 for z in list(b.Zones()):
     b.Delete(z)
 for d in list(b.GetDrawings()):
@@ -45,6 +48,14 @@ zone('GND', F, rect(e, e, W - e, H - e), 0, conn=THT)
 from zones_def import POWER_ZONES
 for i, (net, pts) in enumerate(POWER_ZONES):
     zone(net, F, pts, 5 + i, solid=True)
+
+for side, x0, y0, x1, y1 in getattr(__import__('zones_def'), 'NO_POUR', []):
+    z = pcbnew.ZONE(b); z.SetIsRuleArea(True); z.SetLayer(F if side == 'F' else B); z.SetZoneName('no_pour')
+    ol = z.Outline(); ol.NewOutline()
+    for x, y in rect(x0, y0, x1, y1): ol.Append(mm(OX + x), mm(OY + y))
+    z.SetDoNotAllowCopperPour(True); z.SetDoNotAllowTracks(False); z.SetDoNotAllowVias(False)
+    z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False)
+    b.Add(z)
 
 # ---------------- silkscreen ----------------
 def text(s, x, y, size=1.0, rot=0, layer=pcbnew.F_SilkS, bold=False, just=0, back=False):

@@ -63,7 +63,8 @@ for ref, c in comps.items():
     if ref not in PLACE: print('unplaced', ref)
 
 # outline: rounded rectangle
-r = 3.0
+import placement
+r = getattr(placement, 'CORNER_R', 3.0)
 def seg(a, bb):
     s = pcbnew.PCB_SHAPE(b); s.SetShape(pcbnew.SHAPE_T_SEGMENT); s.SetLayer(pcbnew.Edge_Cuts)
     s.SetStart(pcbnew.VECTOR2I(mm(a[0]), mm(a[1]))); s.SetEnd(pcbnew.VECTOR2I(mm(bb[0]), mm(bb[1])))
@@ -77,6 +78,14 @@ seg((x0 + r, y0), (x1 - r, y0)); seg((x1, y0 + r), (x1, y1 - r))
 seg((x1 - r, y1), (x0 + r, y1)); seg((x0, y1 - r), (x0, y0 + r))
 arc((x1 - r, y0 + r), (x1 - r, y0), 90); arc((x1 - r, y1 - r), (x1, y1 - r), 90)
 arc((x0 + r, y1 - r), (x0 + r, y1), 90); arc((x0 + r, y0 + r), (x0, y0 + r), 90)
+
+# cut-outs (weight): rounded rectangles (x0, y0, x1, y1), 1 mm corners
+for cx0, cy0, cx1, cy1 in getattr(placement, 'CUTOUTS', []):
+    X0, Y0, X1, Y1, q = OX + cx0, OY + cy0, OX + cx1, OY + cy1, 1.0
+    seg((X0 + q, Y0), (X1 - q, Y0)); seg((X1, Y0 + q), (X1, Y1 - q)); seg((X1 - q, Y1), (X0 + q, Y1)); seg((X0, Y1 - q), (X0, Y0 + q))
+    arc((X1 - q, Y0 + q), (X1 - q, Y0), 90); arc((X1 - q, Y1 - q), (X1, Y1 - q), 90)
+    arc((X0 + q, Y1 - q), (X0 + q, Y1), 90); arc((X0 + q, Y0 + q), (X0, Y0 + q), 90)
+if hasattr(placement, 'THICKNESS'): ds.SetBoardThickness(mm(placement.THICKNESS))
 
 b.SetFileName(OUT)
 pcbnew.SaveBoard(OUT, b)

@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "9.0.9-9.0.9~ubuntu24.04.1"
     },
-    "CreationDate": "2026-12-20T03:47:42+01:00"
+    "CreationDate": "2026-12-20T06:23:54+01:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -15,10 +15,10 @@
     },
     "Size": {
       "X": 80.1,
-      "Y": 113.1
+      "Y": 75.6
     },
     "LayerNumber": 2,
-    "BoardThickness": 1.6,
+    "BoardThickness": 1.0,
     "Finish": "None"
   },
   "DesignRules": [
@@ -100,7 +100,7 @@
     },
     {
       "Type": "Dielectric",
-      "Thickness": 1.51,
+      "Thickness": 0.91,
       "Material": "FR4",
       "Name": "F.Cu/B.Cu",
       "Notes": "Type: dielectric layer 1 (from F.Cu to B.Cu)"

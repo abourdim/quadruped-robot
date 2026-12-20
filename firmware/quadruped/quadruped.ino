@@ -30,7 +30,7 @@
 #define BOARD_2S 1
 #define NEO_PIN 10                            // data pin (the 1-cell board's IP5306 KEY pin)
 #define NEO_SERVOS 8
-#define NEO_RING_DEG -77.1f                  // where LED2 sits on the ring
+#define NEO_RING_DEG -90.0f                  // where LED2 sits on the ring
 #include "neopixels.h"
 #endif
 
