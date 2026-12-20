@@ -97,7 +97,7 @@
 	(net 17 "Net-(J6-Pin_3)")
 	(net 18 "Net-(J7-Pin_3)")
 	(net 19 "Net-(J8-Pin_3)")
-	(net 20 "Net-(J9-Pin_3)")
+	(net 20 "Net-(J1-Pin_3)")
 	(net 21 "Net-(U3-LED0)")
 	(net 22 "Net-(U3-LED1)")
 	(net 23 "Net-(U3-LED2)")
@@ -111,7 +111,7 @@
 	(net 31 "VBAT")
 	(net 32 "VSERVO")
 	(net 33 "unconnected-(SW1-Pad2)")
-	(net 34 "unconnected-(U2-NC-Pad4)")
+	(net 34 "unconnected-(U1-NC-Pad4)")
 	(net 35 "unconnected-(U3-LED8-Pad15)")
 	(net 36 "unconnected-(U3-LED9-Pad16)")
 	(net 37 "unconnected-(U3-LED10-Pad17)")
@@ -132,7 +132,7 @@
 		(at 171.3 138 -90)
 		(descr "Through hole straight pin header, 1x03, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x03 2.54mm single row")
-		(property "Reference" "J7"
+		(property "Reference" "J6"
 			(at 0 -2.38 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -155,7 +155,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -167,7 +167,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -179,7 +179,10 @@
 				)
 			)
 		)
+		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/2175c37c-5c19-5e49-981b-ad212b8791cd")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.38 6.46)
@@ -320,6 +323,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 4 "GND")
+			(pinfunction "Pin_1")
+			(pintype "passive")
 			(uuid "f001d804-f7a4-4ac6-af64-c7dfee56478b")
 		)
 		(pad "2" thru_hole circle
@@ -329,6 +334,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 32 "VSERVO")
+			(pinfunction "Pin_2")
+			(pintype "passive")
 			(uuid "0e4fad65-3835-4797-afa8-6ae23dcbb170")
 		)
 		(pad "3" thru_hole circle
@@ -337,7 +344,9 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 18 "Net-(J7-Pin_3)")
+			(net 17 "Net-(J6-Pin_3)")
+			(pinfunction "Pin_3")
+			(pintype "passive")
 			(uuid "aeab7c7a-3c4b-4236-886b-a87f8c3ce869")
 		)
 		(embedded_fonts no)
@@ -382,7 +391,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -394,7 +403,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Mounting Hole without connection"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -406,7 +415,10 @@
 				)
 			)
 		)
+		(property ki_fp_filters "MountingHole*")
 		(path "/0393f5df-1f23-5a65-b2fe-1f76fe4b281a")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -456,7 +468,7 @@
 		(at 108.5 117.5 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
-		(property "Reference" "R7"
+		(property "Reference" "R8"
 			(at 0 2.145 0)
 			(layer "F.SilkS")
 			(uuid "80e1e6c7-32ff-4353-bb13-2bd0f9c1648e")
@@ -478,7 +490,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -490,7 +502,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -502,7 +514,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C2930231"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "db7c8660-f0d5-480a-9465-025735035262")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/a076dfca-7922-508c-b861-fd0842a03cd0")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -563,6 +591,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net 1 "+3V3")
+			(pintype "passive")
 			(uuid "d812c5b9-965f-4f96-ad64-e3cd571ad99e")
 		)
 		(pad "2" smd roundrect
@@ -571,6 +600,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net 29 "Net-(U3-~{OE})")
+			(pintype "passive")
 			(uuid "09af9055-de61-4d96-ab15-e495f61723da")
 		)
 		(embedded_fonts no)
@@ -592,7 +622,7 @@
 		(at 130 162.6)
 		(descr "SMD capacitor, aluminum electrolytic, Nichicon, 6.3x7.7mm")
 		(tags "capacitor electrolytic")
-		(property "Reference" "C3"
+		(property "Reference" "C5"
 			(at -5.895 0 0)
 			(layer "F.SilkS")
 			(uuid "f3cf0278-070c-448d-ad35-face53674bf7")
@@ -614,7 +644,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -626,7 +656,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Polarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -638,7 +668,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C335982"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0d1960b6-4fdf-4404-a820-bb5cd112e629")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "CP_*")
 		(path "/e19812a6-10e8-5242-baf4-620a6c2fae9d")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -4.4375 -1.8475)
@@ -988,6 +1034,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.15625)
 			(net 32 "VSERVO")
+			(pintype "passive")
 			(uuid "894a6dd1-0beb-4cff-b323-72d4884e8f35")
 		)
 		(pad "2" smd roundrect
@@ -996,6 +1043,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.15625)
 			(net 4 "GND")
+			(pintype "passive")
 			(uuid "05365541-db9c-4ba0-958b-af604fdfb154")
 		)
 		(embedded_fonts no)
@@ -1017,7 +1065,7 @@
 		(at 127.5 134.3)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
-		(property "Reference" "R10"
+		(property "Reference" "R5"
 			(at -3.045 0 0)
 			(layer "F.SilkS")
 			(uuid "e496a6ce-80c5-4806-9cfa-3d81a5d6dd52")
@@ -1039,7 +1087,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1051,7 +1099,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1063,7 +1111,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C17513"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3fedc489-8abf-457b-89c3-64ce07e72c1d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/d6578e4e-2f31-5c2d-bead-13d20923fcfc")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -1124,6 +1188,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net 23 "Net-(U3-LED2)")
+			(pintype "passive")
 			(uuid "16591edc-ea44-4b95-92a1-02e2f8877558")
 		)
 		(pad "2" smd roundrect
@@ -1131,7 +1196,8 @@
 			(size 1.2 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
-			(net 15 "Net-(J4-Pin_3)")
+			(net 14 "Net-(J3-Pin_3)")
+			(pintype "passive")
 			(uuid "6bcffdfc-22ea-45b2-a537-0b50fe4038ac")
 		)
 		(embedded_fonts no)
@@ -1176,7 +1242,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1189,7 +1255,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Diode"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1202,7 +1268,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C174040"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cf59df21-800c-48fc-91f4-7c0664acceff")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
 		(path "/2b162eb1-9b8c-5b6d-a9a1-b30f27c8d7e1")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -4.51 1.65)
@@ -1391,6 +1473,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1388888889)
 			(net 3 "/LM_SW")
+			(pinfunction "K")
+			(pintype "passive")
 			(uuid "c68f0180-9192-4d5b-b8fd-e39eb91bcac9")
 		)
 		(pad "2" smd roundrect
@@ -1399,6 +1483,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.1388888889)
 			(net 4 "GND")
+			(pinfunction "A")
+			(pintype "passive")
 			(uuid "e30cb185-a8c0-4f79-bdb8-1835ad27cfd4")
 		)
 		(embedded_fonts no)
@@ -1443,7 +1529,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1455,7 +1541,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Mounting Hole without connection"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1467,7 +1553,10 @@
 				)
 			)
 		)
+		(property ki_fp_filters "MountingHole*")
 		(path "/77031972-3cd4-578a-9924-1daf58bd7d1c")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -1517,7 +1606,7 @@
 		(at 127.5 136.8)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
-		(property "Reference" "R11"
+		(property "Reference" "R9"
 			(at 0 1.545 0)
 			(layer "F.SilkS")
 			(uuid "3a9d760e-bfab-4f09-93f2-565a541a31ac")
@@ -1539,7 +1628,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1551,7 +1640,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1563,7 +1652,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C17513"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2f7ddc58-ec91-4ed5-9f64-2bc04e3d89ee")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/c314ef2c-62a8-5d50-b4f4-1adf359d23ff")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -1624,6 +1729,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net 24 "Net-(U3-LED3)")
+			(pintype "passive")
 			(uuid "4c69301e-b24a-40c5-9619-f9967275a1b5")
 		)
 		(pad "2" smd roundrect
@@ -1631,7 +1737,8 @@
 			(size 1.2 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
-			(net 16 "Net-(J5-Pin_3)")
+			(net 15 "Net-(J4-Pin_3)")
+			(pintype "passive")
 			(uuid "1d538396-898b-4311-83a2-230543036f4d")
 		)
 		(embedded_fonts no)
@@ -1676,7 +1783,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1688,7 +1795,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Single-cell battery"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1700,7 +1807,22 @@
 				)
 			)
 		)
+		(property "LCSC" "C5290175 or C49215505 or C5339083"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0b29c1e5-65dc-424e-8171-e84be794d8aa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/d36820e0-1090-51ce-894f-5ff8fad056a2")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -3.01 -11.06)
@@ -1848,6 +1970,8 @@
 			(remove_unused_layers no)
 			(roundrect_rratio 0.25)
 			(net 31 "VBAT")
+			(pinfunction "+")
+			(pintype "passive")
 			(uuid "1acfc4eb-ed20-4b3b-a5fe-1a5bc722308e")
 		)
 		(pad "2" thru_hole oval
@@ -1857,6 +1981,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 11 "Net-(BT1--)")
+			(pinfunction "-")
+			(pintype "passive")
 			(uuid "f1901d98-d2c5-41dd-9304-61f1f8ce99ad")
 		)
 		(embedded_fonts no)
@@ -1878,7 +2004,7 @@
 		(at 152.4 115.5 90)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor handsolder")
-		(property "Reference" "C6"
+		(property "Reference" "C11"
 			(at -2.475 0 0)
 			(layer "F.SilkS")
 			(uuid "17fa77a9-142d-4be7-add7-8c28991971d1")
@@ -1900,7 +2026,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -1912,7 +2038,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -1924,7 +2050,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C314285"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3123a25d-ffee-4cfa-b33e-9cd232d71caf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/8e7a48d9-42f7-53ec-ad7c-6b18331b5392")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 -0.735)
@@ -1985,6 +2127,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.212766)
 			(net 30 "Net-(U4-GPIO1)")
+			(pintype "passive")
 			(uuid "d657f5b2-decd-42bd-9063-9600e08ce7a6")
 		)
 		(pad "2" smd roundrect
@@ -1993,6 +2136,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.212766)
 			(net 4 "GND")
+			(pintype "passive")
 			(uuid "326b52e9-0cc6-425a-a4ec-61d658c0a005")
 		)
 		(embedded_fonts no)
@@ -2014,7 +2158,7 @@
 		(at 146.5 136.8)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
-		(property "Reference" "R15"
+		(property "Reference" "R16"
 			(at -3.045 0 0)
 			(layer "F.SilkS")
 			(uuid "9b15009b-c044-4a6e-8dc5-389189b16cc1")
@@ -2036,7 +2180,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2048,7 +2192,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2060,7 +2204,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C17513"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "162b7fbf-9971-422f-a375-e23f6e8ac929")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/9870ae49-b328-5a80-8797-2a9f0d48b1c0")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -2121,6 +2281,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net 28 "Net-(U3-LED7)")
+			(pintype "passive")
 			(uuid "e1bd9266-ab9d-4eb5-88f3-5a0e3f6acca4")
 		)
 		(pad "2" smd roundrect
@@ -2128,7 +2289,8 @@
 			(size 1.2 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
-			(net 20 "Net-(J9-Pin_3)")
+			(net 19 "Net-(J8-Pin_3)")
+			(pintype "passive")
 			(uuid "b3ff7ddb-28c5-4452-b1be-405076d670a3")
 		)
 		(embedded_fonts no)
@@ -2150,7 +2312,7 @@
 		(at 108.5 113 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
-		(property "Reference" "R5"
+		(property "Reference" "R15"
 			(at 2.445 0 0)
 			(layer "F.SilkS")
 			(uuid "1a90a22b-d2c3-4aa2-b1e4-1bfe60f83d6e")
@@ -2172,7 +2334,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -2184,7 +2346,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -2196,7 +2358,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C17673"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3189fdf9-af07-470c-9080-320411aca2b9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/64ef833e-3970-56eb-b786-76eab7ff6a14")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -2257,6 +2435,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net 1 "+3V3")
+			(pintype "passive")
 			(uuid "32c6b8b7-fd86-4b78-9add-de656d92acb7")
 		)
 		(pad "2" smd roundrect
@@ -2265,6 +2444,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net 6 "I2C_SDA")
+			(pintype "passive")
 			(uuid "28f7767a-cf79-4c39-89de-764216e0bf0f")
 		)
 		(embedded_fonts no)
@@ -2286,7 +2466,7 @@
 		(at 127.5 131.8)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
-		(property "Reference" "R9"
+		(property "Reference" "R4"
 			(at -3.045 0 0)
 			(layer "F.SilkS")
 			(uuid "eab5962e-5f7b-4113-b4b3-e5d14301be98")
@@ -2308,7 +2488,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2320,7 +2500,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2332,7 +2512,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C17513"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dfb257bd-dd91-4164-a711-62c0c5aea74a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/07134488-901a-5215-882f-c26b9592dde0")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -2393,6 +2589,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net 22 "Net-(U3-LED1)")
+			(pintype "passive")
 			(uuid "e706cc4d-1bb4-4529-8f07-9300cfc1de95")
 		)
 		(pad "2" smd roundrect
@@ -2400,7 +2597,8 @@
 			(size 1.2 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
-			(net 14 "Net-(J3-Pin_3)")
+			(net 13 "Net-(J2-Pin_3)")
+			(pintype "passive")
 			(uuid "b3e1889f-23a2-4521-a163-9b6b5b7cb14b")
 		)
 		(embedded_fonts no)
@@ -2444,7 +2642,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.espboards.dev/esp32/esp32-c3-super-mini/"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2456,7 +2654,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "ESP32-C3 Super Mini dev board (22.5 x 18 mm, USB-C, 3.3 V LDO, LED on GPIO8, BOOT on GPIO9), plugs into 2x 1x8 female headers"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2469,6 +2667,8 @@
 			)
 		)
 		(path "/3ce81b1c-47c6-500d-9481-302d0d2830de")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -9 -9.76)
@@ -2798,7 +2998,7 @@
 			(remove_unused_layers no)
 			(net 43 "unconnected-(U4-5V-Pad1)")
 			(pinfunction "5V")
-			(pintype "passive")
+			(pintype "passive+no_connect")
 			(uuid "9c529e15-9fdc-4783-a194-4ea6ad34395f")
 		)
 		(pad "2" thru_hole circle
@@ -2809,7 +3009,7 @@
 			(remove_unused_layers no)
 			(net 4 "GND")
 			(pinfunction "GND")
-			(pintype "passive")
+			(pintype "power_in")
 			(uuid "8e871c50-04f6-4072-bf62-9f7d4d5eaafe")
 		)
 		(pad "3" thru_hole circle
@@ -2820,7 +3020,7 @@
 			(remove_unused_layers no)
 			(net 1 "+3V3")
 			(pinfunction "3V3")
-			(pintype "passive")
+			(pintype "power_in")
 			(uuid "3a01814e-ae9a-4966-bbf1-28836a11a092")
 		)
 		(pad "4" thru_hole circle
@@ -2831,7 +3031,7 @@
 			(remove_unused_layers no)
 			(net 6 "I2C_SDA")
 			(pinfunction "GPIO4")
-			(pintype "passive")
+			(pintype "bidirectional")
 			(uuid "0c92ea00-fe9a-46bc-8533-30ed57c9a2b8")
 		)
 		(pad "5" thru_hole circle
@@ -2842,7 +3042,7 @@
 			(remove_unused_layers no)
 			(net 8 "IO3")
 			(pinfunction "GPIO3")
-			(pintype "passive")
+			(pintype "bidirectional")
 			(uuid "16135287-45f8-4c25-9780-d850b7e14ec3")
 		)
 		(pad "6" thru_hole circle
@@ -2853,7 +3053,7 @@
 			(remove_unused_layers no)
 			(net 7 "IO2")
 			(pinfunction "GPIO2")
-			(pintype "passive")
+			(pintype "bidirectional")
 			(uuid "ba3bafe0-bb9c-474d-8a7c-55f3091a0dfc")
 		)
 		(pad "7" thru_hole circle
@@ -2864,7 +3064,7 @@
 			(remove_unused_layers no)
 			(net 30 "Net-(U4-GPIO1)")
 			(pinfunction "GPIO1")
-			(pintype "passive")
+			(pintype "bidirectional")
 			(uuid "e1f65fc4-2764-4f21-b9a4-d4cf55b89e3c")
 		)
 		(pad "8" thru_hole circle
@@ -2875,7 +3075,7 @@
 			(remove_unused_layers no)
 			(net 44 "unconnected-(U4-GPIO0-Pad8)")
 			(pinfunction "GPIO0")
-			(pintype "passive")
+			(pintype "bidirectional+no_connect")
 			(uuid "176a347b-8c3e-476f-a2ec-442d3b0655b2")
 		)
 		(pad "9" thru_hole circle
@@ -2886,7 +3086,7 @@
 			(remove_unused_layers no)
 			(net 5 "I2C_SCL")
 			(pinfunction "GPIO5")
-			(pintype "passive")
+			(pintype "bidirectional")
 			(uuid "c2c7b950-2fec-48ad-8883-cbce19417644")
 		)
 		(pad "10" thru_hole circle
@@ -2897,7 +3097,7 @@
 			(remove_unused_layers no)
 			(net 45 "unconnected-(U4-GPIO6-Pad10)")
 			(pinfunction "GPIO6")
-			(pintype "passive")
+			(pintype "bidirectional+no_connect")
 			(uuid "1ae93391-6b0b-4e65-94f2-b74e38db4c36")
 		)
 		(pad "11" thru_hole circle
@@ -2908,7 +3108,7 @@
 			(remove_unused_layers no)
 			(net 29 "Net-(U3-~{OE})")
 			(pinfunction "GPIO7")
-			(pintype "passive")
+			(pintype "bidirectional")
 			(uuid "3f991aaa-a024-4bee-a8b5-4df1f0c35c87")
 		)
 		(pad "12" thru_hole circle
@@ -2918,8 +3118,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 46 "unconnected-(U4-GPIO8{slash}LED-Pad12)")
-			(pinfunction "GPIO8")
-			(pintype "passive")
+			(pinfunction "GPIO8/LED")
+			(pintype "bidirectional+no_connect")
 			(uuid "dd1fef71-e864-49a1-8025-0b82a6e8b514")
 		)
 		(pad "13" thru_hole circle
@@ -2929,8 +3129,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 47 "unconnected-(U4-GPIO9{slash}BOOT-Pad13)")
-			(pinfunction "GPIO9")
-			(pintype "passive")
+			(pinfunction "GPIO9/BOOT")
+			(pintype "bidirectional+no_connect")
 			(uuid "3d6cd5c1-c19e-4e4b-9f33-0e1dc6066333")
 		)
 		(pad "14" thru_hole circle
@@ -2941,7 +3141,7 @@
 			(remove_unused_layers no)
 			(net 48 "unconnected-(U4-GPIO10-Pad14)")
 			(pinfunction "GPIO10")
-			(pintype "passive")
+			(pintype "bidirectional+no_connect")
 			(uuid "a7ad3714-fda3-4ee0-93b6-6a1340dc2cda")
 		)
 		(pad "15" thru_hole circle
@@ -2951,8 +3151,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 9 "IO20")
-			(pinfunction "GPIO20")
-			(pintype "passive")
+			(pinfunction "GPIO20/RX")
+			(pintype "bidirectional")
 			(uuid "4c2031f7-efa3-46dd-a948-1298961b5d96")
 		)
 		(pad "16" thru_hole circle
@@ -2962,8 +3162,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 10 "IO21")
-			(pinfunction "GPIO21")
-			(pintype "passive")
+			(pinfunction "GPIO21/TX")
+			(pintype "bidirectional")
 			(uuid "adfd528a-361d-4d4a-b1af-fcc86033e314")
 		)
 		(zone
@@ -3018,7 +3218,7 @@
 		(at 160 162.6)
 		(descr "SMD capacitor, aluminum electrolytic, Nichicon, 6.3x7.7mm")
 		(tags "capacitor electrolytic")
-		(property "Reference" "C11"
+		(property "Reference" "C6"
 			(at -5.895 0 0)
 			(layer "F.SilkS")
 			(uuid "7453993d-51bd-4fa1-9029-2c91e1444ecf")
@@ -3040,7 +3240,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3052,7 +3252,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Polarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3064,7 +3264,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C335982"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "885b237f-8167-41e0-8464-5530fa0459cb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "CP_*")
 		(path "/f89f6a7c-a582-53d8-9798-8f962ff687b1")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -4.4375 -1.8475)
@@ -3414,6 +3630,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.15625)
 			(net 32 "VSERVO")
+			(pintype "passive")
 			(uuid "77a9e7a2-33e9-4166-a941-7743657d0cd3")
 		)
 		(pad "2" smd roundrect
@@ -3422,6 +3639,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.15625)
 			(net 4 "GND")
+			(pintype "passive")
 			(uuid "99f86b0e-18bf-4351-b95f-fb9f4d7f30a5")
 		)
 		(embedded_fonts no)
@@ -3466,7 +3684,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3478,7 +3696,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Mounting Hole without connection"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3490,7 +3708,10 @@
 				)
 			)
 		)
+		(property ki_fp_filters "MountingHole*")
 		(path "/dbc18692-36d6-51d8-a0d3-b9a844b26a47")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -3540,7 +3761,7 @@
 		(at 162 106.4)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
-		(property "Reference" "R16"
+		(property "Reference" "R1"
 			(at 0 1.545 0)
 			(layer "F.SilkS")
 			(uuid "e46a2876-a31c-4547-bf2f-2abaaa7d7ae0")
@@ -3562,7 +3783,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3574,7 +3795,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3586,7 +3807,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C17513"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c589d930-d2e9-4709-9dc0-10fdecf4d7f9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/6360967a-a446-5748-8849-4b7c86e95f11")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -3647,6 +3884,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net 1 "+3V3")
+			(pintype "passive")
 			(uuid "e3a0ba2f-b41a-409e-a919-984ebcd8f1f7")
 		)
 		(pad "2" smd roundrect
@@ -3655,6 +3893,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net 12 "Net-(D2-A)")
+			(pintype "passive")
 			(uuid "906f8b6f-9d6b-4c15-87ad-2110c1cdacaf")
 		)
 		(embedded_fonts no)
@@ -3698,7 +3937,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.nxp.com/docs/en/data-sheet/PCA9685.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3710,7 +3949,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "16-channel 12-bit PWM Fm+ I2C-bus LED controller RGBA TSSOP"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3722,7 +3961,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C2678753"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ab3230f9-f666-4176-8101-3aadb48352a3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "TSSOP*4.4x9.7mm*P0.65mm*")
 		(path "/4424406e-1e7c-5948-91e1-3bf6745f5f5e")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -2.31 -4.96)
@@ -3945,6 +4200,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 4 "GND")
+			(pinfunction "A0")
+			(pintype "input")
 			(uuid "c1497cce-03cd-44c3-baa4-535c4a86f66a")
 		)
 		(pad "2" smd roundrect
@@ -3953,6 +4210,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 4 "GND")
+			(pinfunction "A1")
+			(pintype "input")
 			(uuid "baceb171-7005-4ed4-9923-e1bd74f17aeb")
 		)
 		(pad "3" smd roundrect
@@ -3961,6 +4220,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 4 "GND")
+			(pinfunction "A2")
+			(pintype "input")
 			(uuid "b03d67d8-f3f5-4542-ad54-031f6e0e9437")
 		)
 		(pad "4" smd roundrect
@@ -3969,6 +4230,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 4 "GND")
+			(pinfunction "A3")
+			(pintype "input")
 			(uuid "93dad870-8d84-4bee-8ad1-2479632b36ef")
 		)
 		(pad "5" smd roundrect
@@ -3977,6 +4240,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 4 "GND")
+			(pinfunction "A4")
+			(pintype "input")
 			(uuid "a9d7b290-890a-4b92-8d8a-1b9238261896")
 		)
 		(pad "6" smd roundrect
@@ -3985,6 +4250,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 21 "Net-(U3-LED0)")
+			(pinfunction "LED0")
+			(pintype "output")
 			(uuid "f28e2719-19c5-4601-96bd-8546711eaae0")
 		)
 		(pad "7" smd roundrect
@@ -3993,6 +4260,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 22 "Net-(U3-LED1)")
+			(pinfunction "LED1")
+			(pintype "output")
 			(uuid "27ab11ff-46ab-4aab-96bb-8f388d0f8593")
 		)
 		(pad "8" smd roundrect
@@ -4001,6 +4270,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 23 "Net-(U3-LED2)")
+			(pinfunction "LED2")
+			(pintype "output")
 			(uuid "326feb48-237a-4903-b401-149f6addba92")
 		)
 		(pad "9" smd roundrect
@@ -4009,6 +4280,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 24 "Net-(U3-LED3)")
+			(pinfunction "LED3")
+			(pintype "output")
 			(uuid "348aa2d1-2144-4e34-a314-d92f4038d9ef")
 		)
 		(pad "10" smd roundrect
@@ -4017,6 +4290,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 25 "Net-(U3-LED4)")
+			(pinfunction "LED4")
+			(pintype "output")
 			(uuid "85b6a1a9-2f0d-435e-9b9a-ee1d6d63e21f")
 		)
 		(pad "11" smd roundrect
@@ -4025,6 +4300,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 26 "Net-(U3-LED5)")
+			(pinfunction "LED5")
+			(pintype "output")
 			(uuid "cc9789a4-3b99-4630-bdf1-de386e14bfc1")
 		)
 		(pad "12" smd roundrect
@@ -4033,6 +4310,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 27 "Net-(U3-LED6)")
+			(pinfunction "LED6")
+			(pintype "output")
 			(uuid "22c8d8b5-51ba-4f8f-8892-57819008e168")
 		)
 		(pad "13" smd roundrect
@@ -4041,6 +4320,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 28 "Net-(U3-LED7)")
+			(pinfunction "LED7")
+			(pintype "output")
 			(uuid "b19cd626-ef89-4807-aa75-6646883be281")
 		)
 		(pad "14" smd roundrect
@@ -4049,6 +4330,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 4 "GND")
+			(pinfunction "VSS")
+			(pintype "power_in")
 			(uuid "2926a4c1-b14e-49e3-af81-f4cda345fe61")
 		)
 		(pad "15" smd roundrect
@@ -4057,6 +4340,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 35 "unconnected-(U3-LED8-Pad15)")
+			(pinfunction "LED8")
+			(pintype "output+no_connect")
 			(uuid "4d468eaf-1653-48b1-8f43-7ae59e201416")
 		)
 		(pad "16" smd roundrect
@@ -4065,6 +4350,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 36 "unconnected-(U3-LED9-Pad16)")
+			(pinfunction "LED9")
+			(pintype "output+no_connect")
 			(uuid "fb2fb382-d848-4994-bed0-98089e012f27")
 		)
 		(pad "17" smd roundrect
@@ -4073,6 +4360,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 37 "unconnected-(U3-LED10-Pad17)")
+			(pinfunction "LED10")
+			(pintype "output+no_connect")
 			(uuid "525fb0ab-1214-41d0-890f-241ba7866b56")
 		)
 		(pad "18" smd roundrect
@@ -4081,6 +4370,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 38 "unconnected-(U3-LED11-Pad18)")
+			(pinfunction "LED11")
+			(pintype "output+no_connect")
 			(uuid "02c8fa34-5031-47bf-81f2-d6d5d407b129")
 		)
 		(pad "19" smd roundrect
@@ -4089,6 +4380,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 39 "unconnected-(U3-LED12-Pad19)")
+			(pinfunction "LED12")
+			(pintype "output+no_connect")
 			(uuid "2d34f5de-acf7-42c3-a224-814c6b6c607e")
 		)
 		(pad "20" smd roundrect
@@ -4097,6 +4390,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 40 "unconnected-(U3-LED13-Pad20)")
+			(pinfunction "LED13")
+			(pintype "output+no_connect")
 			(uuid "59785ca5-a8d0-47ef-b43c-6dd4d057d51d")
 		)
 		(pad "21" smd roundrect
@@ -4105,6 +4400,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 41 "unconnected-(U3-LED14-Pad21)")
+			(pinfunction "LED14")
+			(pintype "output+no_connect")
 			(uuid "d28c9452-8b0a-4e1e-8205-aaf5fab71494")
 		)
 		(pad "22" smd roundrect
@@ -4113,6 +4410,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 42 "unconnected-(U3-LED15-Pad22)")
+			(pinfunction "LED15")
+			(pintype "output+no_connect")
 			(uuid "6593fc4b-5394-4c86-b971-b127c57ea195")
 		)
 		(pad "23" smd roundrect
@@ -4121,6 +4420,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 29 "Net-(U3-~{OE})")
+			(pinfunction "~{OE}")
+			(pintype "input")
 			(uuid "3d3b8341-24dd-4312-98cc-4f8ca8ffa7a2")
 		)
 		(pad "24" smd roundrect
@@ -4129,6 +4430,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 4 "GND")
+			(pinfunction "A5")
+			(pintype "input")
 			(uuid "77e36728-c6f1-4a8e-b5fc-c39d5a365540")
 		)
 		(pad "25" smd roundrect
@@ -4137,6 +4440,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 4 "GND")
+			(pinfunction "EXTCLK")
+			(pintype "input")
 			(uuid "66836b91-cf09-4984-8741-652bcb862cc1")
 		)
 		(pad "26" smd roundrect
@@ -4145,6 +4450,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 5 "I2C_SCL")
+			(pinfunction "SCL")
+			(pintype "input")
 			(uuid "81ef7067-c641-495e-a4da-64b6ce270f1e")
 		)
 		(pad "27" smd roundrect
@@ -4153,6 +4460,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 6 "I2C_SDA")
+			(pinfunction "SDA")
+			(pintype "bidirectional")
 			(uuid "144b0da3-d1b7-4986-a2b0-fdf6249bf092")
 		)
 		(pad "28" smd roundrect
@@ -4161,6 +4470,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 1 "+3V3")
+			(pinfunction "VDD")
+			(pintype "power_in")
 			(uuid "b76fabfa-4743-43f1-aaf8-a75eb27d1433")
 		)
 		(embedded_fonts no)
@@ -4182,7 +4493,7 @@
 		(at 102.7 145 90)
 		(descr "Through hole straight pin header, 1x03, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x03 2.54mm single row")
-		(property "Reference" "J4"
+		(property "Reference" "J3"
 			(at 0 -2.38 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4205,7 +4516,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -4217,7 +4528,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -4229,7 +4540,10 @@
 				)
 			)
 		)
+		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/bcd260a3-25d2-538f-80a6-1a2cbfd4e156")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.38 -1.38)
@@ -4370,6 +4684,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 4 "GND")
+			(pinfunction "Pin_1")
+			(pintype "passive")
 			(uuid "2082d6fc-4b14-4d73-8f25-ec74b2362b91")
 		)
 		(pad "2" thru_hole circle
@@ -4379,6 +4695,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 32 "VSERVO")
+			(pinfunction "Pin_2")
+			(pintype "passive")
 			(uuid "b52da840-86a3-454a-b272-f17ec650352d")
 		)
 		(pad "3" thru_hole circle
@@ -4387,7 +4705,9 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 15 "Net-(J4-Pin_3)")
+			(net 14 "Net-(J3-Pin_3)")
+			(pinfunction "Pin_3")
+			(pintype "passive")
 			(uuid "e159884b-51d3-4ead-baa2-647df706d0ad")
 		)
 		(embedded_fonts no)
@@ -4409,7 +4729,7 @@
 		(at 171.3 131 -90)
 		(descr "Through hole straight pin header, 1x03, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x03 2.54mm single row")
-		(property "Reference" "J6"
+		(property "Reference" "J5"
 			(at 0 -2.38 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4432,7 +4752,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -4444,7 +4764,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -4456,7 +4776,10 @@
 				)
 			)
 		)
+		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/f7db2dc4-3a42-535c-9143-1b37a444853c")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.38 6.46)
@@ -4597,6 +4920,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 4 "GND")
+			(pinfunction "Pin_1")
+			(pintype "passive")
 			(uuid "1aad50a2-fb9b-4b87-bdf0-984bd5995869")
 		)
 		(pad "2" thru_hole circle
@@ -4606,6 +4931,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 32 "VSERVO")
+			(pinfunction "Pin_2")
+			(pintype "passive")
 			(uuid "f8a337a1-ac51-4c1d-a5b2-568104986ee6")
 		)
 		(pad "3" thru_hole circle
@@ -4614,7 +4941,9 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 17 "Net-(J6-Pin_3)")
+			(net 16 "Net-(J5-Pin_3)")
+			(pinfunction "Pin_3")
+			(pintype "passive")
 			(uuid "604a8f44-49de-4b7e-9cbb-a05f9842a465")
 		)
 		(embedded_fonts no)
@@ -4636,7 +4965,7 @@
 		(at 132.5 127)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor handsolder")
-		(property "Reference" "C10"
+		(property "Reference" "C8"
 			(at 0 -1.575 0)
 			(layer "F.SilkS")
 			(uuid "6b6ede81-bf80-4596-9aa8-2a2c5cce76a3")
@@ -4658,7 +4987,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4670,7 +4999,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4682,7 +5011,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C386085"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "69547619-6d20-4328-b14a-3238d4b331df")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/7af50612-b4e6-53ae-a2d9-4409cd14ec91")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 -0.735)
@@ -4743,6 +5088,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.212766)
 			(net 1 "+3V3")
+			(pintype "passive")
 			(uuid "f47914f5-15fa-4d87-9b1a-8397a05354db")
 		)
 		(pad "2" smd roundrect
@@ -4751,6 +5097,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.212766)
 			(net 4 "GND")
+			(pintype "passive")
 			(uuid "ef0abd60-4c7c-4421-adc0-f15f68b39166")
 		)
 		(embedded_fonts no)
@@ -4772,7 +5119,7 @@
 		(at 150.2 115.5 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
-		(property "Reference" "R3"
+		(property "Reference" "R12"
 			(at -2.445 0 0)
 			(layer "F.SilkS")
 			(uuid "8666b4be-0d96-4d27-97b5-ce96a4c59c80")
@@ -4794,7 +5141,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -4806,7 +5153,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -4818,7 +5165,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C149504"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4819d93f-b88c-43c5-ad1e-d03fdda9f9c0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/f7779352-dffb-59a1-8aa2-8e20e411e84c")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -4879,6 +5242,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net 30 "Net-(U4-GPIO1)")
+			(pintype "passive")
 			(uuid "80732814-906a-4d08-8ed5-0cc390cb7fed")
 		)
 		(pad "2" smd roundrect
@@ -4887,6 +5251,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net 4 "GND")
+			(pintype "passive")
 			(uuid "adcf4425-2929-4ce9-b9b9-6d8b252333fd")
 		)
 		(embedded_fonts no)
@@ -4908,7 +5273,7 @@
 		(at 163.2 131 -90)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor handsolder")
-		(property "Reference" "C4"
+		(property "Reference" "C1"
 			(at -2.475 0 0)
 			(layer "F.SilkS")
 			(uuid "97919333-1e91-4cfe-a1b2-18da4878a2a0")
@@ -4930,7 +5295,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -4942,7 +5307,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -4954,7 +5319,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C344178"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "74040836-b16b-40de-8d2f-3d458cd48358")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/7f1f3c04-03f2-5883-bb4c-a07a0623f885")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 0.735)
@@ -5015,6 +5396,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.212766)
 			(net 32 "VSERVO")
+			(pintype "passive")
 			(uuid "59d3bdc1-9acf-49d0-ba2a-fdddb9d116d5")
 		)
 		(pad "2" smd roundrect
@@ -5023,6 +5405,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.212766)
 			(net 4 "GND")
+			(pintype "passive")
 			(uuid "153ebacf-54cb-4ff6-88e5-4326ab57f133")
 		)
 		(embedded_fonts no)
@@ -5044,7 +5427,7 @@
 		(at 117.5 135 180)
 		(descr "SMD capacitor, aluminum electrolytic, Nichicon, 6.3x7.7mm")
 		(tags "capacitor electrolytic")
-		(property "Reference" "C1"
+		(property "Reference" "C3"
 			(at 5.895 0 0)
 			(layer "F.SilkS")
 			(uuid "d0b7e387-2c40-49d7-b35a-1760d50ff4e9")
@@ -5066,7 +5449,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -5078,7 +5461,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Polarized capacitor"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -5090,7 +5473,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C3342"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "de20ebf7-02a8-4b4c-96fe-38314825a456")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "CP_*")
 		(path "/6edd07a0-4a5d-575d-aa82-11e777c9a121")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 3.41 3.41)
@@ -5440,6 +5839,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.15625)
 			(net 31 "VBAT")
+			(pintype "passive")
 			(uuid "14ed2008-248c-468f-944f-eda42f1235c8")
 		)
 		(pad "2" smd roundrect
@@ -5448,6 +5848,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.15625)
 			(net 4 "GND")
+			(pintype "passive")
 			(uuid "3078c675-43b6-4075-8589-ccf867fd4d67")
 		)
 		(embedded_fonts no)
@@ -5492,7 +5893,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -5504,7 +5905,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Single-cell battery"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -5516,7 +5917,22 @@
 				)
 			)
 		)
+		(property "LCSC" "C5290175 or C49215505 or C5339083"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1a01a5f6-cb61-4ae1-b3f8-e4632941db0b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/318fa94c-0fea-5545-aba4-121f8d0fc033")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 75.91 11.06)
@@ -5664,6 +6080,8 @@
 			(remove_unused_layers no)
 			(roundrect_rratio 0.25)
 			(net 11 "Net-(BT1--)")
+			(pinfunction "+")
+			(pintype "passive")
 			(uuid "c82d34a9-ed32-4511-964a-60502c86dc93")
 		)
 		(pad "2" thru_hole oval
@@ -5673,6 +6091,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 4 "GND")
+			(pinfunction "-")
+			(pintype "passive")
 			(uuid "ce6f3f32-beee-4f96-8f28-009865b245f0")
 		)
 		(embedded_fonts no)
@@ -5694,7 +6114,7 @@
 		(at 148 105 90)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor handsolder")
-		(property "Reference" "C7"
+		(property "Reference" "C9"
 			(at 2.475 0 0)
 			(layer "F.SilkS")
 			(uuid "0acec926-507b-40f4-b688-bd62068b16e3")
@@ -5716,7 +6136,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -5728,7 +6148,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -5740,7 +6160,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C386085"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "df44d697-b100-45ed-bee5-c87498e6ea3c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/07e76a07-a99c-593f-82c0-98d309c2522a")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 -0.735)
@@ -5801,6 +6237,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.212766)
 			(net 1 "+3V3")
+			(pintype "passive")
 			(uuid "141ec72e-4838-4c41-b630-f3a0ae5bf2e4")
 		)
 		(pad "2" smd roundrect
@@ -5809,6 +6246,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.212766)
 			(net 4 "GND")
+			(pintype "passive")
 			(uuid "5dcffb2e-3372-44ce-82ba-04db7dcfcce6")
 		)
 		(embedded_fonts no)
@@ -5830,7 +6268,7 @@
 		(at 159.5 131.1 180)
 		(descr "5-pin SOT23 package")
 		(tags "SOT-23-5 hand-soldering")
-		(property "Reference" "U2"
+		(property "Reference" "U1"
 			(at 0 2.395 0)
 			(layer "F.SilkS")
 			(uuid "3223128b-542a-4651-ab00-c03f4b1c14e6")
@@ -5852,7 +6290,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP2112.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5865,7 +6303,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage range, 3.3V fixed positive output, SOT-23-5"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5878,7 +6316,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C51118"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a8572235-3b10-474f-a296-7414af18ad42")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "SOT?23?5*")
 		(path "/ec894dde-17c4-5f09-9fb0-4aeb41b34fd4")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.1 -1.61)
@@ -6029,6 +6483,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 32 "VSERVO")
+			(pinfunction "VIN")
+			(pintype "power_in")
 			(uuid "638a66f8-f0f9-4532-b197-6e04f3a09934")
 		)
 		(pad "2" smd roundrect
@@ -6037,6 +6493,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 4 "GND")
+			(pinfunction "GND")
+			(pintype "power_in")
 			(uuid "b69ad55a-95ad-4680-9333-8feb8d67dc97")
 		)
 		(pad "3" smd roundrect
@@ -6045,6 +6503,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 32 "VSERVO")
+			(pinfunction "EN")
+			(pintype "input")
 			(uuid "233c9d58-a98d-4d63-80fe-d195f3ec7645")
 		)
 		(pad "4" smd roundrect
@@ -6052,7 +6512,9 @@
 			(size 1.56 0.65)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net 34 "unconnected-(U2-NC-Pad4)")
+			(net 34 "unconnected-(U1-NC-Pad4)")
+			(pinfunction "NC")
+			(pintype "no_connect")
 			(uuid "7bf4dec8-0bee-4349-8b95-277f896a6ef3")
 		)
 		(pad "5" smd roundrect
@@ -6061,6 +6523,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net 1 "+3V3")
+			(pinfunction "VOUT")
+			(pintype "power_out")
 			(uuid "a7bfa663-cd70-4f0b-a3bd-8105239a8daf")
 		)
 		(embedded_fonts no)
@@ -6082,7 +6546,7 @@
 		(at 102.7 107.5)
 		(descr "Through hole straight pin header, 1x08, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x08 2.54mm single row")
-		(property "Reference" "J1"
+		(property "Reference" "J9"
 			(at 0 -2.365 0)
 			(layer "F.SilkS")
 			(uuid "2e58e1c8-ef3f-46b0-8eaa-10b866fcff89")
@@ -6104,7 +6568,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6116,7 +6580,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6128,7 +6592,10 @@
 				)
 			)
 		)
+		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/5ee2eff9-8475-5619-95f7-6a4d0285aed6")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.38 -1.38)
@@ -6269,6 +6736,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 1 "+3V3")
+			(pinfunction "Pin_1")
+			(pintype "passive")
 			(uuid "b5aa0944-f74f-4d34-a618-1273cc2300bd")
 		)
 		(pad "2" thru_hole circle
@@ -6278,6 +6747,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 4 "GND")
+			(pinfunction "Pin_2")
+			(pintype "passive")
 			(uuid "638251d1-1a9c-44da-b987-94fce62963ac")
 		)
 		(pad "3" thru_hole circle
@@ -6287,6 +6758,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 6 "I2C_SDA")
+			(pinfunction "Pin_3")
+			(pintype "passive")
 			(uuid "4646b1ab-a73e-4c12-a7ba-57e831ca56e7")
 		)
 		(pad "4" thru_hole circle
@@ -6296,6 +6769,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 5 "I2C_SCL")
+			(pinfunction "Pin_4")
+			(pintype "passive")
 			(uuid "9b2d8903-8319-4741-abe5-f0236678211e")
 		)
 		(pad "5" thru_hole circle
@@ -6305,6 +6780,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 7 "IO2")
+			(pinfunction "Pin_5")
+			(pintype "passive")
 			(uuid "db09399e-9489-4baf-ac69-eaeffd0734f3")
 		)
 		(pad "6" thru_hole circle
@@ -6314,6 +6791,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 8 "IO3")
+			(pinfunction "Pin_6")
+			(pintype "passive")
 			(uuid "04562c1c-ad41-47ef-b10b-b3c66019ee1e")
 		)
 		(pad "7" thru_hole circle
@@ -6323,6 +6802,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 9 "IO20")
+			(pinfunction "Pin_7")
+			(pintype "passive")
 			(uuid "502681b5-1c5c-4122-bc35-e4fbbf255e51")
 		)
 		(pad "8" thru_hole circle
@@ -6332,6 +6813,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 10 "IO21")
+			(pinfunction "Pin_8")
+			(pintype "passive")
 			(uuid "ab2c4e39-ed17-4a39-bc7e-40f22fdd9629")
 		)
 		(embedded_fonts no)
@@ -6353,7 +6836,7 @@
 		(at 146.5 129.3)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
-		(property "Reference" "R12"
+		(property "Reference" "R11"
 			(at 0 -1.545 0)
 			(layer "F.SilkS")
 			(uuid "57da242e-e89d-4cce-91de-0762851e6fda")
@@ -6375,7 +6858,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6387,7 +6870,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6399,7 +6882,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C17513"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b4a3ddb8-9e8a-4f78-85e8-cbbfbfb13239")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/2064d792-68bf-5313-8d0d-695e2d6ced74")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -6460,6 +6959,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net 25 "Net-(U3-LED4)")
+			(pintype "passive")
 			(uuid "d7bac65f-5ad4-4392-8d67-354910443362")
 		)
 		(pad "2" smd roundrect
@@ -6467,7 +6967,8 @@
 			(size 1.2 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
-			(net 17 "Net-(J6-Pin_3)")
+			(net 16 "Net-(J5-Pin_3)")
+			(pintype "passive")
 			(uuid "ba580fe6-ab7c-4c52-8eda-02a1a024aa3c")
 		)
 		(embedded_fonts no)
@@ -6489,7 +6990,7 @@
 		(at 102.7 152 90)
 		(descr "Through hole straight pin header, 1x03, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x03 2.54mm single row")
-		(property "Reference" "J5"
+		(property "Reference" "J4"
 			(at 0 -2.38 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -6512,7 +7013,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6524,7 +7025,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6536,7 +7037,10 @@
 				)
 			)
 		)
+		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/3e00cbb8-163b-5179-9550-db364865e575")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.38 -1.38)
@@ -6677,6 +7181,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 4 "GND")
+			(pinfunction "Pin_1")
+			(pintype "passive")
 			(uuid "1da861ba-45bb-4021-9cf1-8e17a4b68655")
 		)
 		(pad "2" thru_hole circle
@@ -6686,6 +7192,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 32 "VSERVO")
+			(pinfunction "Pin_2")
+			(pintype "passive")
 			(uuid "f0e7fd75-45e6-4aca-b43e-2a8c3b14a2f0")
 		)
 		(pad "3" thru_hole circle
@@ -6694,7 +7202,9 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 16 "Net-(J5-Pin_3)")
+			(net 15 "Net-(J4-Pin_3)")
+			(pinfunction "Pin_3")
+			(pintype "passive")
 			(uuid "f126887d-5c07-46d3-82fb-06ab9ba32fd6")
 		)
 		(embedded_fonts no)
@@ -6716,7 +7226,7 @@
 		(at 137.5 147)
 		(descr "TO-263/D2PAK/DDPAK SMD package, http://www.infineon.com/cms/en/product/packages/PG-TO263/PG-TO263-5-1/")
 		(tags "D2PAK DDPAK TO-263 D2PAK-5 TO-263-5 SOT-426")
-		(property "Reference" "U1"
+		(property "Reference" "U2"
 			(at -1.875 -6.245 0)
 			(layer "F.SilkS")
 			(uuid "d28c403f-43c1-4232-bfa5-178a226abe69")
@@ -6738,7 +7248,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm2596.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6750,7 +7260,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "5V 3A Step-Down Voltage Regulator, TO-263"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6762,7 +7272,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C347421"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c4e44a7c-8678-4bad-a8ca-4592b73c8e23")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "TO?263*")
 		(path "/8f25d633-bcaa-53e5-ab13-99d9a7c00eab")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -4.825 -5.2)
@@ -7064,6 +7590,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.227273)
 			(net 31 "VBAT")
+			(pinfunction "VIN")
+			(pintype "power_in")
 			(uuid "ec0b76b6-bc85-4fbe-a838-865a5d06015c")
 		)
 		(pad "2" smd roundrect
@@ -7072,6 +7600,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.227273)
 			(net 3 "/LM_SW")
+			(pinfunction "OUT")
+			(pintype "output")
 			(uuid "aa0c4c3c-3912-4527-a840-046b88a323c2")
 		)
 		(pad "3" smd roundrect
@@ -7080,6 +7610,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.227273)
 			(net 4 "GND")
+			(pinfunction "GND")
+			(pintype "power_in")
 			(uuid "bcb82198-ad41-4020-ba8d-c9bba6b87552")
 		)
 		(pad "3" smd roundrect
@@ -7088,6 +7620,8 @@
 			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.026596)
 			(net 4 "GND")
+			(pinfunction "GND")
+			(pintype "power_in")
 			(uuid "b3763be2-3aad-421a-876b-0a28c641f510")
 		)
 		(pad "4" smd roundrect
@@ -7096,6 +7630,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.227273)
 			(net 32 "VSERVO")
+			(pinfunction "FB")
+			(pintype "input")
 			(uuid "57186921-4d2e-4c1f-8bb4-71211db9cf9b")
 		)
 		(pad "5" smd roundrect
@@ -7104,6 +7640,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.227273)
 			(net 2 "/LM_ON")
+			(pinfunction "~{ON}/OFF")
+			(pintype "input")
 			(uuid "4cb21b09-5da3-4c88-8a03-6c5f5edea6e7")
 		)
 		(embedded_fonts no)
@@ -7125,7 +7663,7 @@
 		(at 130.5 154.5)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
-		(property "Reference" "R1"
+		(property "Reference" "R2"
 			(at 0 -1.545 0)
 			(layer "F.SilkS")
 			(uuid "dba6483e-ccad-4ac7-9c5d-ae63e736379a")
@@ -7147,7 +7685,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7159,7 +7697,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7171,7 +7709,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C149504"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6c12b6be-9fcd-4188-88df-151abcf7fc47")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/5dd7a242-ebad-5772-97be-ed8e2380c00d")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -7232,6 +7786,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net 31 "VBAT")
+			(pintype "passive")
 			(uuid "a4962249-99ba-4b06-983f-dd3065d2df81")
 		)
 		(pad "2" smd roundrect
@@ -7240,6 +7795,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net 2 "/LM_ON")
+			(pintype "passive")
 			(uuid "e28b8ad0-48af-401c-a1db-182209d7dc47")
 		)
 		(embedded_fonts no)
@@ -7261,7 +7817,7 @@
 		(at 130.5 140.2)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor handsolder")
-		(property "Reference" "C2"
+		(property "Reference" "C4"
 			(at 0 -1.575 0)
 			(layer "F.SilkS")
 			(uuid "8db2a336-af2f-4d55-935f-a43c8c5312e3")
@@ -7283,7 +7839,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7295,7 +7851,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7307,7 +7863,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C386085"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1dc038c0-5138-4aae-907c-4cd2815a69c2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/a57caa0d-9ce2-5cb5-9fe7-d6f544497640")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 -0.735)
@@ -7368,6 +7940,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.212766)
 			(net 31 "VBAT")
+			(pintype "passive")
 			(uuid "e60603e5-18d4-41ff-9e1e-05a17936e967")
 		)
 		(pad "2" smd roundrect
@@ -7376,6 +7949,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.212766)
 			(net 4 "GND")
+			(pintype "passive")
 			(uuid "718a7f71-daeb-40cc-af05-2cabd07a0d78")
 		)
 		(embedded_fonts no)
@@ -7397,7 +7971,7 @@
 		(at 171.3 145 -90)
 		(descr "Through hole straight pin header, 1x03, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x03 2.54mm single row")
-		(property "Reference" "J8"
+		(property "Reference" "J7"
 			(at 0 -2.38 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -7420,7 +7994,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -7432,7 +8006,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -7444,7 +8018,10 @@
 				)
 			)
 		)
+		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/71ff7790-2b8f-51dc-b713-55b420075e75")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.38 6.46)
@@ -7585,6 +8162,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 4 "GND")
+			(pinfunction "Pin_1")
+			(pintype "passive")
 			(uuid "43d7dc49-7050-43f5-bdc2-874e102adc04")
 		)
 		(pad "2" thru_hole circle
@@ -7594,6 +8173,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 32 "VSERVO")
+			(pinfunction "Pin_2")
+			(pintype "passive")
 			(uuid "ba836f99-52ed-44f6-812a-532af2c6ce77")
 		)
 		(pad "3" thru_hole circle
@@ -7602,7 +8183,9 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 19 "Net-(J8-Pin_3)")
+			(net 18 "Net-(J7-Pin_3)")
+			(pinfunction "Pin_3")
+			(pintype "passive")
 			(uuid "8afe23ac-ce8a-4a8f-ae64-c6226555c640")
 		)
 		(embedded_fonts no)
@@ -7624,7 +8207,7 @@
 		(at 141.5 127.1)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor handsolder")
-		(property "Reference" "C9"
+		(property "Reference" "C7"
 			(at -3.075 0 0)
 			(layer "F.SilkS")
 			(uuid "59e73a3b-8369-421d-9594-a89fbd39d05b")
@@ -7646,7 +8229,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7658,7 +8241,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7670,7 +8253,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C314285"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "749dbb2d-965f-49af-b301-711f64f83eb0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/46ff7e46-db63-5db0-9299-9e4a95ad10f1")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 -0.735)
@@ -7731,6 +8330,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.212766)
 			(net 1 "+3V3")
+			(pintype "passive")
 			(uuid "b0652cc1-a3fb-487a-9154-835b91045224")
 		)
 		(pad "2" smd roundrect
@@ -7739,6 +8339,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.212766)
 			(net 4 "GND")
+			(pintype "passive")
 			(uuid "a6bfbe09-c347-433e-932f-d0bc40a3630f")
 		)
 		(embedded_fonts no)
@@ -7760,7 +8361,7 @@
 		(at 106.3 113 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
-		(property "Reference" "R4"
+		(property "Reference" "R6"
 			(at 2.445 0 0)
 			(layer "F.SilkS")
 			(uuid "ef6fd548-38fa-43c5-aa14-d868a4c24bca")
@@ -7782,7 +8383,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -7794,7 +8395,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -7806,7 +8407,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C2930231"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6efd6dc7-3b72-4120-ae1d-13cb372cacad")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/c6b3aa65-dfab-520f-b78e-bbd0200df7d5")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -7867,6 +8484,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net 1 "+3V3")
+			(pintype "passive")
 			(uuid "1a7c02c4-51fa-46e4-8697-7f2eb760fa62")
 		)
 		(pad "2" smd roundrect
@@ -7875,6 +8493,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net 7 "IO2")
+			(pintype "passive")
 			(uuid "900cb78a-9837-477d-b033-36fe82ad3efe")
 		)
 		(embedded_fonts no)
@@ -7919,7 +8538,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7931,7 +8550,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Mounting Hole without connection"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7943,7 +8562,10 @@
 				)
 			)
 		)
+		(property ki_fp_filters "MountingHole*")
 		(path "/9b89c01b-dfc0-5b7a-9f96-7e1e6a906205")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -7993,7 +8615,7 @@
 		(at 127.5 129.3)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
-		(property "Reference" "R8"
+		(property "Reference" "R3"
 			(at 0 -1.545 0)
 			(layer "F.SilkS")
 			(uuid "a6db3ed8-3204-4e9f-9346-843936c1a280")
@@ -8015,7 +8637,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8027,7 +8649,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8039,7 +8661,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C17513"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e7f7dc10-3bbb-427e-b515-b11271a92bc2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/cff6cb88-c19f-5b1d-882d-556efff31ec0")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -8100,6 +8738,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net 21 "Net-(U3-LED0)")
+			(pintype "passive")
 			(uuid "8a82d8a1-3375-4180-81c7-1fce0bb12227")
 		)
 		(pad "2" smd roundrect
@@ -8107,7 +8746,8 @@
 			(size 1.2 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
-			(net 13 "Net-(J2-Pin_3)")
+			(net 20 "Net-(J1-Pin_3)")
+			(pintype "passive")
 			(uuid "8e075bca-a8fa-4f42-ad6d-e72e02277f97")
 		)
 		(embedded_fonts no)
@@ -8129,7 +8769,7 @@
 		(at 106.3 117.5 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
-		(property "Reference" "R6"
+		(property "Reference" "R7"
 			(at -2.445 0 0)
 			(layer "F.SilkS")
 			(uuid "f0c68327-3791-4094-ad07-0948ad211be8")
@@ -8151,7 +8791,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -8163,7 +8803,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -8175,7 +8815,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C17673"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c7e08598-b434-4479-9639-d9fb6ca4b935")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/f2430f7f-9929-55de-8625-bc1ca865fe8a")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -8236,6 +8892,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net 1 "+3V3")
+			(pintype "passive")
 			(uuid "9975e01f-c2f0-49a5-b80d-fecce01589b1")
 		)
 		(pad "2" smd roundrect
@@ -8244,6 +8901,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net 5 "I2C_SCL")
+			(pintype "passive")
 			(uuid "cd5d08c1-20f8-417f-9c32-bf7cd2d569d4")
 		)
 		(embedded_fonts no)
@@ -8287,7 +8945,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8299,7 +8957,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8311,7 +8969,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C17513"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6416e506-4bbe-4cc2-a776-d3b384541e95")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/03e852c1-8d47-5420-93f0-473ce946d71c")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -8372,6 +9046,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net 26 "Net-(U3-LED5)")
+			(pintype "passive")
 			(uuid "472ded8d-c3c3-4e66-869d-9afabc5caa8a")
 		)
 		(pad "2" smd roundrect
@@ -8379,7 +9054,8 @@
 			(size 1.2 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
-			(net 18 "Net-(J7-Pin_3)")
+			(net 17 "Net-(J6-Pin_3)")
+			(pintype "passive")
 			(uuid "b52b920b-1778-443c-aafb-a70ecf3dd106")
 		)
 		(embedded_fonts no)
@@ -8401,7 +9077,7 @@
 		(at 150.2 105 90)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor handsolder")
-		(property "Reference" "C8"
+		(property "Reference" "C10"
 			(at 2.475 0 0)
 			(layer "F.SilkS")
 			(uuid "fb4f3ccb-2913-4c03-8fa7-3a3f3bf14370")
@@ -8423,7 +9099,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -8435,7 +9111,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -8447,7 +9123,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C314285"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5d127e18-bc55-405e-9cce-28596c9594bb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/ae7e3c70-298a-50b1-917a-963e1770dcd8")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 -0.735)
@@ -8508,6 +9200,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.212766)
 			(net 1 "+3V3")
+			(pintype "passive")
 			(uuid "3c81261e-4967-4496-bf38-594048898b23")
 		)
 		(pad "2" smd roundrect
@@ -8516,6 +9209,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.212766)
 			(net 4 "GND")
+			(pintype "passive")
 			(uuid "417b222a-63fc-46b1-9140-6744c288909e")
 		)
 		(embedded_fonts no)
@@ -8537,7 +9231,7 @@
 		(at 171.3 152 -90)
 		(descr "Through hole straight pin header, 1x03, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x03 2.54mm single row")
-		(property "Reference" "J9"
+		(property "Reference" "J8"
 			(at 2.365 2.54 0)
 			(layer "F.SilkS")
 			(uuid "d7de736a-e982-40b8-b36a-ebf2b9f32c0a")
@@ -8559,7 +9253,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -8571,7 +9265,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -8583,7 +9277,10 @@
 				)
 			)
 		)
+		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/d6dadf58-8e28-50f4-b323-de5bff2eab78")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.38 6.46)
@@ -8724,6 +9421,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 4 "GND")
+			(pinfunction "Pin_1")
+			(pintype "passive")
 			(uuid "930feb21-b25e-4de0-9582-89c591b27e48")
 		)
 		(pad "2" thru_hole circle
@@ -8733,6 +9432,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 32 "VSERVO")
+			(pinfunction "Pin_2")
+			(pintype "passive")
 			(uuid "e5420d88-81b1-4958-b165-a27e96c0f945")
 		)
 		(pad "3" thru_hole circle
@@ -8741,7 +9442,9 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 20 "Net-(J9-Pin_3)")
+			(net 19 "Net-(J8-Pin_3)")
+			(pinfunction "Pin_3")
+			(pintype "passive")
 			(uuid "ca4e8664-63b6-445c-9a7e-4e1c957a16ea")
 		)
 		(embedded_fonts no)
@@ -8763,7 +9466,7 @@
 		(at 102.7 138 90)
 		(descr "Through hole straight pin header, 1x03, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x03 2.54mm single row")
-		(property "Reference" "J3"
+		(property "Reference" "J2"
 			(at 0 -2.38 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -8786,7 +9489,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -8798,7 +9501,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -8810,7 +9513,10 @@
 				)
 			)
 		)
+		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/c3f3ddda-889e-5c63-8033-cc8758c86cd4")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.38 -1.38)
@@ -8951,6 +9657,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 4 "GND")
+			(pinfunction "Pin_1")
+			(pintype "passive")
 			(uuid "f5dd03c4-a740-41ec-8d54-88a6bc6424bd")
 		)
 		(pad "2" thru_hole circle
@@ -8960,6 +9668,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 32 "VSERVO")
+			(pinfunction "Pin_2")
+			(pintype "passive")
 			(uuid "cf68ac0d-6e50-45a9-8893-1f8d8b987393")
 		)
 		(pad "3" thru_hole circle
@@ -8968,7 +9678,9 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 14 "Net-(J3-Pin_3)")
+			(net 13 "Net-(J2-Pin_3)")
+			(pinfunction "Pin_3")
+			(pintype "passive")
 			(uuid "3d6acb1d-b58c-46fd-b618-400a9f74a990")
 		)
 		(embedded_fonts no)
@@ -8990,7 +9702,7 @@
 		(at 148 115.5 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor handsolder")
-		(property "Reference" "R2"
+		(property "Reference" "R10"
 			(at 2.445 0 0)
 			(layer "F.SilkS")
 			(uuid "e89726ad-cde6-42ab-9328-ceda486b4bea")
@@ -9012,7 +9724,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -9024,7 +9736,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -9036,7 +9748,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C139906"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e59bba61-68ea-43e5-ba7d-f703179c703c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/94898a84-0530-5277-9b91-d9ae9409f41c")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -9097,6 +9825,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net 31 "VBAT")
+			(pintype "passive")
 			(uuid "96e75493-5294-469f-9636-e60beaf2d18d")
 		)
 		(pad "2" smd roundrect
@@ -9105,6 +9834,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net 30 "Net-(U4-GPIO1)")
+			(pintype "passive")
 			(uuid "016093aa-3b1f-48ef-9b53-e1130f5394a5")
 		)
 		(embedded_fonts no)
@@ -9148,7 +9878,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9161,7 +9891,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Inductor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9174,7 +9904,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C840528"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5b3bfa66-acac-48f9-849e-6fa8c9c00488")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
 		(path "/3834bd8e-e574-51d1-8757-5a77c447cd3a")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 6.4 3)
@@ -9495,6 +10241,8 @@
 			(size 2.9 5.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net 3 "/LM_SW")
+			(pinfunction "1")
+			(pintype "passive")
 			(uuid "b8fb0dda-c859-40b1-bcc4-4caf33ba672d")
 		)
 		(pad "2" smd rect
@@ -9502,6 +10250,8 @@
 			(size 2.9 5.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net 32 "VSERVO")
+			(pinfunction "2")
+			(pintype "passive")
 			(uuid "cb8d37e3-f4a0-44cd-87f6-725e900bea45")
 		)
 		(embedded_fonts no)
@@ -9556,7 +10306,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Switch Slide ON ON SPDT Side Slide 0.3A 30VDC PC Pins Bracket Mount/Through Hole Bulk"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -9568,7 +10318,22 @@
 				)
 			)
 		)
+		(property "LCSC" "C393937"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b227edbc-cc64-4bfc-8207-81f1801854df")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/6b5d31c1-fc36-5f9e-ad57-2600fd98f88b")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start 4.4 2.2)
@@ -9777,6 +10542,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 2 "/LM_ON")
+			(pinfunction "1")
+			(pintype "passive")
 			(solder_mask_margin 0.102)
 			(uuid "2689fe4f-00ab-44e3-9c3f-797e3ce0b863")
 		)
@@ -9787,6 +10554,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 33 "unconnected-(SW1-Pad2)")
+			(pinfunction "2")
+			(pintype "passive+no_connect")
 			(solder_mask_margin 0.102)
 			(uuid "5ea36e95-37e5-4d77-b909-960676401d3a")
 		)
@@ -9797,6 +10566,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 4 "GND")
+			(pinfunction "COM")
+			(pintype "passive")
 			(solder_mask_margin 0.102)
 			(uuid "843315ed-95bd-4912-8c43-673e3f0ef51e")
 		)
@@ -9837,7 +10608,7 @@
 		(at 155.6 131 90)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator")
 		(tags "capacitor handsolder")
-		(property "Reference" "C5"
+		(property "Reference" "C2"
 			(at 2.475 0 0)
 			(layer "F.SilkS")
 			(uuid "ce051c8d-db1e-4536-9121-bfa5264f2cf7")
@@ -9859,7 +10630,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -9871,7 +10642,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Unpolarized capacitor"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -9883,7 +10654,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C386085"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d6764bea-1bcf-41b7-8415-c9cd6597a54d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "C_*")
 		(path "/980591f5-3c71-5e20-8205-95de089b15a7")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 -0.735)
@@ -9944,6 +10731,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.212766)
 			(net 1 "+3V3")
+			(pintype "passive")
 			(uuid "f152ae91-4d2a-4c57-9116-cb7d45e9bb27")
 		)
 		(pad "2" smd roundrect
@@ -9952,6 +10740,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.212766)
 			(net 4 "GND")
+			(pintype "passive")
 			(uuid "ecc0f2e5-9e32-4a52-a6a0-e95376837de6")
 		)
 		(embedded_fonts no)
@@ -9995,7 +10784,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10007,7 +10796,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Light emitting diode"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10019,7 +10808,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C7496832"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cf590ee9-52bc-4d5a-b792-58dec8daf164")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/22ac8e83-0261-5c16-a859-81886c908ec8")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -1.86 -0.96)
@@ -10129,6 +10934,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.217391)
 			(net 4 "GND")
+			(pinfunction "K")
+			(pintype "passive")
 			(uuid "251e034a-7d71-4ee9-b4d9-c98ae0d5d0b5")
 		)
 		(pad "2" smd roundrect
@@ -10137,6 +10944,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.217391)
 			(net 12 "Net-(D2-A)")
+			(pinfunction "A")
+			(pintype "passive")
 			(uuid "19a07273-d46e-419a-95b9-d550aa998e11")
 		)
 		(embedded_fonts no)
@@ -10158,7 +10967,7 @@
 		(at 102.7 131 90)
 		(descr "Through hole straight pin header, 1x03, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x03 2.54mm single row")
-		(property "Reference" "J2"
+		(property "Reference" "J1"
 			(at 0 8.045 0)
 			(layer "F.SilkS")
 			(uuid "ddfdc535-5144-47a2-959a-d464d7276f36")
@@ -10180,7 +10989,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -10192,7 +11001,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -10204,7 +11013,10 @@
 				)
 			)
 		)
+		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/a4160ba1-2ec2-5700-9be3-7bd3e0462479")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr through_hole)
 		(fp_line
 			(start -1.38 -1.38)
@@ -10345,6 +11157,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 4 "GND")
+			(pinfunction "Pin_1")
+			(pintype "passive")
 			(uuid "150e1bbe-c5a8-400e-8806-d25c4e5bacc0")
 		)
 		(pad "2" thru_hole circle
@@ -10354,6 +11168,8 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 32 "VSERVO")
+			(pinfunction "Pin_2")
+			(pintype "passive")
 			(uuid "f7a1917f-2c04-49f7-a5c7-2dd322a0283c")
 		)
 		(pad "3" thru_hole circle
@@ -10362,7 +11178,9 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 13 "Net-(J2-Pin_3)")
+			(net 20 "Net-(J1-Pin_3)")
+			(pinfunction "Pin_3")
+			(pintype "passive")
 			(uuid "ed8730f6-22a3-4e96-b361-1cd2a86dbc25")
 		)
 		(embedded_fonts no)
@@ -10406,7 +11224,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "~"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10418,7 +11236,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10430,7 +11248,23 @@
 				)
 			)
 		)
+		(property "LCSC" "C17513"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "00e8449a-816a-4821-9360-cbe705d2b538")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "R_*")
 		(path "/3ca89fa4-702f-5d9f-9ae1-e947b104e61c")
+		(sheetname "/")
+		(sheetfile "quadruped_controller_2s.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.227064 -0.735)
@@ -10491,6 +11325,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
 			(net 27 "Net-(U3-LED6)")
+			(pintype "passive")
 			(uuid "18c7dbe0-a595-4e5c-adf8-14a178a7dfd6")
 		)
 		(pad "2" smd roundrect
@@ -10498,7 +11333,8 @@
 			(size 1.2 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.208333)
-			(net 19 "Net-(J8-Pin_3)")
+			(net 18 "Net-(J7-Pin_3)")
+			(pintype "passive")
 			(uuid "86da0ddd-ee7b-4382-ac97-1f8ac3de26cb")
 		)
 		(embedded_fonts no)
@@ -15550,44 +16386,12 @@
 		(net 12)
 		(uuid "e8dab1b3-f3d7-49f3-9633-3c953c2c13de")
 	)
-	(via
-		(at 128.5 129.3)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net 13)
-		(uuid "d501352d-f3b1-4fe6-94bc-a4dc17a2a6dc")
-	)
-	(segment
-		(start 127.2573 128.0573)
-		(end 110.7227 128.0573)
-		(width 0.25)
-		(layer "B.Cu")
-		(net 13)
-		(uuid "4a7c6fee-f8fe-45b0-b58f-05de28d361bc")
-	)
-	(segment
-		(start 110.7227 128.0573)
-		(end 107.78 131)
-		(width 0.25)
-		(layer "B.Cu")
-		(net 13)
-		(uuid "5aefd851-9278-4d06-b68e-65bb05dff774")
-	)
-	(segment
-		(start 128.5 129.3)
-		(end 127.2573 128.0573)
-		(width 0.25)
-		(layer "B.Cu")
-		(net 13)
-		(uuid "b75722c1-fc18-45da-965a-18895b5124d3")
-	)
 	(segment
 		(start 126.7656 133.2732)
 		(end 125.6534 133.2732)
 		(width 0.25)
 		(layer "F.Cu")
-		(net 14)
+		(net 13)
 		(uuid "281148ac-5c33-412f-8766-7668b8db3c7c")
 	)
 	(segment
@@ -15595,7 +16399,7 @@
 		(end 126.7656 133.2732)
 		(width 0.25)
 		(layer "F.Cu")
-		(net 14)
+		(net 13)
 		(uuid "9efb007e-8dd3-4d7f-a04b-3f3fe9b9e29c")
 	)
 	(segment
@@ -15603,7 +16407,7 @@
 		(end 128.2388 131.8)
 		(width 0.25)
 		(layer "F.Cu")
-		(net 14)
+		(net 13)
 		(uuid "a1d8eead-52f3-49a9-a395-6019a5afe37c")
 	)
 	(via
@@ -15611,7 +16415,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net 14)
+		(net 13)
 		(uuid "597c6680-3689-4902-9ec3-5d655ddff148")
 	)
 	(segment
@@ -15619,7 +16423,7 @@
 		(end 120.6486 138.278)
 		(width 0.25)
 		(layer "B.Cu")
-		(net 14)
+		(net 13)
 		(uuid "6b83b9bb-ca70-4c43-822a-044ce981818b")
 	)
 	(segment
@@ -15627,7 +16431,7 @@
 		(end 125.6534 133.2732)
 		(width 0.25)
 		(layer "B.Cu")
-		(net 14)
+		(net 13)
 		(uuid "97196038-fa0d-4338-92d6-5ff1d27a1f71")
 	)
 	(segment
@@ -15635,7 +16439,7 @@
 		(end 108.058 138.278)
 		(width 0.25)
 		(layer "B.Cu")
-		(net 14)
+		(net 13)
 		(uuid "dff08567-57c6-43ca-941a-ffec09a5d2d7")
 	)
 	(segment
@@ -15643,7 +16447,7 @@
 		(end 111.5079 142.6301)
 		(width 0.25)
 		(layer "F.Cu")
-		(net 15)
+		(net 14)
 		(uuid "1951c529-9216-4af3-97f9-abfd9642c056")
 	)
 	(segment
@@ -15651,7 +16455,7 @@
 		(end 110.1499 142.6301)
 		(width 0.25)
 		(layer "F.Cu")
-		(net 15)
+		(net 14)
 		(uuid "4f8f58fa-b27b-40ef-bb3b-72b4ea966b2e")
 	)
 	(via
@@ -15659,7 +16463,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net 15)
+		(net 14)
 		(uuid "79bb8e34-366f-43e5-b41a-c54ba31bf03e")
 	)
 	(via
@@ -15667,7 +16471,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net 15)
+		(net 14)
 		(uuid "fff41110-0a62-4bec-bf1d-9b1c9c1ede17")
 	)
 	(segment
@@ -15675,7 +16479,7 @@
 		(end 120.1699 142.6301)
 		(width 0.25)
 		(layer "B.Cu")
-		(net 15)
+		(net 14)
 		(uuid "7cb2b902-7c30-483e-ad03-ad1d363d6077")
 	)
 	(segment
@@ -15683,7 +16487,7 @@
 		(end 111.5079 142.6301)
 		(width 0.25)
 		(layer "B.Cu")
-		(net 15)
+		(net 14)
 		(uuid "d99a933d-4492-48cf-84ed-879a49896743")
 	)
 	(segment
@@ -15691,7 +16495,7 @@
 		(end 107.78 152)
 		(width 0.25)
 		(layer "F.Cu")
-		(net 16)
+		(net 15)
 		(uuid "3f3c80bb-71ce-481e-bb1a-1c7d72b216c8")
 	)
 	(segment
@@ -15699,7 +16503,7 @@
 		(end 109.165 144.6318)
 		(width 0.25)
 		(layer "F.Cu")
-		(net 16)
+		(net 15)
 		(uuid "6e87ef3e-248c-4c62-b856-3ad86cdf8d4d")
 	)
 	(segment
@@ -15707,7 +16511,7 @@
 		(end 109.165 150.615)
 		(width 0.25)
 		(layer "F.Cu")
-		(net 16)
+		(net 15)
 		(uuid "8b7447fc-379a-46cb-bc3d-03b0d653b993")
 	)
 	(segment
@@ -15715,7 +16519,7 @@
 		(end 110.3048 143.492)
 		(width 0.25)
 		(layer "F.Cu")
-		(net 16)
+		(net 15)
 		(uuid "c7b5eacd-8ffd-4ebb-9913-80ed7a211cd7")
 	)
 	(via
@@ -15723,7 +16527,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net 16)
+		(net 15)
 		(uuid "1198909a-32dd-4c6e-bf7e-ecda34177124")
 	)
 	(via
@@ -15731,7 +16535,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net 16)
+		(net 15)
 		(uuid "5cb3a812-c52f-43e0-861f-8739ce9fec00")
 	)
 	(segment
@@ -15739,7 +16543,7 @@
 		(end 121.808 143.492)
 		(width 0.25)
 		(layer "B.Cu")
-		(net 16)
+		(net 15)
 		(uuid "273549c3-c5b0-4f8e-80d8-a4827860c43b")
 	)
 	(segment
@@ -15747,7 +16551,7 @@
 		(end 111.5201 143.492)
 		(width 0.25)
 		(layer "B.Cu")
-		(net 16)
+		(net 15)
 		(uuid "65fd9b84-3a18-4666-bb37-1724fb2f20b9")
 	)
 	(via
@@ -15755,7 +16559,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net 17)
+		(net 16)
 		(uuid "c29508fa-ffef-41d8-8a0c-bcbe312dd197")
 	)
 	(segment
@@ -15763,7 +16567,7 @@
 		(end 164.5242 132.6958)
 		(width 0.25)
 		(layer "B.Cu")
-		(net 17)
+		(net 16)
 		(uuid "177ab16b-6f7d-4528-887d-168ba4d1bdea")
 	)
 	(segment
@@ -15771,7 +16575,7 @@
 		(end 166.22 131)
 		(width 0.25)
 		(layer "B.Cu")
-		(net 17)
+		(net 16)
 		(uuid "932b3c6c-572d-4b6b-a71f-245c13639b05")
 	)
 	(segment
@@ -15779,7 +16583,7 @@
 		(end 150.8958 132.6958)
 		(width 0.25)
 		(layer "B.Cu")
-		(net 17)
+		(net 16)
 		(uuid "935d142a-1a4b-4ab8-8c34-d47673f997f3")
 	)
 	(via
@@ -15787,7 +16591,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net 18)
+		(net 17)
 		(uuid "0963ae2f-2af1-4989-b5f9-f35bef5420ea")
 	)
 	(segment
@@ -15795,7 +16599,7 @@
 		(end 166.22 138)
 		(width 0.25)
 		(layer "B.Cu")
-		(net 18)
+		(net 17)
 		(uuid "2af9888b-df87-4808-a697-0fd271efbbdf")
 	)
 	(segment
@@ -15803,7 +16607,7 @@
 		(end 151.3945 135.6945)
 		(width 0.25)
 		(layer "B.Cu")
-		(net 18)
+		(net 17)
 		(uuid "af5dacac-763c-411c-b5a4-8e20ae0a1fa1")
 	)
 	(segment
@@ -15811,7 +16615,7 @@
 		(end 163.9145 135.6945)
 		(width 0.25)
 		(layer "B.Cu")
-		(net 18)
+		(net 17)
 		(uuid "b0688e72-c29b-48ae-a42b-8362289165ff")
 	)
 	(segment
@@ -15819,7 +16623,7 @@
 		(end 149.1317 135.9317)
 		(width 0.25)
 		(layer "F.Cu")
-		(net 19)
+		(net 18)
 		(uuid "2c4f6dc9-2e8b-44c8-aaf1-6a2db6dc8f75")
 	)
 	(segment
@@ -15827,7 +16631,7 @@
 		(end 149.1317 138.4312)
 		(width 0.25)
 		(layer "F.Cu")
-		(net 19)
+		(net 18)
 		(uuid "fe0ded66-f43c-47a4-912f-8bbe9436676b")
 	)
 	(via
@@ -15835,7 +16639,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net 19)
+		(net 18)
 		(uuid "2e247b1b-860e-4b87-b3d1-a4c264655b32")
 	)
 	(segment
@@ -15843,7 +16647,7 @@
 		(end 159.6512 138.4312)
 		(width 0.25)
 		(layer "B.Cu")
-		(net 19)
+		(net 18)
 		(uuid "7f1841e1-139d-4564-8d84-362425e92949")
 	)
 	(segment
@@ -15851,7 +16655,7 @@
 		(end 166.22 145)
 		(width 0.25)
 		(layer "B.Cu")
-		(net 19)
+		(net 18)
 		(uuid "9247779d-ef86-4ac1-9b9a-c46ef2e3b9dd")
 	)
 	(segment
@@ -15859,7 +16663,7 @@
 		(end 147.5 138.7446)
 		(width 0.25)
 		(layer "F.Cu")
-		(net 20)
+		(net 19)
 		(uuid "ac2240ff-a228-4e39-8e96-62aa6a53521f")
 	)
 	(via
@@ -15867,7 +16671,7 @@
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
-		(net 20)
+		(net 19)
 		(uuid "0eba11d7-6f75-41ff-a8d1-ac6803c67aee")
 	)
 	(segment
@@ -15875,7 +16679,7 @@
 		(end 166.22 152)
 		(width 0.25)
 		(layer "B.Cu")
-		(net 20)
+		(net 19)
 		(uuid "2349a6cc-7289-44ae-a0e0-c066462e65b1")
 	)
 	(segment
@@ -15883,7 +16687,7 @@
 		(end 147.8132 139.0578)
 		(width 0.25)
 		(layer "B.Cu")
-		(net 20)
+		(net 19)
 		(uuid "41a10259-da40-469a-a299-7dad77dac9d7")
 	)
 	(segment
@@ -15891,8 +16695,40 @@
 		(end 153.2778 139.0578)
 		(width 0.25)
 		(layer "B.Cu")
-		(net 20)
+		(net 19)
 		(uuid "cbfd818d-e475-421a-ab00-4c27cdfa7517")
+	)
+	(via
+		(at 128.5 129.3)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net 20)
+		(uuid "d501352d-f3b1-4fe6-94bc-a4dc17a2a6dc")
+	)
+	(segment
+		(start 127.2573 128.0573)
+		(end 110.7227 128.0573)
+		(width 0.25)
+		(layer "B.Cu")
+		(net 20)
+		(uuid "4a7c6fee-f8fe-45b0-b58f-05de28d361bc")
+	)
+	(segment
+		(start 110.7227 128.0573)
+		(end 107.78 131)
+		(width 0.25)
+		(layer "B.Cu")
+		(net 20)
+		(uuid "5aefd851-9278-4d06-b68e-65bb05dff774")
+	)
+	(segment
+		(start 128.5 129.3)
+		(end 127.2573 128.0573)
+		(width 0.25)
+		(layer "B.Cu")
+		(net 20)
+		(uuid "b75722c1-fc18-45da-965a-18895b5124d3")
 	)
 	(segment
 		(start 129.2234 130.6876)

@@ -3,9 +3,9 @@
     "GenerationSoftware": {
       "Vendor": "KiCad",
       "Application": "Pcbnew",
-      "Version": "9.0.9-9.0.9~ubuntu22.04.1"
+      "Version": "9.0.9-9.0.9~ubuntu24.04.1"
     },
-    "CreationDate": "2026-12-19T18:39:01+01:00"
+    "CreationDate": "2026-12-20T12:02:50+01:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
