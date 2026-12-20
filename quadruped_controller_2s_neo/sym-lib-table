@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "RobotParts")(type "KiCad")(uri "${KIPRJMOD}/lib/RobotParts.kicad_sym")(options "")(descr "ESP32-C3 Super Mini"))
+  (lib (name "BattParts")(type "KiCad")(uri "${KIPRJMOD}/lib/BattParts.kicad_sym")(options "")(descr "Battery switch and protection FET"))
+)

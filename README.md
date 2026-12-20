@@ -17,6 +17,7 @@ Running a one-day build workshop (ages 12 and up)? The workshop kit has teasers,
 |---|---|
 | [quadruped_controller/](quadruped_controller/) | KiCad 9 controller board: ESP32-C3 Super Mini socket, PCA9685, IP5306 charger and 5 V boost. Order files in `fab/`. |
 | [quadruped_controller_2s/](quadruped_controller_2s/README.md) | Simpler hand-soldered version: two 18650 cells in series, LM2596 5 V, no charger. |
+| [quadruped_controller_2s_neo/](quadruped_controller_2s_neo/README.md) | The 2-cell version with 16 NeoPixels (centred ring + one per servo), TPS565208 5 V, JST and screw-terminal battery inputs. |
 | [quad_femur_pcb/](quad_femur_pcb/README.md) | Optional: the four femurs as FR4 parts instead of printed. |
 | [mechanical/](mechanical/BUILD.md) | Frame: STL, STEP and DXF files, the assembly STEP, Tinkercad files, and the FreeCAD scripts that make them. |
 | [firmware/](firmware/README.md) | Arduino sketch: trot gait, Wi-Fi control page, servo calibration. |

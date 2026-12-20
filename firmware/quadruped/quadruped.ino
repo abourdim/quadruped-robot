@@ -21,6 +21,18 @@
 #ifndef BOARD_2S
 #define BOARD_2S 0
 #endif
+// quadruped_controller_2s_neo (the 2-cell board with NeoPixels): set only this one, or use -DNEOPIXELS=1
+#ifndef NEOPIXELS
+#define NEOPIXELS 0
+#endif
+#if NEOPIXELS
+#undef BOARD_2S
+#define BOARD_2S 1
+#define NEO_PIN 10                            // data pin (the 1-cell board's IP5306 KEY pin)
+#define NEO_SERVOS 8
+#define NEO_RING_DEG -77.1f                  // where LED2 sits on the ring
+#include "neopixels.h"
+#endif
 
 // ---------------- user settings ----------------
 const char *AP_PASSWORD = "robot1234";        // at least 8 characters
@@ -70,6 +82,7 @@ float cmdV = 0, cmdW = 0, speedScale = 0.7f;
 bool walking = false, powered = false, lowBatt = false;
 int testServo = -1;
 float phase = 0, vbat = 0;
+float servoDeg[8];            // each servo's last angle from its centre, without trim
 float standHip, standKnee;   // joint angles of the standing pose, for a leg with FWD = +1
 
 // ---------------- PCA9685 ----------------
@@ -96,6 +109,7 @@ void pcaPulse(int ch, float us) {
   Wire.endTransmission();
 }
 void writeServo(int ch, float deg) {     // deg relative to the fitted (standing) centre
+  servoDeg[ch] = deg;
   deg = constrain(deg + trim[ch], -85.0f, 85.0f);
   pcaPulse(ch, 1500.0f + (reversed ? -deg : deg) * US_PER_DEG);
 }
@@ -202,7 +216,7 @@ fieldset{border:1px solid #ccc;border-radius:12px;margin:14px 0}select,input{fon
 <button class=go onclick="m(0,1)">&#10226;</button><button class=stop onclick="m(0,0)">STOP</button><button class=go onclick="m(0,-1)">&#10227;</button>
 <span></span><button class=go onclick="m(-1,0)">&#9660;</button><span></span></div>
 <div class=row><span>Speed</span><input type=range min=0 max=100 value=70 onchange="q('speed?v='+this.value)"></div>
-<div class=row><button onclick="q('power?on=1')">Servos on</button><button onclick="q('power?on=0')">Servos off</button></div>
+%LIGHTS%<div class=row><button onclick="q('power?on=1')">Servos on</button><button onclick="q('power?on=0')">Servos off</button></div>
 <fieldset><legend>Calibration</legend>
 <small>1. "Centre all": every servo goes to its trimmed centre. Fit the horns there in the standing pose
 (femur about 52&deg; back from vertical, tibia about 92&deg; from the femur, foot under the hip).<br>
@@ -237,6 +251,12 @@ void setupWeb() {
     String p = FPSTR(PAGE), o;
     for (int i = 0; i < 8; i++) o += "<option value=" + String(i) + ">" + NAMES[i] + "</option>";
     p.replace("%OPTS%", o);
+#if NEOPIXELS
+    p.replace("%LIGHTS%", "<div class=row><span>Lights</span><input type=range min=0 max=100 value=" + String(lroundf(neoLevel * 100)) +
+              " onchange=\"q('light?v='+this.value)\"></div>");
+#else
+    p.replace("%LIGHTS%", "");
+#endif
     server.send(200, "text/html", p);
   });
   server.on("/status", [] { server.send(200, "text/plain", status()); });
@@ -258,6 +278,12 @@ void setupWeb() {
   server.on("/trim", [] { int i = argServo(); trim[i] = constrain(server.arg("d").toFloat(), -30.0f, 30.0f); server.send(200, "text/plain", String(NAMES[i]) + " trim " + String(trim[i], 1)); });
   server.on("/trimget", [] { server.send(200, "text/plain", String(trim[argServo()], 1)); });
   server.on("/save", [] { prefs.putBytes("trim", trim, sizeof trim); server.send(200, "text/plain", "Trims saved. " + status()); });
+#if NEOPIXELS
+  server.on("/light", [] {
+    neoLevel = constrain(server.arg("v").toInt(), 0, 100) / 100.0f; prefs.putFloat("light", neoLevel);
+    server.send(200, "text/plain", status());
+  });
+#endif
   server.begin();
 }
 
@@ -281,7 +307,7 @@ void serialControl() {
 
 void setup() {
   pinMode(PIN_SERVO_EN, OUTPUT); pinMode(PIN_PCA_OE, OUTPUT);
-  pinMode(PIN_IP_KEY, OUTPUT); digitalWrite(PIN_IP_KEY, LOW);
+  pinMode(PIN_IP_KEY, OUTPUT); digitalWrite(PIN_IP_KEY, LOW);      // NeoPixel board: data line low
   servoPower(false);
   pinMode(PIN_LED, OUTPUT); digitalWrite(PIN_LED, HIGH);
   Serial.begin(115200);
@@ -291,6 +317,10 @@ void setup() {
   for (int i = 0; i < 8; i++) trim[i] = 0;
   prefs.getBytes("trim", trim, sizeof trim);
   reversed = prefs.getBool("rev", false);
+#if NEOPIXELS
+  neoLevel = prefs.getFloat("light", 0.5f);
+  if (!neoBegin()) Serial.println("NeoPixel driver did not start: LEDs stay off.");
+#endif
   ik(0, STAND_DEPTH, standHip, standKnee);
   Wire.begin(PIN_SDA, PIN_SCL, 400000);
   pcaOk = pcaInit();
@@ -325,6 +355,15 @@ void loop() {
     gait((now - last) / 1000.0f);
     last = now;
   }
+#if NEOPIXELS
+  static uint32_t lastNeo = 0;
+  if (now - lastNeo >= 33) {                // 30 frames a second
+    lastNeo = now;
+    neoRender({lowBatt, !pcaOk, vbat < VBAT_WARN, powered, walking, cmdV, cmdW,
+               (vbat - VBAT_STOP) / (8.2f - VBAT_STOP), testServo, servoDeg}, now);
+    neoShow();
+  }
+#endif
   if (now - lastBlink > (lowBatt || !pcaOk ? 150 : (walking ? 400 : 1500))) {
     lastBlink = now;
     digitalWrite(PIN_LED, !digitalRead(PIN_LED));

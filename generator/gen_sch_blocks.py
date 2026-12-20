@@ -10,6 +10,7 @@ sch_layout.py places them in framed blocks:
   PORTS  = {net: [(x, y, dir), ...]}        nets that jump between far blocks: a global
                                             label at each port, the router wires the rest
   FLAGS  = {ref: (net, x, y, rot)}          PWR_FLAG symbols
+  PAPER  = 'A3' (default) or 'A2'
 Every other net is wired by a grid router. Symbol UUIDs are the same as gen_sch.py,
 so the PCB keeps its links to the symbols.
 """
@@ -239,7 +240,8 @@ def noconn(at):
 
 
 # ---------------------------------------------------------------- grid
-X_MAX, Y_MAX = 420.0, 297.0
+PAPER = getattr(LY, 'PAPER', 'A3')
+X_MAX, Y_MAX = {'A3': (420.0, 297.0), 'A2': (594.0, 420.0)}[PAPER]
 NXC, NYC = int(X_MAX / G) + 1, int(Y_MAX / G) + 1
 HARD = set()            # cells nothing may use
 OWN = {}                # cell -> (net, kind) kind: 'H', 'V', 'node', 'pin'
@@ -641,7 +643,7 @@ for i, t in enumerate(design.NOTES):
                   eff(justify=['left', 'bottom']), [S('uuid'), U()]])
 
 sch = [S('kicad_sch'), [S('version'), 20250114], [S('generator'), 'eeschema'], [S('generator_version'), '9.0'],
-       [S('uuid'), ROOT], [S('paper'), 'A3'],
+       [S('uuid'), ROOT], [S('paper'), PAPER],
        [S('title_block'), [S('title'), design.TITLE], [S('date'), getattr(design, 'DATE', '2026-12-15')],
         [S('rev'), getattr(design, 'REV', 'B')], [S('comment'), 1, design.SUBTITLE]],
        [S('lib_symbols')] + list(lib_syms.values())] + items + \

@@ -5,14 +5,14 @@ pcb, ses = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None
 b = pcbnew.LoadBoard(pcb)
 netclasses.apply(b)
 if ses:
-    for t in list(b.GetTracks()): b.Remove(t)
+    for t in list(b.GetTracks()): b.Delete(t)
     assert pcbnew.ImportSpecctraSES(b, ses), 'SES import failed'
     import locked_copper
     locked_copper.add(b)        # the session file leaves out locked stubs and vias: put them back
 for z in list(b.Zones()):
-    b.Remove(z)
+    b.Delete(z)
 for d in list(b.GetDrawings()):
-    if d.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS): b.Remove(d)
+    if d.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS): b.Delete(d)
 
 def V(x, y): return pcbnew.VECTOR2I(mm(OX + x), mm(OY + y))
 
@@ -68,6 +68,12 @@ for f in b.GetFootprints():
         if p.HasHole() and p.GetNumber() in smd:
             p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
 
+# parts listed in zones_def.SPOKE_REFS: thermal spokes to the GND pours on their SMD pads too, for hand soldering
+import zones_def
+for ref in getattr(zones_def, 'SPOKE_REFS', []):
+    for p in b.FindFootprintByReference(ref).Pads():
+        if p.GetNetname() == 'GND': p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+
 import math
 # ---------------- GND stitching vias ----------------
 gnd = b.FindNet('GND')
@@ -95,7 +101,11 @@ for z in gz: z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
 print('stitching vias', nvia)
 
 # ---------------- reference designator placement ----------------
-import refplace
+import silk_def
+if getattr(silk_def, 'REFS_BOTH_SIDES', False):
+    import refplace_both as refplace
+else:
+    import refplace
 refplace.place(b, OX, OY, W, H)
 
 filler = pcbnew.ZONE_FILLER(b)
@@ -104,10 +114,10 @@ filler.Fill(b.Zones())
 gone = 0
 for v in [t for t in b.GetTracks() if t.GetClass() == 'PCB_VIA' and t.IsLocked() and t.GetNetname() != 'GND']:
     lay = {t.GetLayer() for t in b.GetTracks() if t.GetClass() != 'PCB_VIA' and t.GetNetCode() == v.GetNetCode()
-           and v.GetPosition() in (t.GetStart(), t.GetEnd())}
+           and t.HitTest(v.GetPosition())}
     lay |= {L for z in b.Zones() if z.GetNetCode() == v.GetNetCode() for L in (pcbnew.F_Cu, pcbnew.B_Cu)
             if z.IsOnLayer(L) and z.GetFilledPolysList(L).Contains(v.GetPosition())}
-    if len(lay) < 2: b.Remove(v); gone += 1
+    if len(lay) < 2: b.Delete(v); gone += 1
 if gone: print('unused locked vias removed', gone); filler.Fill(b.Zones())
 # a stitching via that only sits in small GND islands (boxed in by other copper) joins nothing: take it out
 def piece_area(L, pos):
@@ -115,7 +125,7 @@ def piece_area(L, pos):
     return max([ps.Outline(i).Area() for i in range(ps.OutlineCount()) if ps.Outline(i).PointInside(pos)] or [0])
 lone = [v for v in b.GetTracks() if v.GetClass() == 'PCB_VIA' and not v.IsLocked() and v.GetNetname() == 'GND'
         and all(piece_area(L, v.GetPosition()) < mm(3) * mm(3) for L in (F, B))]
-for v in lone: b.Remove(v)
+for v in lone: b.Delete(v)
 if lone: print('isolated stitching vias removed', len(lone)); filler.Fill(b.Zones())
 pcbnew.SaveBoard(pcb, b)
 print('tracks', len(b.GetTracks()), 'zones', len(b.Zones()))
