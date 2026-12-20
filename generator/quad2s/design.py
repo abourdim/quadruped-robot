@@ -9,7 +9,7 @@ HDR3 = 'Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical'
 LED = 'LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder'
 
 # LCSC numbers: the parts already in the workshop stock where one fits, else an LCSC part to buy
-OWN = {('R', '100k'): 'C17407', ('R', '200k'): 'C139906', ('R', '10k'): 'C2930231', ('R', '4.7k'): 'C17673',
+OWN = {('R', '100k'): 'C149504', ('R', '200k'): 'C139906', ('R', '10k'): 'C2930231', ('R', '4.7k'): 'C17673',
        ('R', '1k'): 'C17513', ('C', '100nF'): 'C314285', ('C', '1uF'): 'C344178', ('C', '10uF'): 'C386085'}
 PARTS = []
 def P(ref, lib, val, fp, pos, nets, **extra): PARTS.append((ref, lib, val, fp, pos, nets, extra))

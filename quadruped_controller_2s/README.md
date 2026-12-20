@@ -46,7 +46,7 @@ The 1-cell board ([quadruped_controller](../quadruped_controller/)) is unchanged
 ## Things to know
 
 - **No protection:** nothing stops the cells from running flat except the firmware, which cuts the servos below 6.8 V (3.4 V per cell). The LM2596 and the Super Mini keep drawing current until SW1 is off, so **switch off as soon as the low-battery warning shows** and recharge. Use two cells of the same type and charge level.
-- **Frame:** the board keeps the 1-cell board's four mounting holes and BT1's centre hole, so it fits the same frame. The second holder adds a strip at the rear. In CAD it clears the legs over the full sweep. The frame CAD and the 3D viewer still show the 1-cell board.
+- **Frame:** the board keeps the 1-cell board's four mounting holes, so it fits the same frame. Only those four hold it: the board also has a hole under the middle of BT1, but none of the three holders has a hole there for a screw, so leave out the frame's fifth standoff. The second holder adds a strip at the rear. In CAD it clears the legs over the full sweep. The frame CAD and the 3D viewer still show the 1-cell board.
 - **Weight:** the second cell (about 47 g) sits at the rear, on top of the board, so the centre of mass moves further back than on the 1-cell board.
 
 ## Checks

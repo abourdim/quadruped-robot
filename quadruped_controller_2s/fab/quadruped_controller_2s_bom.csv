@@ -19,7 +19,7 @@
 "J8","S7 RR HIP","Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical","","1"
 "J9","S8 RR KNEE","Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical","","1"
 "L1","33uH SRR1260","Inductor_SMD:L_Bourns_SRR1260","C840528","1"
-"R1,R3","100k","Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder","C17407","2"
+"R1,R3","100k","Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder","C149504","2"
 "R2","200k","Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder","C139906","1"
 "R4,R7","10k","Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder","C2930231","2"
 "R5,R6","4.7k","Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder","C17673","2"
