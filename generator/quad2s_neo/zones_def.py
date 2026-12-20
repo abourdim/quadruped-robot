@@ -83,7 +83,7 @@ LOCKED_TRACKS.append(('GND', HDR_X, 1.65, 2.9, 0.75, 0.4)); LOCKED_VIAS.append((
 GND_VIAS = [(11.45, 14.4), (11.45, 15.7), (18.25, 17.9), (17.8, 19.2), (19.0, 19.2), (22.0, 17.6),
             (28.1, 26.3), (28.1, 25.2),
             (22.3, 19.4), (23.5, 19.4), (22.3, 20.6), (23.5, 20.6),                 # ground across the battery + track
-            (28.3, 37.4), (29.5, 37.4), (28.3, 39.0), (29.5, 39.0)]               # battery - return, left of the cut-out
+            (28.3, 37.4), (29.5, 37.4), (28.3, 39.0), (29.5, 39.0)]               # battery - return
 # hand soldering: thermal spokes on the GND pads of the NeoPixels, their capacitors and the small logic parts (the buck's
 # parts keep solid copper)
 SPOKE_REFS = ['C4', 'C5', 'C6', 'C9', 'C10', 'C15', 'D2', 'R3', 'R17'] + [f'LED{n}' for n in range(1, 17)]

@@ -14,7 +14,7 @@ The other boards ([quadruped_controller](../quadruped_controller/), [quadruped_c
 | 5 V | LM2596S-5.0, up to 3 A | **TPS565208, up to 5 A** (small inductor) |
 | On/off | SW1 → LM2596 ON/OFF | SW1 → TPS565208 EN |
 | Size | 80 × 113 mm | **81 × 75.5 mm** |
-| Bare PCB weight (calculated) | about 30 g at 1.6 mm thick | **about 12 g** at 1.0 mm thick, with two cut-outs under the cells |
+| Bare PCB weight (calculated) | about 30 g at 1.6 mm thick | **about 14 g** at 1.0 mm thick |
 | Mounting holes | as the frame | **different**, see [Mounting](#mounting) |
 
 ## Circuit
@@ -83,7 +83,7 @@ Four M3 points, in mm from the top-left corner of the board, seen from above wit
 
 ## Checks
 
-ERC 0 errors and 0 warnings. DRC 0 errors and 0 unconnected pads, and the board matches the schematic. The 13 remaining DRC warnings are printing ones: outlines of parts that reach the board edge or touch a pad. **Not built or tested on hardware.**
+ERC 0 errors and 0 warnings. DRC 0 errors and 0 unconnected pads, and the board matches the schematic. The 12 remaining DRC warnings are printing ones: outlines of parts that reach the board edge or touch a pad. **Not built or tested on hardware.**
 
 ## Regenerating
 
