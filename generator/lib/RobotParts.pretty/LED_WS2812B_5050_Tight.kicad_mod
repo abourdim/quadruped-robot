@@ -61,46 +61,10 @@
 	
 	
 	
-	(fp_line
-		(start -3.45 -2.75)
-		(end -3.45 2.75)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "e698f4d4-65a5-4d0f-a8ed-5745b8f0d483")
-	)
-	(fp_line
-		(start -3.45 2.75)
-		(end 3.45 2.75)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "2d2813ac-2cb3-426c-9318-d6eb3fef0d3b")
-	)
-	(fp_line
-		(start 3.45 -2.75)
-		(end -3.45 -2.75)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "3ed360c1-b7ac-408f-ae9c-5f158b031e9b")
-	)
-	(fp_line
-		(start 3.45 2.75)
-		(end 3.45 -2.75)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "62f632c6-6884-46e9-ac67-40d4696553e0")
-	)
+	
+	
+	
+	
 	(fp_line
 		(start -2.5 -2.5)
 		(end -2.5 2.5)
@@ -202,7 +166,8 @@
 		(roundrect_rratio 0.1)
 		(uuid "e6e3b1bc-4064-4031-9b80-d1df61337d0a")
 	)
-	(fp_circle (center -3.85 -1.65) (end -3.65 -1.65) (stroke (width 0.1) (type solid)) (fill yes) (layer "F.SilkS"))
+	(fp_circle (center -2.9 -2.7) (end -2.72 -2.7) (stroke (width 0.1) (type solid)) (fill yes) (layer "F.SilkS"))
+	(fp_rect (start -3.25 -2.52) (end 3.25 2.52) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/LED_SMD.3dshapes/LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm.step"
 		(offset

@@ -30,8 +30,11 @@
 #define BOARD_2S 1
 #define NEO_PIN 10                            // data pin (the 1-cell board's IP5306 KEY pin)
 #define NEO_SERVOS 8
+#define PCA_STEP 2                            // servo outputs S1-S8 are on the PCA9685's even channels, 0-14
 #define NEO_RING_DEG -90.0f                  // where LED2 sits on the ring
 #include "neopixels.h"
+#else
+#define PCA_STEP 1                            // S1-S8 on channels 0-7
 #endif
 
 // ---------------- user settings ----------------
@@ -104,7 +107,7 @@ bool pcaInit() {
 void pcaPulse(int ch, float us) {
   uint16_t off = (uint16_t)constrain(us * 4096.0f / 20000.0f, 0.0f, 4095.0f);
   Wire.beginTransmission(PCA_ADDR);
-  Wire.write(0x06 + 4 * ch);
+  Wire.write(0x06 + 4 * ch * PCA_STEP);
   Wire.write(0); Wire.write(0); Wire.write(off & 0xFF); Wire.write(off >> 8);
   Wire.endTransmission();
 }

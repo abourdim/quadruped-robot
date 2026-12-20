@@ -2,7 +2,7 @@
 # or a 2S pack on the JST PH / screw terminal, TPS565208 buck for the 5 V rail, AP2112K 3.3 V LDO from the 5 V for the
 # logic, ESP32-C3 Super Mini + PCA9685, and 16 NeoPixels: a ring of 7 around 1, and one beside each servo header.
 # No charger and no cell protection IC: charge the cells outside the robot. Every part is hand-solderable (0805
-# hand-solder pads, SOT-23; the PCA9685 is a 0.65 mm TSSOP). The NeoPixels' capacitors are on the back.
+# hand-solder pads, SOT-23; the PCA9685 is a 0.65 mm TSSOP). All parts are on the top side.
 R0805 = 'Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder'
 C0805 = 'Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder'
 CP63 = 'Capacitor_SMD:CP_Elec_6.3x7.7'
@@ -76,8 +76,6 @@ P('U4', 'RobotParts:ESP32-C3_SuperMini', 'ESP32-C3 Super Mini', 'RobotParts:ESP3
   {'1': None, '2': G, '3': '+3V3', '4': 'I2C_SDA', '5': 'IO3', '6': 'IO2', '7': 'VBAT_SENSE', '8': None,
    '9': 'I2C_SCL', '10': None, '11': 'PCA_OE', '12': None, '13': None, '14': 'NEO_DATA',
    '15': 'IO20', '16': 'IO21'})
-C('C7', '10uF', '+3V3', G)
-C('C8', '100nF', '+3V3', G)
 R('R4', '10k', '+3V3', 'IO2')
 R('R5', '4.7k', '+3V3', 'I2C_SDA')
 R('R6', '4.7k', '+3V3', 'I2C_SCL')
@@ -86,10 +84,11 @@ P('J1', 'Connector_Generic:Conn_01x08', 'AUX', 'Connector_PinHeader_2.54mm:PinHe
   (0, 0), {'1': '+3V3', '2': G, '3': 'I2C_SDA', '4': 'I2C_SCL', '5': 'IO2', '6': 'IO3', '7': 'IO20', '8': 'IO21'})
 
 # ---------------- PCA9685 16-ch PWM, 8 servos ----------------
+# servo n on output 2(n - 1): S1-S4 leave on the chip's lower side, S5-S8 on its upper side, with room for the resistors
+PWM_PIN = [str(6 + ch if ch < 8 else 7 + ch) for ch in range(0, 16, 2)]
 P('U3', 'Driver_LED:PCA9685PW', 'PCA9685PW', 'Package_SO:TSSOP-28_4.4x9.7mm_P0.65mm', (0, 0),
   {'26': 'I2C_SCL', '27': 'I2C_SDA', '25': G, '23': 'PCA_OE', '1': G, '2': G, '3': G, '4': G, '5': G, '24': G,
-   '28': '+3V3', '14': G, **{str(6 + i): f'PWM{i + 1}' for i in range(8)},
-   **{n: None for n in ('15', '16', '17', '18', '19', '20', '21', '22')}}, LCSC='C2678753')
+   '28': '+3V3', '14': G, **{str(n): None for n in (*range(6, 14), *range(15, 23))}, **{PWM_PIN[i]: f'PWM{i + 1}' for i in range(8)}}, LCSC='C2678753')
 C('C9', '100nF', '+3V3', G)
 C('C10', '10uF', '+3V3', G)
 LEGS = ['FL HIP', 'FL KNEE', 'RL HIP', 'RL KNEE', 'FR HIP', 'FR KNEE', 'RR HIP', 'RR KNEE']
@@ -102,7 +101,7 @@ for i in range(8):
 # ---------------- 16 NeoPixels, one data chain from IO10 ----------------
 # LED1 = ring centre, LED2-8 = ring, LED9-12 = left servos S1-S4 (front to back), LED13-16 = right servos S8-S5 (back
 # to front). LED1 runs from 5 V through D1 (about 4.3 V), so it reads the ESP32's 3.3 V data as high; it passes the
-# data on at 4.3 V, enough for the others at 5 V. One 100 nF per LED (C21-C36), on the back.
+# data on at 4.3 V, enough for the others at 5 V. One 100 nF per LED (C21-C36), beside it.
 N_LED = 16
 LED5050 = 'LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm'
 R('R20', '330', 'NEO_DATA', 'NEO_DIN')
@@ -110,7 +109,7 @@ P('D1', 'Device:D', '1N4148W', 'Diode_SMD:D_SOD-123', (0, 0), {'1': 'NEO_V1', '2
 C('C15', '10uF 25V', 'VSERVO', G)
 for n in range(1, N_LED + 1):
     v = 'NEO_V1' if n == 1 else 'VSERVO'
-    P(f'LED{n}', 'LED:WS2812B', 'XL-5050RGBC-2812B', LED5050 if n < 9 else 'RobotParts:LED_WS2812B_5050_Tight', (0, 0),
+    P(f'LED{n}', 'LED:WS2812B', 'XL-5050RGBC-2812B', LED5050 if 1 < n < 9 else 'RobotParts:LED_WS2812B_5050_Tight', (0, 0),
       {'1': v, '2': f'NEO_{n}' if n < N_LED else None, '3': G, '4': f'NEO_{n - 1}' if n > 1 else 'NEO_DIN'},
       LCSC='C2843785')
     C(f'C{20 + n}', '100nF', v, G)
@@ -123,7 +122,7 @@ PWR_FLAGS = ['VBAT', 'GND', 'VSERVO']
 PROJ = 'quadruped_controller_2s_neo'
 TITLE = 'Quadruped 8-Servo Controller, 2 cells, NeoPixels'
 SUBTITLE = 'Hand-solder: 2 x 18650, TPS565208 5 V, ESP32-C3 + PCA9685, 16 NeoPixels'
-REV = 'B'
+REV = 'C'
 DATE = '2026-12-20'
 NOTES = [
     'Quadruped 8-servo controller, 2-cell NeoPixel version - ESP32-C3 + PCA9685 (I2C 0x40), two 18650 in series (6.0-8.4 V).',

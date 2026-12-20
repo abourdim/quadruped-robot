@@ -2,7 +2,7 @@
 #   ServoHeader_1x03                     pin header with an 8 mm long courtyard: servo plugs (7.6 mm) side by side
 #   BatteryHolder_18650_Universal_Tight  outline 21.2 mm wide (the holders are 20.7-21.0 mm), no centre hole
 #   ESP32-C3_SuperMini_Socket_Raised     courtyard only around the two headers: low parts fit under the plugged-in module
-#   LED_WS2812B_5050_Tight               no outline print, a dot beside pin 1: leaves room for the servo names
+#   LED_WS2812B_5050_Tight               no outline print, a dot above pin 1: goes right beside a servo header
 import re, os
 L = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib')
 
@@ -43,8 +43,8 @@ s = close(drop(s, is_crt).replace('PinHeader_1x03_P2.54mm_Vertical"', 'ServoHead
 open(L + '/RobotParts.pretty/ServoHeader_1x03.kicad_mod', 'w').write(s)
 
 s = open('/usr/share/kicad/footprints/LED_SMD.pretty/LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm.kicad_mod').read()
-s = drop(s, lambda t: t.startswith('(fp_') and 'F.SilkS' in t).replace('"LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"', '"LED_WS2812B_5050_Tight"')
-s = close(s, '\t(fp_circle (center -3.85 -1.65) (end -3.65 -1.65) (stroke (width 0.1) (type solid)) (fill yes) (layer "F.SilkS"))\n')
+s = drop(drop(s, is_crt), lambda t: t.startswith('(fp_') and 'F.SilkS' in t).replace('"LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"', '"LED_WS2812B_5050_Tight"')
+s = close(s, '\t(fp_circle (center -2.9 -2.7) (end -2.72 -2.7) (stroke (width 0.1) (type solid)) (fill yes) (layer "F.SilkS"))\n' + crtyd((-3.25, -2.52, 3.25, 2.52)))
 open(L + '/RobotParts.pretty/LED_WS2812B_5050_Tight.kicad_mod', 'w').write(s)
 
 s = open(L + '/BattParts.pretty/BatteryHolder_18650_Universal.kicad_mod').read()
@@ -57,6 +57,7 @@ s = open(L + '/RobotParts.pretty/ESP32-C3_SuperMini_Socket.kicad_mod').read()
 s = drop(s, is_crt)
 s = drop(s, lambda t: t.startswith('(fp_text') and any(w in t for w in ('USB-C this end', 'Super Mini"', 'parts up')))
 s = drop(s, lambda t: t.startswith('(fp_') and 'F.SilkS' in t and re.search(r'\(start (-?9(\.0+)?) [^)]*\)\s*\(end \1 ', t))     # side lines
+s = drop(s, lambda t: t.startswith('(fp_text user') and 'F.SilkS' in t and 'ANT' not in t)       # pin names: printed on the module itself
 s = s.replace('(footprint "ESP32-C3_SuperMini_Socket"', '(footprint "ESP32-C3_SuperMini_Socket_Raised"')
 s = close(s, crtyd((-8.9, -10.25, -6.34, 10.25), (6.34, -10.25, 8.9, 10.25)))
 open(L + '/RobotParts.pretty/ESP32-C3_SuperMini_Socket_Raised.kicad_mod', 'w').write(s)
